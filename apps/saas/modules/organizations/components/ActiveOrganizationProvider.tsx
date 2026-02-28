@@ -3,7 +3,6 @@
 import { authClient } from "@repo/auth/client";
 import { isOrganizationAdmin } from "@repo/auth/lib/helper";
 import { config as paymentsConfig } from "@repo/payments/config";
-import { useRouter } from "@shared/hooks/router";
 import { orpc } from "@shared/lib/orpc-query-utils";
 import { useQueryClient } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
@@ -22,7 +21,6 @@ export function ActiveOrganizationProvider({
 }: {
 	children: ReactNode;
 }) {
-	const router = useRouter();
 	const queryClient = useQueryClient();
 	const { session, user } = useSession();
 	const params = useParams();

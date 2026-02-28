@@ -11,7 +11,7 @@ import { config as i18nConfig } from "@repo/i18n/config";
 import { logger } from "@repo/logs";
 import { sendEmail } from "@repo/mail";
 import { cancelSubscription } from "@repo/payments";
-import { getBaseUrl } from "@repo/utils";
+import { getBaseUrl } from "./lib/base-url";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import {

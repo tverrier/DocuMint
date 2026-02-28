@@ -59,7 +59,10 @@ export function Newsletter() {
 								</AlertDescription>
 							</Alert>
 						) : (
-							<form onSubmit={onSubmit} className="w-full max-w-md mx-auto">
+							<form
+								onSubmit={onSubmit}
+								className="w-full max-w-md mx-auto"
+							>
 								<div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2">
 									<Input
 										type="email"

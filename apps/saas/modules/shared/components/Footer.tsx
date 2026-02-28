@@ -1,4 +1,3 @@
-import { LocaleLink } from "@i18n/routing";
 import { cn } from "@repo/ui";
 
 export function Footer() {
@@ -11,10 +10,6 @@ export function Footer() {
 			<span>
 				<a href="https://supastarter.dev">Built with supastarter</a>
 			</span>
-			<span className="opacity-50"> | </span>
-			<LocaleLink href="/legal/privacy-policy">Privacy policy</LocaleLink>
-			<span className="opacity-50"> | </span>
-			<LocaleLink href="/legal/terms">Terms and conditions</LocaleLink>
 		</footer>
 	);
 }

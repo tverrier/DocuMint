@@ -111,7 +111,7 @@ export function UserMenu({ showUserName }: { showUserName?: boolean }) {
 
 				{config.marketingUrl && (
 					<DropdownMenuItem asChild>
-						<Link href="/">
+						<Link href={config.marketingUrl}>
 							<HomeIcon className="mr-2 size-4" />
 							{t("app.userMenu.home")}
 						</Link>

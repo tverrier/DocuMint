@@ -148,7 +148,7 @@ export function AiChat() {
 					>
 						<div
 							className={cn(
-								"flex max-w-2xl items-center gap-2 rounded-lg px-4 py-2 text-foreground [&_*]:max-w-full",
+								"flex max-w-2xl items-center gap-2 rounded-lg px-4 py-2 text-foreground **:max-w-full",
 								message.role === "user"
 									? "whitespace-pre-wrap bg-primary/10"
 									: "bg-muted prose prose-sm dark:prose-invert",
@@ -165,9 +165,10 @@ export function AiChat() {
 											isAnimating={
 												status === "streaming" &&
 												message.parts != null &&
-												index === message.parts.length - 1
+												index ===
+													message.parts.length - 1
 											}
-											className="break-words"
+											className="wrap-break-words"
 										>
 											{part.text}
 										</Streamdown>

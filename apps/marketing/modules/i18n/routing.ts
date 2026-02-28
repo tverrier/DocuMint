@@ -8,7 +8,7 @@ export const routing = defineRouting({
 	localeCookie: {
 		name: config.localeCookieName,
 	},
-	localePrefix: Object.keys(config.locales).length > 1 ? "always" : "never",
+	localePrefix: "as-needed",
 	localeDetection: Object.keys(config.locales).length > 1,
 });
 

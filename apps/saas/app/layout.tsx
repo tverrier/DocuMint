@@ -1,8 +1,6 @@
-import type { Metadata } from "next";
-import "./globals.css";
-import "cropperjs/dist/cropper.css";
 import { cn, Toaster } from "@repo/ui";
 import { ApiClientProvider } from "@shared/components/ApiClientProvider";
+import type { Metadata } from "next";
 import { Figtree } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
@@ -10,10 +8,9 @@ import { ThemeProvider } from "next-themes";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import type { PropsWithChildren } from "react";
 import { config } from "@/config";
-
+import { ClientProviders } from "@/modules/shared/components/ClientProviders";
 import "./globals.css";
 import "cropperjs/dist/cropper.css";
-import { ClientProviders } from "@/modules/shared/components/ClientProviders";
 
 const sansFont = Figtree({
 	weight: ["300", "400", "500", "600", "700"],

@@ -1,5 +1,5 @@
 "use client";
-import { LocaleLink } from "@i18n/routing";
+
 import { usePlanData } from "@payments/hooks/plan-data";
 import type { PlanId } from "@payments/types";
 import { config as paymentsConfig } from "@repo/payments/config";
@@ -14,7 +14,6 @@ import {
 	ArrowRightIcon,
 	BadgePercentIcon,
 	CheckIcon,
-	PhoneIcon,
 	StarIcon,
 } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
@@ -266,39 +265,26 @@ export function PricingTable({
 											</strong>
 										)}
 
-										{isEnterprise ? (
-											<Button
-												className="mt-4 w-full"
-												variant="secondary"
-												asChild
-											>
-												<LocaleLink href="/contact">
-													<PhoneIcon className="mr-2 size-4" />
-													{t("pricing.contactSales")}
-												</LocaleLink>
-											</Button>
-										) : (
-											<Button
-												className="mt-4 w-full"
-												variant={
-													recommended
-														? "primary"
-														: "secondary"
-												}
-												onClick={() =>
-													onSelectPlan(
-														planId as PlanId,
-														price?.productId,
-													)
-												}
-												loading={loading === planId}
-											>
-												{userId || organizationId
-													? t("pricing.choosePlan")
-													: t("pricing.getStarted")}
-												<ArrowRightIcon className="ml-2 size-4" />
-											</Button>
-										)}
+										<Button
+											className="mt-4 w-full"
+											variant={
+												recommended
+													? "primary"
+													: "secondary"
+											}
+											onClick={() =>
+												onSelectPlan(
+													planId as PlanId,
+													price?.productId,
+												)
+											}
+											loading={loading === planId}
+										>
+											{userId || organizationId
+												? t("pricing.choosePlan")
+												: t("pricing.getStarted")}
+											<ArrowRightIcon className="ml-2 size-4" />
+										</Button>
 									</div>
 								</div>
 							</div>

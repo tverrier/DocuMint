@@ -1,5 +1,4 @@
 import { AnalyticsScript } from "@analytics";
-import { ProgressProvider } from "@bprogress/next/app";
 import { config as i18nConfig } from "@repo/i18n/config";
 import { cn } from "@repo/ui";
 import { ConsentBanner } from "@shared/components/ConsentBanner";
@@ -14,6 +13,7 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import { ThemeProvider } from "next-themes";
 import type { PropsWithChildren } from "react";
 import { config } from "@/config";
+import { ClientProviders } from "@/modules/shared/components/ClientProviders";
 
 const sansFont = Figtree({
 	weight: ["300", "400", "500", "600", "700"],
@@ -55,13 +55,7 @@ export default async function MarketingLayout({
 					initialConsent={consentCookie?.value === "true"}
 				>
 					<NextIntlClientProvider locale={locale} messages={messages}>
-						<ProgressProvider
-							height="4px"
-							color="var(--color-primary)"
-							options={{ showSpinner: false }}
-							shallowRouting
-							delay={250}
-						>
+						<ClientProviders>
 							<ThemeProvider
 								attribute="class"
 								disableTransitionOnChange
@@ -78,7 +72,7 @@ export default async function MarketingLayout({
 								<ConsentBanner />
 								<AnalyticsScript />
 							</ThemeProvider>
-						</ProgressProvider>
+						</ClientProviders>
 					</NextIntlClientProvider>
 				</ConsentProvider>
 			</body>

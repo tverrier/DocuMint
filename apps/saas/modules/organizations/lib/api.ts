@@ -26,7 +26,9 @@ export interface ActiveOrganizationIdentifier {
 	id?: string;
 }
 
-export const activeOrganizationQueryKey = (identifier: ActiveOrganizationIdentifier) =>
+export const activeOrganizationQueryKey = (
+	identifier: ActiveOrganizationIdentifier,
+) =>
 	[
 		"user",
 		"activeOrganization",
