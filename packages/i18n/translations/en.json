@@ -210,6 +210,10 @@
 			"login": "Login",
 			"pricing": "Pricing"
 		},
+		"aria": {
+			"menu": "Menu",
+			"language": "Language"
+		},
 		"tableOfContents": {
 			"title": "On this page"
 		},
@@ -242,7 +246,76 @@
 	},
 	"faq": {
 		"description": "Do you have any questions? We have got you covered.",
-		"title": "Frequently asked questions"
+		"title": "Frequently asked questions",
+		"items": {
+			"refundPolicy": {
+				"question": "What is the refund policy?",
+				"answer": "We offer a 30-day money-back guarantee if you're not happy with our product."
+			},
+			"cancelSubscription": {
+				"question": "How do I cancel my subscription?",
+				"answer": "You can cancel your subscription by visiting the billing page."
+			},
+			"changePlan": {
+				"question": "Can I change my plan?",
+				"answer": "Yes, you can change your plan at any time by visiting the billing page."
+			},
+			"freeTrial": {
+				"question": "Do you offer a free trial?",
+				"answer": "Yes, we offer a 14-day free trial."
+			}
+		}
+	},
+	"home": {
+		"hero": {
+			"new": "New:",
+			"featureBadge": "Amazing feature of your SaaS",
+			"title": "Your revolutionary SaaS built with Next.js",
+			"subtitle": "This is a demo application built with supastarter. It will save you a lot of time and effort building your next SaaS.",
+			"getStarted": "Get started",
+			"documentation": "Documentation",
+			"imageAlt": "Our application",
+			"builtWith": "Built & shipped with these awesome tools"
+		},
+		"features": {
+			"badge": "Incredible features",
+			"title": "Features your clients will love",
+			"description": "In this section you can showcase all the features of your SaaS provides and how they can benefit your clients.",
+			"feature1": {
+				"title": "Feature 1",
+				"subtitle": "Do more with our amazing SaaS.",
+				"description": "This is a brilliant feature. And below you can see some reasons why. This is basically just a dummy text.",
+				"benefit1": {
+					"title": "Benefit 1",
+					"description": "This is an awesome benefit. And below you can see some reasons why. This is basically just a dummy text."
+				},
+				"benefit2": {
+					"title": "Benefit 2",
+					"description": "This is an awesome benefit. And below you can see some reasons why. This is basically just a dummy text."
+				},
+				"benefit3": {
+					"title": "Benefit 3",
+					"description": "This is an awesome benefit. And below you can see some reasons why. This is basically just a dummy text."
+				}
+			},
+			"feature2": {
+				"title": "Feature 2",
+				"subtitle": "Your SaaS can also do this.",
+				"description": "Another dummy text for another feature.",
+				"benefit1": {
+					"title": "Benefit 1",
+					"description": "This is an awesome benefit. And below you can see some reasons why. This is basically just a dummy text."
+				},
+				"benefit2": {
+					"title": "Benefit 2",
+					"description": "This is an awesome benefit. And below you can see some reasons why. This is basically just a dummy text."
+				},
+				"benefit3": {
+					"title": "Benefit 3",
+					"description": "This is an awesome benefit. And below you can see some reasons why. This is basically just a dummy text."
+				}
+			}
+		}
 	},
 	"mail": {
 		"common": {

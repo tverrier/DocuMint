@@ -47,6 +47,7 @@ export const config = {
 			"settings",
 			"ai-demo",
 			"organization-invitation",
+			"chatbot",
 		],
 	},
 } as const;

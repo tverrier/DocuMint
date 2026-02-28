@@ -230,7 +230,7 @@ export const auth = betterAuth({
 				const existingUser = await getUserByEmail(email);
 
 				const url = new URL(
-					existingUser ? "/auth/login" : "/auth/signup",
+					existingUser ? "/login" : "/signup",
 					getBaseUrl(),
 				);
 

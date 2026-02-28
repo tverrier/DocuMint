@@ -3,7 +3,7 @@
 	"version": "0.0.0",
 	"private": true,
 	"scripts": {
-		"dev": "email dev --port 3005 --dir ../../packages/mail/emails",
+		"dev": "email dev --port 3003 --dir ../../packages/mail/emails",
 		"clean": "git clean -xdf .cache .turbo dist node_modules",
 		"lint": "biome check",
 		"format": "biome format --write"
