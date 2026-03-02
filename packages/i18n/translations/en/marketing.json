@@ -1,0 +1,328 @@
+{
+	"blog": {
+		"description": "Read the latest news from our company",
+		"title": "My awesome blog",
+		"back": "Back to blog"
+	},
+	"changelog": {
+		"description": "Stay up to date with the latest changes in our product.",
+		"title": "Changelog"
+	},
+	"contact": {
+		"description": "We are here to help you. Please use the form below to get in touch with us.",
+		"form": {
+			"email": "Email",
+			"message": "Message",
+			"name": "Name",
+			"notifications": {
+				"error": "We are sorry, but we were unable to send your message. Please try again later.",
+				"success": "Your message has been sent successfully. We will get back to you as soon as possible."
+			},
+			"submit": "Send message"
+		},
+		"title": "Contact us"
+	},
+	"documentation": {
+		"title": "Documentation"
+	},
+	"faq": {
+		"description": "Do you have any questions? We have got you covered.",
+		"title": "Frequently asked questions",
+		"items": {
+			"refundPolicy": {
+				"question": "What is the refund policy?",
+				"answer": "We offer a 30-day money-back guarantee if you're not happy with our product."
+			},
+			"cancelSubscription": {
+				"question": "How do I cancel my subscription?",
+				"answer": "You can cancel your subscription by visiting the billing page."
+			},
+			"changePlan": {
+				"question": "Can I change my plan?",
+				"answer": "Yes, you can change your plan at any time by visiting the billing page."
+			},
+			"freeTrial": {
+				"question": "Do you offer a free trial?",
+				"answer": "Yes, we offer a 14-day free trial."
+			}
+		}
+	},
+	"home": {
+		"hero": {
+			"new": "New:",
+			"featureBadge": "Amazing feature of your SaaS",
+			"title": "Your revolutionary SaaS built with Next.js",
+			"subtitle": "This is a demo application built with supastarter. It will save you a lot of time and effort building your next SaaS.",
+			"getStarted": "Get started",
+			"documentation": "Documentation",
+			"imageAlt": "Our application",
+			"builtWith": "Built & shipped with these awesome tools"
+		},
+		"features": {
+			"badge": "Incredible features",
+			"title": "Features your clients will love",
+			"description": "In this section you can showcase all the features of your SaaS provides and how they can benefit your clients.",
+			"feature1": {
+				"title": "Feature 1",
+				"subtitle": "Do more with our amazing SaaS.",
+				"description": "This is a brilliant feature. And below you can see some reasons why. This is basically just a dummy text.",
+				"benefit1": {
+					"title": "Benefit 1",
+					"description": "This is an awesome benefit. And below you can see some reasons why. This is basically just a dummy text."
+				},
+				"benefit2": {
+					"title": "Benefit 2",
+					"description": "This is an awesome benefit. And below you can see some reasons why. This is basically just a dummy text."
+				},
+				"benefit3": {
+					"title": "Benefit 3",
+					"description": "This is an awesome benefit. And below you can see some reasons why. This is basically just a dummy text."
+				}
+			},
+			"feature2": {
+				"title": "Feature 2",
+				"subtitle": "Your SaaS can also do this.",
+				"description": "Another dummy text for another feature.",
+				"benefit1": {
+					"title": "Benefit 1",
+					"description": "This is an awesome benefit. And below you can see some reasons why. This is basically just a dummy text."
+				},
+				"benefit2": {
+					"title": "Benefit 2",
+					"description": "This is an awesome benefit. And below you can see some reasons why. This is basically just a dummy text."
+				},
+				"benefit3": {
+					"title": "Benefit 3",
+					"description": "This is an awesome benefit. And below you can see some reasons why. This is basically just a dummy text."
+				}
+			}
+		}
+	},
+	"newsletter": {
+		"email": "Email",
+		"hints": {
+			"error": {
+				"message": "Could not subscribe to newsletter. Please try again later."
+			},
+			"success": {
+				"message": "Thank you for subscribing to our newsletter. We will keep you posted.",
+				"title": "Subscribed"
+			}
+		},
+		"submit": "Subscribe",
+		"subtitle": "Be among the first to get access to supastarter.nextjs.",
+		"title": "Get early access"
+	},
+	"notFound": {
+		"code": "404",
+		"title": "Page not found",
+		"goToDashboard": "Go to dashboard",
+		"goToHomepage": "Go to homepage"
+	},
+	"pricing": {
+		"choosePlan": "Choose plan",
+		"contactSales": "Contact sales",
+		"description": "Choose the plan that works best for you.",
+		"getStarted": "Get started",
+		"month": "{count, plural, one {month} other {{count} months}}",
+		"monthly": "Monthly",
+		"products": {
+			"basic": {
+				"description": "Perfect to small teams.",
+				"features": {
+					"anotherFeature": "Another amazing feature",
+					"limitedSupport": "Limited support"
+				},
+				"title": "Basic"
+			},
+			"enterprise": {
+				"description": "Custom plan tailored to your requirements",
+				"features": {
+					"enterpriseSupport": "Enterprise support",
+					"unlimitedProjects": "Unlimited projects"
+				},
+				"title": "Enterprise"
+			},
+			"free": {
+				"description": "Start for free",
+				"features": {
+					"anotherFeature": "Another amazing feature",
+					"limitedSupport": "Limited support"
+				},
+				"title": "Free"
+			},
+			"lifetime": {
+				"description": "Buy once. Use forever.",
+				"features": {
+					"extendSupport": "Extended support",
+					"noRecurringCosts": "No recurring costs"
+				},
+				"title": "Lifetime"
+			},
+			"pro": {
+				"description": "Best for teams",
+				"features": {
+					"anotherFeature": "Another amazing feature",
+					"fiveMembers": "Up to 5 members",
+					"fullSupport": "Full support"
+				},
+				"title": "Pro"
+			}
+		},
+		"purchase": "Purchase",
+		"recommended": "Recommended",
+		"subscribe": "Subscribe",
+		"title": "Pricing",
+		"trialPeriod": "{days} {days, plural, one {day} other {days}} free trial",
+		"year": "{count, plural, one {year} other {{count} years}}",
+		"yearly": "Yearly",
+		"perSeat": "seat"
+	},
+	"zod": {
+		"errors": {
+			"invalid_arguments": "Invalid function arguments",
+			"invalid_date": "Invalid date",
+			"invalid_enum_value": "Invalid enum value. Expected {- options}, received '{received}'",
+			"invalid_intersection_types": "Intersection results could not be merged",
+			"invalid_literal": "Invalid literal value, expected {expected}",
+			"invalid_return_type": "Invalid function return type",
+			"invalid_string": {
+				"cuid": "Invalid {validation}",
+				"datetime": "Invalid {validation}",
+				"email": "Invalid {validation}",
+				"endsWith": "Invalid input: must end with \"{endsWith}\"",
+				"regex": "Invalid",
+				"startsWith": "Invalid input: must start with \"{startsWith}\"",
+				"url": "Invalid {validation}",
+				"uuid": "Invalid {validation}"
+			},
+			"invalid_type": "Expected {expected}, received {received}",
+			"invalid_type_received_undefined": "Required",
+			"invalid_union": "Invalid input",
+			"invalid_union_discriminator": "Invalid discriminator value. Expected {- options}",
+			"not_finite": "Number must be finite",
+			"not_multiple_of": "Number must be a multiple of {multipleOf}",
+			"too_big": {
+				"array": {
+					"exact": "Array must contain exactly {maximum} element(s)",
+					"inclusive": "Array must contain at most {maximum} element(s)",
+					"not_inclusive": "Array must contain less than {maximum} element(s)"
+				},
+				"date": {
+					"exact": "Date must be exactly {- maximum, datetime}",
+					"inclusive": "Date must be smaller than or equal to {- maximum, datetime}",
+					"not_inclusive": "Date must be smaller than {- maximum, datetime}"
+				},
+				"number": {
+					"exact": "Number must be exactly {maximum}",
+					"inclusive": "Number must be less than or equal to {maximum}",
+					"not_inclusive": "Number must be less than {maximum}"
+				},
+				"set": {
+					"exact": "Invalid input",
+					"inclusive": "Invalid input",
+					"not_inclusive": "Invalid input"
+				},
+				"string": {
+					"exact": "String must contain exactly {maximum} character(s)",
+					"inclusive": "String must contain at most {maximum} character(s)",
+					"not_inclusive": "String must contain under {maximum} character(s)"
+				}
+			},
+			"too_small": {
+				"array": {
+					"exact": "Array must contain exactly {minimum} element(s)",
+					"inclusive": "Array must contain at least {minimum} element(s)",
+					"not_inclusive": "Array must contain more than {minimum} element(s)"
+				},
+				"date": {
+					"exact": "Date must be exactly {- minimum, datetime}",
+					"inclusive": "Date must be greater than or equal to {- minimum, datetime}",
+					"not_inclusive": "Date must be greater than {- minimum, datetime}"
+				},
+				"number": {
+					"exact": "Number must be exactly {minimum}",
+					"inclusive": "Number must be greater than or equal to {minimum}",
+					"not_inclusive": "Number must be greater than {minimum}"
+				},
+				"set": {
+					"exact": "Invalid input",
+					"inclusive": "Invalid input",
+					"not_inclusive": "Invalid input"
+				},
+				"string": {
+					"exact": "String must contain exactly {minimum} character(s)",
+					"inclusive": "String must contain at least {minimum} character(s)",
+					"not_inclusive": "String must contain over {minimum} character(s)"
+				}
+			},
+			"unrecognized_keys": "Unrecognized key(s) in object: {- keys}"
+		},
+		"types": {
+			"array": "array",
+			"bigint": "bigint",
+			"boolean": "boolean",
+			"date": "date",
+			"float": "float",
+			"function": "function",
+			"integer": "integer",
+			"map": "map",
+			"nan": "nan",
+			"never": "never",
+			"null": "null",
+			"number": "number",
+			"object": "object",
+			"promise": "promise",
+			"set": "set",
+			"string": "string",
+			"symbol": "symbol",
+			"undefined": "undefined",
+			"unknown": "unknown",
+			"void": "void"
+		},
+		"validations": {
+			"cuid": "cuid",
+			"cuid2": "cuid2",
+			"datetime": "datetime",
+			"email": "email",
+			"emoji": "emoji",
+			"ip": "up",
+			"regex": "regex",
+			"ulid": "ulid",
+			"url": "url",
+			"uuid": "uuid"
+		}
+	},
+	"common": {
+		"footer": {
+			"blog": "Blog",
+			"features": "Features",
+			"pricing": "Pricing",
+			"privacyPolicy": "Privacy policy",
+			"termsAndConditions": "Terms and conditions",
+			"builtWith": "Built with supastarter"
+		},
+		"menu": {
+			"blog": "Blog",
+			"changelog": "Changelog",
+			"contact": "Contact",
+			"dashboard": "Dashboard",
+			"docs": "Docs",
+			"faq": "FAQ",
+			"login": "Login",
+			"pricing": "Pricing"
+		},
+		"aria": {
+			"menu": "Menu",
+			"language": "Language"
+		},
+		"tableOfContents": {
+			"title": "On this page"
+		},
+		"colorMode": {
+			"system": "System",
+			"light": "Light",
+			"dark": "Dark"
+		}
+	}
+}

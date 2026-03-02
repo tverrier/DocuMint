@@ -1,5 +1,6 @@
 {
 	"dependencies": {
+		"@repo/i18n": "workspace:*",
 		"@orpc/client": "catalog:",
 		"@orpc/json-schema": "catalog:",
 		"@orpc/openapi": "catalog:",
@@ -8,7 +9,6 @@
 		"@repo/ai": "workspace:*",
 		"@repo/auth": "workspace:*",
 		"@repo/database": "workspace:*",
-		"@repo/i18n": "workspace:*",
 		"@repo/logs": "workspace:*",
 		"@repo/mail": "workspace:*",
 		"@repo/payments": "workspace:*",

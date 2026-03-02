@@ -2,7 +2,7 @@ import { defineCollection, defineConfig } from "@content-collections/core";
 import { compileMDX } from "@content-collections/mdx";
 import rehypeShiki from "@shikijs/rehype";
 import { z } from "zod";
-import { config } from "../../packages/i18n/config";
+import { config as i18nConfig } from "../../packages/i18n/config";
 
 function sanitizePath(path: string) {
 	return path
@@ -16,7 +16,7 @@ function getLocaleFromFilePath(path: string) {
 	return (
 		path
 			.match(/(\.[a-zA-Z-]{2,5})+\.(md|mdx|json)$/)?.[1]
-			?.replace(".", "") ?? config.defaultLocale
+			?.replace(".", "") ?? i18nConfig.defaultLocale
 	);
 }
 

@@ -1,12 +1,15 @@
-import { getUserLocale } from "@i18n/lib/locale-cookie";
-import { getMessagesForLocale } from "@repo/i18n";
+import { config as i18nConfig } from "@repo/i18n";
+import { cookies } from "next/headers";
 import { getRequestConfig } from "next-intl/server";
+import { getMessagesForLocale } from "./lib/messages";
 
 export default getRequestConfig(async ({ requestLocale }) => {
 	let locale = await requestLocale;
 
 	if (!locale) {
-		locale = await getUserLocale();
+		const cookieStore = await cookies();
+		const localeCookie = cookieStore.get(i18nConfig.localeCookieName);
+		locale = localeCookie?.value ?? i18nConfig.defaultLocale;
 	}
 
 	return {

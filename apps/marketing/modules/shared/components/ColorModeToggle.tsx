@@ -7,38 +7,31 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "@repo/ui/components/tooltip";
-import { MonitorCogIcon, MoonIcon, SunIcon } from "lucide-react";
+import { MoonIcon, SunIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { useIsClient } from "usehooks-ts";
 
 export function ColorModeToggle() {
-	const { setTheme, theme } = useTheme();
-	const [value, setValue] = useState<string>(theme ?? "system");
+	const { resolvedTheme, setTheme, theme } = useTheme();
+	const [value, setValue] = useState<string>(
+		(theme === "system" ? resolvedTheme : theme) ?? "light",
+	);
 	const isClient = useIsClient();
 	const t = useTranslations();
 
 	const colorModeOptions = [
-		{
-			value: "system",
-			icon: MonitorCogIcon,
-		},
-		{
-			value: "light",
-			icon: SunIcon,
-		},
-		{
-			value: "dark",
-			icon: MoonIcon,
-		},
+		{ value: "light", icon: SunIcon },
+		{ value: "dark", icon: MoonIcon },
 	] as const;
 
 	useEffect(() => {
-		if (theme) {
-			setValue(theme);
+		const resolved = theme === "system" ? resolvedTheme : theme;
+		if (resolved) {
+			setValue(resolved);
 		}
-	}, [theme]);
+	}, [theme, resolvedTheme]);
 
 	if (!isClient) {
 		return null;

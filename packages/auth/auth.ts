@@ -6,8 +6,6 @@ import {
 	getPurchasesByUserId,
 	getUserByEmail,
 } from "@repo/database";
-import type { Locale } from "@repo/i18n";
-import { config as i18nConfig } from "@repo/i18n/config";
 import { logger } from "@repo/logs";
 import { sendEmail } from "@repo/mail";
 import { cancelSubscription } from "@repo/payments";
@@ -25,6 +23,7 @@ import {
 } from "better-auth/plugins";
 import { parse as parseCookies } from "cookie";
 import { config } from "./config";
+import { config as i18nConfig, type Locale } from "@repo/i18n";
 import { updateSeatsInOrganizationSubscription } from "./lib/organization";
 import { invitationOnlyPlugin } from "./plugins/invitation-only";
 

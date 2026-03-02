@@ -1,6 +1,6 @@
-import { config } from "@repo/i18n/config";
 import { createNavigation } from "next-intl/navigation";
 import { defineRouting } from "next-intl/routing";
+import { config } from "./config";
 
 export const routing = defineRouting({
 	locales: Object.keys(config.locales),

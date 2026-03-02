@@ -1,4 +1,3 @@
-import { config as i18nConfig } from "@repo/i18n/config";
 import { cn, Logo } from "@repo/ui";
 import type { PropsWithChildren } from "react";
 import { config } from "@/config";
@@ -20,9 +19,7 @@ export function AuthWrapper({
 						</a>
 
 						<div className="flex items-center justify-end gap-2">
-							{Object.keys(i18nConfig.locales).length > 1 && (
-								<LocaleSwitch />
-							)}
+							<LocaleSwitch />
 							<ColorModeToggle />
 						</div>
 					</div>

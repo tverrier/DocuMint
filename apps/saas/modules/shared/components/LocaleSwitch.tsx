@@ -2,7 +2,7 @@
 
 import { updateLocale } from "@i18n/lib/update-locale";
 import type { Locale } from "@repo/i18n";
-import { config } from "@repo/i18n/config";
+import { config as i18nConfig } from "@repo/i18n";
 import { Button } from "@repo/ui/components/button";
 import {
 	DropdownMenu,
@@ -16,12 +16,14 @@ import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 import { useState } from "react";
 
-const { locales } = config;
-
 export function LocaleSwitch() {
 	const router = useRouter();
 	const currentLocale = useLocale();
 	const [value, setValue] = useState<string>(currentLocale);
+
+	if (Object.keys(i18nConfig.locales).length <= 1) {
+		return null;
+	}
 
 	return (
 		<DropdownMenu modal={false}>
@@ -40,13 +42,18 @@ export function LocaleSwitch() {
 						router.refresh();
 					}}
 				>
-					{Object.entries(locales).map(([locale, { label }]) => {
-						return (
-							<DropdownMenuRadioItem key={locale} value={locale}>
-								{label}
-							</DropdownMenuRadioItem>
-						);
-					})}
+					{Object.entries(i18nConfig.locales).map(
+						([locale, { label }]) => {
+							return (
+								<DropdownMenuRadioItem
+									key={locale}
+									value={locale}
+								>
+									{label}
+								</DropdownMenuRadioItem>
+							);
+						},
+					)}
 				</DropdownMenuRadioGroup>
 			</DropdownMenuContent>
 		</DropdownMenu>

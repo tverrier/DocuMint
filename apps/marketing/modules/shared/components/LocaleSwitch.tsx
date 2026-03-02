@@ -1,9 +1,7 @@
 "use client";
 
-import { updateLocale } from "@i18n/lib/update-locale";
 import { useLocalePathname, useLocaleRouter } from "@i18n/routing";
-import type { Locale } from "@repo/i18n";
-import { config } from "@repo/i18n/config";
+import { config as i18nConfig } from "@repo/i18n";
 import { Button } from "@repo/ui/components/button";
 import {
 	DropdownMenu,
@@ -13,24 +11,21 @@ import {
 	DropdownMenuTrigger,
 } from "@repo/ui/components/dropdown-menu";
 import { LanguagesIcon } from "lucide-react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 
-const { locales } = config;
-
-export function LocaleSwitch({
-	withLocaleInUrl = true,
-}: {
-	withLocaleInUrl?: boolean;
-}) {
+export function LocaleSwitch() {
 	const t = useTranslations("common.aria");
 	const localeRouter = useLocaleRouter();
 	const localePathname = useLocalePathname();
-	const router = useRouter();
 	const searchParams = useSearchParams();
 	const currentLocale = useLocale();
 	const [value, setValue] = useState<string>(currentLocale);
+
+	if (Object.keys(i18nConfig.locales).length <= 1) {
+		return null;
+	}
 
 	return (
 		<DropdownMenu modal={false}>
@@ -46,26 +41,26 @@ export function LocaleSwitch({
 					onValueChange={(value) => {
 						setValue(value);
 
-						if (withLocaleInUrl) {
-							localeRouter.replace(
-								`${localePathname}?${searchParams.toString()}`,
-								{
-									locale: value,
-								},
-							);
-						} else {
-							updateLocale(value as Locale);
-							router.refresh();
-						}
+						localeRouter.replace(
+							`${localePathname}?${searchParams.toString()}`,
+							{
+								locale: value,
+							},
+						);
 					}}
 				>
-					{Object.entries(locales).map(([locale, { label }]) => {
-						return (
-							<DropdownMenuRadioItem key={locale} value={locale}>
-								{label}
-							</DropdownMenuRadioItem>
-						);
-					})}
+					{Object.entries(i18nConfig.locales).map(
+						([locale, { label }]) => {
+							return (
+								<DropdownMenuRadioItem
+									key={locale}
+									value={locale}
+								>
+									{label}
+								</DropdownMenuRadioItem>
+							);
+						},
+					)}
 				</DropdownMenuRadioGroup>
 			</DropdownMenuContent>
 		</DropdownMenu>

@@ -1,5 +1,5 @@
-import { config as i18nConfig } from "@repo/i18n/config";
 import { logger } from "@repo/logs";
+import { config, type Locale } from "../config";
 import type { mailTemplates } from "../emails";
 import { send } from "../provider";
 import type { TemplateId } from "./templates";
@@ -9,7 +9,7 @@ export async function sendEmail<T extends TemplateId>(
 	params: {
 		to: string;
 		from?: string;
-		locale?: keyof typeof i18nConfig.locales;
+		locale?: Locale;
 	} & (
 		| {
 				templateId: T;
@@ -25,7 +25,7 @@ export async function sendEmail<T extends TemplateId>(
 		  }
 	),
 ) {
-	const { to, from, locale = i18nConfig.defaultLocale } = params;
+	const { to, from, locale = config.defaultLocale as Locale } = params;
 
 	let html: string;
 	let text: string;

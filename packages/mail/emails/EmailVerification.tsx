@@ -3,8 +3,8 @@ import React from "react";
 import { createTranslator } from "use-intl/core";
 import PrimaryButton from "../components/PrimaryButton";
 import Wrapper from "../components/Wrapper";
+import { defaultLocale, defaultTranslations } from "../lib/translations";
 import type { BaseMailProps } from "../types";
-import { defaultLocale, defaultTranslations } from "../util/translations";
 
 export function EmailVerification({
 	url,
@@ -22,14 +22,14 @@ export function EmailVerification({
 
 	return (
 		<Wrapper>
-			<Text>{t("mail.emailVerification.body", { name })}</Text>
+			<Text>{t("emailVerification.body")}</Text>
 
 			<PrimaryButton href={url}>
-				{t("mail.emailVerification.confirmEmail")} &rarr;
+				{t("emailVerification.confirmEmail")} &rarr;
 			</PrimaryButton>
 
 			<Text className="text-muted-foreground text-sm">
-				{t("mail.common.openLinkInBrowser")}
+				{t("common.openLinkInBrowser")}
 				<Link href={url} className="break-all">
 					{url}
 				</Link>

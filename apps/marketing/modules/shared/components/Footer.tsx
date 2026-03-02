@@ -1,8 +1,11 @@
 import { LocaleLink } from "@i18n/routing";
 import { Logo } from "@repo/ui";
+import { useTranslations } from "next-intl";
 import { config } from "@/config";
 
 export function Footer() {
+	const t = useTranslations("common.footer");
+
 	return (
 		<footer className="border-t py-8 text-foreground/60 text-sm">
 			<div className="container grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -10,34 +13,31 @@ export function Footer() {
 					<Logo className="opacity-70 grayscale" />
 					<p className="mt-3 text-sm opacity-70">
 						© {new Date().getFullYear()} {config.appName}.{" "}
-						<a href="https://supastarter.dev">
-							Built with supastarter
-						</a>
-						.
+						<a href="https://supastarter.dev">{t("builtWith")}</a>.
 					</p>
 				</div>
 
 				<div className="flex flex-col gap-2">
 					<LocaleLink href="/blog" className="block">
-						Blog
+						{t("blog")}
 					</LocaleLink>
 
 					<a href="#features" className="block">
-						Features
+						{t("features")}
 					</a>
 
 					<a href="/#pricing" className="block">
-						Pricing
+						{t("pricing")}
 					</a>
 				</div>
 
 				<div className="flex flex-col gap-2">
 					<LocaleLink href="/legal/privacy-policy" className="block">
-						Privacy policy
+						{t("privacyPolicy")}
 					</LocaleLink>
 
 					<LocaleLink href="/legal/terms" className="block">
-						Terms and conditions
+						{t("termsAndConditions")}
 					</LocaleLink>
 				</div>
 			</div>

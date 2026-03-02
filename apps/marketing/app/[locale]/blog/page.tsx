@@ -13,7 +13,7 @@ export default async function BlogListPage() {
 	const locale = await getLocale();
 	const t = await getTranslations();
 
-	const posts = await getAllPosts();
+	const posts = await getAllPosts(locale);
 
 	return (
 		<div className="container max-w-6xl pt-24 pb-16">
@@ -23,16 +23,9 @@ export default async function BlogListPage() {
 			</div>
 
 			<div className="grid gap-8 md:grid-cols-2">
-				{posts
-					.filter((post) => post.published && locale === post.locale)
-					.sort(
-						(a, b) =>
-							new Date(b.date).getTime() -
-							new Date(a.date).getTime(),
-					)
-					.map((post) => (
-						<PostListItem post={post} key={post.path} />
-					))}
+				{posts.map((post) => (
+					<PostListItem post={post} key={post.path} />
+				))}
 			</div>
 		</div>
 	);

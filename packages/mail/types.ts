@@ -1,4 +1,4 @@
-import type { Locale } from "@repo/i18n";
+import type { Locale } from "./config";
 
 export interface SendEmailParams {
 	to: string;

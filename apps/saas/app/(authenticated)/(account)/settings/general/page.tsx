@@ -1,4 +1,3 @@
-import { config } from "@repo/i18n/config";
 import { SettingsList } from "@shared/components/SettingsList";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -26,7 +25,7 @@ export default async function AccountSettingsPage() {
 	return (
 		<SettingsList>
 			<UserAvatarForm />
-			{Object.keys(config.locales).length > 1 && <UserLanguageForm />}
+			<UserLanguageForm />
 			<ChangeNameForm />
 			<ChangeEmailForm />
 		</SettingsList>

@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
 		"@repo/api",
 		"@repo/auth",
 		"@repo/database",
+		"@repo/i18n",
 		"@repo/ui",
 	],
 	images: {

@@ -18,3 +18,5 @@ export const config = {
 	// The name of the cookie that is used to determine the locale
 	localeCookieName: "NEXT_LOCALE",
 } as const;
+
+export type Locale = keyof typeof config.locales;

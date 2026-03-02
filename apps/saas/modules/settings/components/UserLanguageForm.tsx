@@ -3,7 +3,7 @@
 import { updateLocale } from "@i18n/lib/update-locale";
 import { authClient } from "@repo/auth/client";
 import type { Locale } from "@repo/i18n";
-import { config } from "@repo/i18n/config";
+import { config as i18nConfig } from "@repo/i18n";
 import {
 	Select,
 	SelectContent,
@@ -17,8 +17,6 @@ import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
-
-const { locales } = config;
 
 export function UserLanguageForm() {
 	const currentLocale = useLocale();
@@ -52,6 +50,10 @@ export function UserLanguageForm() {
 		}
 	};
 
+	if (Object.keys(i18nConfig.locales).length <= 1) {
+		return null;
+	}
+
 	return (
 		<SettingsItem
 			title={t("settings.account.language.title")}
@@ -69,7 +71,7 @@ export function UserLanguageForm() {
 					<SelectValue />
 				</SelectTrigger>
 				<SelectContent>
-					{Object.entries(locales).map(([key, value]) => (
+					{Object.entries(i18nConfig.locales).map(([key, value]) => (
 						<SelectItem key={key} value={key}>
 							{value.label}
 						</SelectItem>

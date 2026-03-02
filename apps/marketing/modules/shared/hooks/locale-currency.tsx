@@ -1,4 +1,4 @@
-import { config } from "@repo/i18n/config";
+import { config } from "@i18n/config";
 import { useLocale } from "next-intl";
 
 export function useLocaleCurrency() {

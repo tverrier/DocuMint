@@ -1,6 +1,6 @@
-import { getAllPosts } from "@blog/lib/posts";
-import { config as i18nConfig } from "@repo/i18n/config";
-import { allLegalPages } from "content-collections";
+import { config as i18nConfig } from "@i18n/config";
+import { getUniqueBasePaths } from "@shared/lib/content";
+import { allLegalPages, allPosts } from "content-collections";
 import type { MetadataRoute } from "next";
 import { getBaseUrl } from "@/lib/base-url";
 
@@ -13,10 +13,11 @@ function localePath(locale: string, path: string): string {
 	return `${prefix}${path}`;
 }
 
-const staticMarketingPages = ["", "/changelog"];
+const staticMarketingPages = ["", "/blog", "/changelog"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-	const posts = await getAllPosts();
+	const postPaths = getUniqueBasePaths(allPosts);
+	const legalPaths = getUniqueBasePaths(allLegalPages);
 
 	return [
 		...staticMarketingPages.flatMap((page) =>
@@ -25,17 +26,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 				lastModified: new Date(),
 			})),
 		),
-		...posts.map((post) => ({
-			url: new URL(localePath(post.locale, `/blog/${post.path}`), baseUrl)
-				.href,
-			lastModified: new Date(),
-		})),
-		...allLegalPages.map((page) => ({
-			url: new URL(
-				localePath(page.locale, `/legal/${page.path}`),
-				baseUrl,
-			).href,
-			lastModified: new Date(),
-		})),
+		...postPaths.flatMap((path) =>
+			locales.map((locale) => ({
+				url: new URL(localePath(locale, `/blog/${path}`), baseUrl).href,
+				lastModified: new Date(),
+			})),
+		),
+		...legalPaths.flatMap((path) =>
+			locales.map((locale) => ({
+				url: new URL(localePath(locale, `/legal/${path}`), baseUrl)
+					.href,
+				lastModified: new Date(),
+			})),
+		),
 	];
 }

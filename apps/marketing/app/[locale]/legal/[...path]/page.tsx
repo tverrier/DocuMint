@@ -1,10 +1,7 @@
 import { PostContent } from "@blog/components/PostContent";
 import { localeRedirect } from "@i18n/routing";
-import {
-	getActivePathFromUrlParam,
-	getLocalizedDocumentWithFallback,
-} from "@shared/lib/content";
-import { allLegalPages } from "content-collections";
+import { getLegalPageByPath } from "@legal/lib/pages";
+import { getActivePathFromUrlParam } from "@shared/lib/content";
 import { getLocale } from "next-intl/server";
 
 type Params = {
@@ -19,11 +16,7 @@ export async function generateMetadata(props: { params: Promise<Params> }) {
 
 	const locale = await getLocale();
 	const activePath = getActivePathFromUrlParam(path);
-	const page = getLocalizedDocumentWithFallback(
-		allLegalPages,
-		activePath,
-		locale,
-	);
+	const page = await getLegalPageByPath(activePath, { locale });
 
 	return {
 		title: page?.title,
@@ -33,21 +26,18 @@ export async function generateMetadata(props: { params: Promise<Params> }) {
 	};
 }
 
-export default async function BlogPostPage(props: { params: Promise<Params> }) {
+export default async function LegalPage(props: { params: Promise<Params> }) {
 	const params = await props.params;
 
 	const { path } = params;
 
 	const locale = await getLocale();
 	const activePath = getActivePathFromUrlParam(path);
-	const page = getLocalizedDocumentWithFallback(
-		allLegalPages,
-		activePath,
-		locale,
-	);
+	const page = await getLegalPageByPath(activePath, { locale });
 
 	if (!page) {
 		localeRedirect({ href: "/", locale });
+		return;
 	}
 
 	const { title, body } = page;
