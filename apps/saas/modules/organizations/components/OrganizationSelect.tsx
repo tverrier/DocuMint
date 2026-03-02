@@ -39,7 +39,7 @@ export function OrganzationSelect({
 	className?: string;
 	collapsed?: boolean;
 }) {
-	const t = useTranslations();
+	const t = useTranslations("organizations.organizationSelect");
 	const { user } = useSession();
 	const router = useRouter();
 	const { activeOrganization, setActiveOrganization } =
@@ -117,9 +117,7 @@ export function OrganzationSelect({
 						{!collapsed && (
 							<div className="flex min-w-0 flex-1 flex-col">
 								<span className="truncate text-sm font-semibold text-foreground">
-									{t(
-										"organizations.organizationSelect.personalAccount",
-									)}
+									{t("personalAccount")}
 								</span>
 								{paymentsConfig.billingAttachedTo === "user" &&
 									userActivePlan && (
@@ -145,7 +143,7 @@ export function OrganzationSelect({
 			<TooltipContent side="right">
 				{activeOrganization
 					? activeOrganization.name
-					: t("organizations.organizationSelect.personalAccount")}
+					: t("personalAccount")}
 			</TooltipContent>
 		</Tooltip>
 	) : (
@@ -167,9 +165,7 @@ export function OrganzationSelect({
 						}}
 					>
 						<DropdownMenuLabel className="text-foreground/60 text-xs">
-							{t(
-								"organizations.organizationSelect.personalAccount",
-							)}
+							{t("personalAccount")}
 						</DropdownMenuLabel>
 						<DropdownMenuRadioItem
 							value={user.id}
@@ -197,7 +193,7 @@ export function OrganzationSelect({
 				}}
 			>
 				<DropdownMenuLabel className="text-foreground/60 text-xs">
-					{t("organizations.organizationSelect.organizations")}
+					{t("organizations")}
 				</DropdownMenuLabel>
 				{allOrganizations?.map((organization) => (
 					<DropdownMenuRadioItem
@@ -225,9 +221,7 @@ export function OrganzationSelect({
 					>
 						<Link href="/new-organization">
 							<PlusIcon className="mr-2 size-6 rounded-md bg-primary/20 p-1" />
-							{t(
-								"organizations.organizationSelect.createNewOrganization",
-							)}
+							{t("createNewOrganization")}
 						</Link>
 					</DropdownMenuItem>
 				</DropdownMenuGroup>

@@ -14,7 +14,8 @@ export function ActivePlan({
 	organizationId?: string;
 	seats?: number;
 }) {
-	const t = useTranslations();
+	const t = useTranslations("settings.billing.activePlan");
+	const tPricing = useTranslations("pricing");
 	const format = useFormatter();
 	const { planData } = usePlanData();
 	const { activePlan } = usePurchases(organizationId);
@@ -32,7 +33,7 @@ export function ActivePlan({
 	const price = "price" in activePlan ? activePlan.price : null;
 
 	return (
-		<SettingsItem title={t("settings.billing.activePlan.title")}>
+		<SettingsItem title={t("title")}>
 			<div className="rounded-lg border p-4">
 				<div className="">
 					<div className="flex items-center gap-2">
@@ -74,10 +75,10 @@ export function ActivePlan({
 								<span className="font-normal text-xs opacity-60">
 									{" / "}
 									{price.interval === "month"
-										? t("pricing.month", {
+										? tPricing("month", {
 												count: 1,
 											})
-										: t("pricing.year", {
+										: tPricing("year", {
 												count: 1,
 											})}
 								</span>
@@ -87,7 +88,7 @@ export function ActivePlan({
 								price.seatBased && (
 									<span className="font-normal text-xs opacity-60">
 										{" / "}
-										{t("pricing.perSeat")}
+										{tPricing("perSeat")}
 									</span>
 								)}
 						</strong>

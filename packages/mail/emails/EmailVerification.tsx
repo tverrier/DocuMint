@@ -17,15 +17,18 @@ export function EmailVerification({
 } & BaseMailProps) {
 	const t = createTranslator({
 		locale,
-		messages: translations,
+		messages: {
+			...translations.emailVerification,
+			common: translations.common,
+		},
 	});
 
 	return (
 		<Wrapper>
-			<Text>{t("emailVerification.body")}</Text>
+			<Text>{t("body")}</Text>
 
 			<PrimaryButton href={url}>
-				{t("emailVerification.confirmEmail")} &rarr;
+				{t("confirmEmail")} &rarr;
 			</PrimaryButton>
 
 			<Text className="text-muted-foreground text-sm">

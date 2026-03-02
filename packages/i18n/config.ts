@@ -10,6 +10,14 @@ export const config = {
 			label: "Deutsch",
 			currency: "USD",
 		},
+		es: {
+			label: "Español",
+			currency: "USD",
+		},
+		fr: {
+			label: "Français",
+			currency: "USD",
+		},
 	},
 	// The default locale is used if no locale is provided
 	defaultLocale: "en",

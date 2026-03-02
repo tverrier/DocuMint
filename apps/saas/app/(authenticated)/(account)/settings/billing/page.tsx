@@ -9,10 +9,10 @@ import { getTranslations } from "next-intl/server";
 import { getSession } from "@/modules/auth/lib/server";
 
 export async function generateMetadata() {
-	const t = await getTranslations();
+	const t = await getTranslations("settings.billing");
 
 	return {
-		title: t("settings.billing.title"),
+		title: t("title"),
 	};
 }
 

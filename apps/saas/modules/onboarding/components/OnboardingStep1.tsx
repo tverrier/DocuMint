@@ -25,7 +25,7 @@ const formSchema = z.object({
 });
 
 export function OnboardingStep1({ onCompleted }: { onCompleted: () => void }) {
-	const t = useTranslations();
+	const t = useTranslations("onboarding");
 	const { user } = useSession();
 	const form = useForm({
 		resolver: zodResolver(formSchema),
@@ -52,7 +52,7 @@ export function OnboardingStep1({ onCompleted }: { onCompleted: () => void }) {
 		} catch {
 			form.setError("root", {
 				type: "server",
-				message: t("onboarding.notifications.accountSetupFailed"),
+				message: t("notifications.accountSetupFailed"),
 			});
 		}
 	});
@@ -69,9 +69,7 @@ export function OnboardingStep1({ onCompleted }: { onCompleted: () => void }) {
 						name="name"
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel>
-									{t("onboarding.account.name")}
-								</FormLabel>
+								<FormLabel>{t("account.name")}</FormLabel>
 								<FormControl>
 									<Input {...field} />
 								</FormControl>
@@ -81,12 +79,10 @@ export function OnboardingStep1({ onCompleted }: { onCompleted: () => void }) {
 
 					<FormItem className="flex items-center justify-between gap-4">
 						<div>
-							<FormLabel>
-								{t("onboarding.account.avatar")}
-							</FormLabel>
+							<FormLabel>{t("account.avatar")}</FormLabel>
 
 							<FormDescription>
-								{t("onboarding.account.avatarDescription")}
+								{t("account.avatarDescription")}
 							</FormDescription>
 						</div>
 						<FormControl>
@@ -102,7 +98,7 @@ export function OnboardingStep1({ onCompleted }: { onCompleted: () => void }) {
 					</FormItem>
 
 					<Button type="submit" loading={form.formState.isSubmitting}>
-						{t("onboarding.continue")}
+						{t("continue")}
 						<ArrowRightIcon className="ml-2 size-4" />
 					</Button>
 				</form>

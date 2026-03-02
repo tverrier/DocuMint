@@ -12,15 +12,15 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export async function generateMetadata() {
-	const t = await getTranslations();
+	const t = await getTranslations("choosePlan");
 
 	return {
-		title: t("choosePlan.title"),
+		title: t("title"),
 	};
 }
 
 export default async function ChoosePlanPage() {
-	const t = await getTranslations();
+	const t = await getTranslations("choosePlan");
 	const session = await getSession();
 
 	if (!session) {
@@ -53,10 +53,10 @@ export default async function ChoosePlanPage() {
 		<AuthWrapper contentClass="max-w-5xl">
 			<div className="mb-4 text-center">
 				<h1 className="text-center font-bold text-2xl lg:text-3xl">
-					{t("choosePlan.title")}
+					{t("title")}
 				</h1>
 				<p className="text-muted-foreground text-sm lg:text-base">
-					{t("choosePlan.description")}
+					{t("description")}
 				</p>
 			</div>
 

@@ -29,7 +29,7 @@ const formSchema = z.object({
 });
 
 export function ResetPasswordForm() {
-	const t = useTranslations();
+	const t = useTranslations("auth.resetPassword");
 	const { user } = useSession();
 	const router = useRouter();
 	const { getAuthErrorMessage } = useAuthErrorMessages();
@@ -70,19 +70,13 @@ export function ResetPasswordForm() {
 
 	return (
 		<>
-			<h1 className="font-bold text-xl md:text-2xl">
-				{t("auth.resetPassword.title")}
-			</h1>
-			<p className="mt-1 mb-6 text-foreground/60">
-				{t("auth.resetPassword.message")}{" "}
-			</p>
+			<h1 className="font-bold text-xl md:text-2xl">{t("title")}</h1>
+			<p className="mt-1 mb-6 text-foreground/60">{t("message")} </p>
 
 			{form.formState.isSubmitSuccessful ? (
 				<Alert variant="success">
 					<MailboxIcon />
-					<AlertTitle>
-						{t("auth.resetPassword.hints.success")}
-					</AlertTitle>
+					<AlertTitle>{t("hints.success")}</AlertTitle>
 				</Alert>
 			) : (
 				<Form {...form}>
@@ -104,9 +98,7 @@ export function ResetPasswordForm() {
 							name="password"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>
-										{t("auth.resetPassword.newPassword")}
-									</FormLabel>
+									<FormLabel>{t("newPassword")}</FormLabel>
 									<FormControl>
 										<PasswordInput
 											autoComplete="new-password"
@@ -119,7 +111,7 @@ export function ResetPasswordForm() {
 						/>
 
 						<Button loading={form.formState.isSubmitting}>
-							{t("auth.resetPassword.submit")}
+							{t("submit")}
 						</Button>
 					</form>
 				</Form>
@@ -128,7 +120,7 @@ export function ResetPasswordForm() {
 			<div className="mt-6 text-center text-sm">
 				<Link href="/login">
 					<ArrowLeftIcon className="mr-1 inline size-4 align-middle" />
-					{t("auth.resetPassword.backToSignin")}
+					{t("backToSignin")}
 				</Link>
 			</div>
 		</>

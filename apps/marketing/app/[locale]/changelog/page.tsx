@@ -7,17 +7,13 @@ export default async function ChangelogPage(props: {
 	const { locale } = await props.params;
 	setRequestLocale(locale);
 
-	const t = await getTranslations();
+	const t = await getTranslations({ locale, namespace: "changelog" });
 
 	return (
 		<div className="container max-w-3xl pt-24 pb-16">
 			<div className="mb-12 text-balance pt-8 text-center">
-				<h1 className="mb-2 font-bold text-5xl">
-					{t("changelog.title")}
-				</h1>
-				<p className="text-lg opacity-50">
-					{t("changelog.description")}
-				</p>
+				<h1 className="mb-2 font-bold text-5xl">{t("title")}</h1>
+				<p className="text-lg opacity-50">{t("description")}</p>
 			</div>
 
 			<ChangelogSection />

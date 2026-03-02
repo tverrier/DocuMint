@@ -12,13 +12,10 @@ export function ChangePlan({
 	userId?: string;
 	activePlanId?: string;
 }) {
-	const t = useTranslations();
+	const t = useTranslations("settings.billing.changePlan");
 
 	return (
-		<SettingsItem
-			title={t("settings.billing.changePlan.title")}
-			description={t("settings.billing.changePlan.description")}
-		>
+		<SettingsItem title={t("title")} description={t("description")}>
 			<PricingTable
 				organizationId={organizationId}
 				userId={userId}

@@ -20,10 +20,10 @@ import { SetPasswordForm } from "@/modules/settings/components/SetPassword";
 import { TwoFactorBlock } from "@/modules/settings/components/TwoFactorBlock";
 
 export async function generateMetadata() {
-	const t = await getTranslations();
+	const t = await getTranslations("settings.account.security");
 
 	return {
-		title: t("settings.account.security.title"),
+		title: t("title"),
 	};
 }
 

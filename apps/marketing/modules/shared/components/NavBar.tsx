@@ -19,7 +19,8 @@ import { useDebounceCallback } from "usehooks-ts";
 import { config } from "@/config";
 
 export function NavBar() {
-	const t = useTranslations();
+	const t = useTranslations("common.menu");
+	const tAria = useTranslations("common.aria");
 	const localePathname = useLocalePathname();
 
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -56,29 +57,29 @@ export function NavBar() {
 		href: string;
 	}[] = [
 		{
-			label: t("common.menu.pricing"),
+			label: t("pricing"),
 			href: "/#pricing",
 		},
 		{
-			label: t("common.menu.faq"),
+			label: t("faq"),
 			href: "/#faq",
 		},
 		{
-			label: t("common.menu.blog"),
+			label: t("blog"),
 			href: "/blog",
 		},
 		{
-			label: t("common.menu.changelog"),
+			label: t("changelog"),
 			href: "/changelog",
 		},
 		{
-			label: t("common.menu.contact"),
+			label: t("contact"),
 			href: "/contact",
 		},
 		...(config.docsUrl
 			? [
 					{
-						label: t("common.menu.docs"),
+						label: t("docs"),
 						href: config.docsUrl,
 					},
 				]
@@ -117,7 +118,7 @@ export function NavBar() {
 								key={menuItem.href}
 								href={menuItem.href}
 								className={cn(
-									"block px-3 py-2 font-medium text-foreground/80 text-sm",
+									"block shrink-0 px-3 py-2 font-medium text-foreground/80 text-sm",
 									isMenuItemActive(menuItem.href)
 										? "font-bold text-foreground"
 										: "",
@@ -144,7 +145,7 @@ export function NavBar() {
 									className="lg:hidden"
 									size="icon"
 									variant="secondary"
-									aria-label={t("common.aria.menu")}
+									aria-label={tAria("menu")}
 								>
 									<MenuIcon className="size-4" />
 								</Button>
@@ -158,7 +159,7 @@ export function NavBar() {
 											href={menuItem.href}
 											onClick={handleMobileMenuClose}
 											className={cn(
-												"block px-3 py-2 font-medium text-base text-foreground/80",
+												"block shrink-0 px-3 py-2 font-medium text-base text-foreground/80",
 												isMenuItemActive(menuItem.href)
 													? "font-bold text-foreground"
 													: "",
@@ -176,7 +177,7 @@ export function NavBar() {
 											onClick={handleMobileMenuClose}
 											prefetch
 										>
-											{t("common.menu.login")}
+											{t("login")}
 										</NextLink>
 									)}
 								</div>
@@ -190,7 +191,7 @@ export function NavBar() {
 								variant="secondary"
 							>
 								<NextLink href={config.saasUrl} prefetch>
-									{t("common.menu.login")}
+									{t("login")}
 								</NextLink>
 							</Button>
 						)}

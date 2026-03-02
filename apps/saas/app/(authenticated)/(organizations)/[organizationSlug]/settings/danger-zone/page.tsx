@@ -3,10 +3,10 @@ import { getTranslations } from "next-intl/server";
 import { DeleteOrganizationForm } from "@/modules/organizations/components/DeleteOrganizationForm";
 
 export async function generateMetadata() {
-	const t = await getTranslations();
+	const t = await getTranslations("organizations.settings.dangerZone");
 
 	return {
-		title: t("organizations.settings.dangerZone.title"),
+		title: t("title"),
 	};
 }
 

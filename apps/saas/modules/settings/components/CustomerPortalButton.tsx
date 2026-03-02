@@ -8,7 +8,7 @@ import { CreditCardIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 export function CustomerPortalButton({ purchaseId }: { purchaseId: string }) {
-	const t = useTranslations();
+	const t = useTranslations("settings.billing.createCustomerPortal");
 	const createCustomerPortalMutation = useMutation(
 		orpc.payments.createCustomerPortalLink.mutationOptions(),
 	);
@@ -23,11 +23,7 @@ export function CustomerPortalButton({ purchaseId }: { purchaseId: string }) {
 
 			window.location.href = customerPortalLink;
 		} catch {
-			toastError(
-				t(
-					"settings.billing.createCustomerPortal.notifications.error.title",
-				),
-			);
+			toastError(t("notifications.error.title"));
 		}
 	};
 
@@ -39,7 +35,7 @@ export function CustomerPortalButton({ purchaseId }: { purchaseId: string }) {
 			loading={createCustomerPortalMutation.isPending}
 		>
 			<CreditCardIcon className="mr-2 size-4" />
-			{t("settings.billing.createCustomerPortal.label")}
+			{t("label")}
 		</Button>
 	);
 }

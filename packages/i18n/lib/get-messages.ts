@@ -7,11 +7,8 @@ async function importLocaleMessages<T>(
 	locale: Locale,
 	scope: TranslationScope,
 ): Promise<T> {
-	return (
-		await import(
-			`../translations/${locale}/${scope}.json`
-		)
-	).default as T;
+	return (await import(`../translations/${locale}/${scope}.json`))
+		.default as T;
 }
 
 export async function getMessagesForLocale<T = Record<string, unknown>>(

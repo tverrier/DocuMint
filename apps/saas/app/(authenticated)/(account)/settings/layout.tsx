@@ -13,7 +13,7 @@ import type { PropsWithChildren } from "react";
 import { getSession } from "@/modules/auth/lib/server";
 import { SettingsMenu } from "@/modules/settings/components/SettingsMenu";
 export default async function SettingsLayout({ children }: PropsWithChildren) {
-	const t = await getTranslations();
+	const t = await getTranslations("settings");
 	const session = await getSession();
 
 	if (!session) {
@@ -22,7 +22,7 @@ export default async function SettingsLayout({ children }: PropsWithChildren) {
 
 	const menuItems = [
 		{
-			title: t("settings.menu.account.title"),
+			title: t("menu.account.title"),
 			avatar: (
 				<UserAvatar
 					name={session.user.name ?? ""}
@@ -31,19 +31,19 @@ export default async function SettingsLayout({ children }: PropsWithChildren) {
 			),
 			items: [
 				{
-					title: t("settings.menu.account.general"),
+					title: t("menu.account.general"),
 					href: "/settings/general",
 					icon: <SettingsIcon className="size-4 opacity-50" />,
 				},
 				{
-					title: t("settings.menu.account.security"),
+					title: t("menu.account.security"),
 					href: "/settings/security",
 					icon: <LockKeyholeIcon className="size-4 opacity-50" />,
 				},
 				...(paymentsConfig.billingAttachedTo === "user"
 					? [
 							{
-								title: t("settings.menu.account.billing"),
+								title: t("menu.account.billing"),
 								href: "/settings/billing",
 								icon: (
 									<CreditCardIcon className="size-4 opacity-50" />
@@ -52,7 +52,7 @@ export default async function SettingsLayout({ children }: PropsWithChildren) {
 						]
 					: []),
 				{
-					title: t("settings.menu.account.dangerZone"),
+					title: t("menu.account.dangerZone"),
 					href: "/settings/danger-zone",
 					icon: <TriangleAlertIcon className="size-4 opacity-50" />,
 				},
@@ -63,8 +63,8 @@ export default async function SettingsLayout({ children }: PropsWithChildren) {
 	return (
 		<>
 			<PageHeader
-				title={t("settings.account.title")}
-				subtitle={t("settings.account.subtitle")}
+				title={t("account.title")}
+				subtitle={t("account.subtitle")}
 			/>
 
 			<SettingsMenu menuItems={menuItems} className="mb-6" />

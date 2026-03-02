@@ -42,7 +42,7 @@ export default async function BlogPostPage(props: { params: Promise<Params> }) {
 	const { path, locale } = await props.params;
 	setRequestLocale(locale);
 
-	const t = await getTranslations();
+	const t = await getTranslations({ locale, namespace: "blog" });
 
 	const slug = getActivePathFromUrlParam(path);
 	const post = await getPostBySlug(slug, { locale });
@@ -57,9 +57,7 @@ export default async function BlogPostPage(props: { params: Promise<Params> }) {
 		<div className="container pt-24 pb-16">
 			<div className="">
 				<div className="mb-12">
-					<LocaleLink href="/blog">
-						&larr; {t("blog.back")}
-					</LocaleLink>
+					<LocaleLink href="/blog">&larr; {t("back")}</LocaleLink>
 				</div>
 
 				<div className="max-w-2xl mx-auto text-center">

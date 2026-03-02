@@ -489,6 +489,7 @@
 					"title": "Connected accounts"
 				},
 				"passkeys": {
+					"addPasskey": "Add passkey",
 					"description": "Use passkeys as a secure alternative to passwords.",
 					"notifications": {
 						"addPasskey": {

@@ -11,7 +11,8 @@ import { useActiveOrganization } from "@/modules/organizations/hooks/use-active-
 import { useOrganizationListQuery } from "@/modules/organizations/lib/api";
 
 export function DeleteOrganizationForm() {
-	const t = useTranslations();
+	const t = useTranslations("organizations.settings.deleteOrganization");
+	const tSettings = useTranslations("organizations.settings");
 	const router = useRouter();
 	const { confirm } = useConfirmationAlert();
 	const { refetch: reloadOrganizations } = useOrganizationListQuery();
@@ -24,10 +25,8 @@ export function DeleteOrganizationForm() {
 
 	const handleDelete = async () => {
 		confirm({
-			title: t("organizations.settings.deleteOrganization.title"),
-			message: t(
-				"organizations.settings.deleteOrganization.confirmation",
-			),
+			title: t("title"),
+			message: t("confirmation"),
 			destructive: true,
 			onConfirm: async () => {
 				const { error } = await authClient.organization.delete({
@@ -36,18 +35,12 @@ export function DeleteOrganizationForm() {
 
 				if (error) {
 					toastError(
-						t(
-							"organizations.settings.notifications.organizationNotDeleted",
-						),
+						tSettings("notifications.organizationNotDeleted"),
 					);
 					return;
 				}
 
-				toastSuccess(
-					t(
-						"organizations.settings.notifications.organizationDeleted",
-					),
-				);
+				toastSuccess(tSettings("notifications.organizationDeleted"));
 				await setActiveOrganization(null);
 				await reloadOrganizations();
 				router.replace("/");
@@ -56,16 +49,10 @@ export function DeleteOrganizationForm() {
 	};
 
 	return (
-		<SettingsItem
-			danger
-			title={t("organizations.settings.deleteOrganization.title")}
-			description={t(
-				"organizations.settings.deleteOrganization.description",
-			)}
-		>
+		<SettingsItem danger title={t("title")} description={t("description")}>
 			<div className="mt-4 flex justify-end">
 				<Button variant="destructive" onClick={handleDelete}>
-					{t("organizations.settings.deleteOrganization.submit")}
+					{t("submit")}
 				</Button>
 			</div>
 		</SettingsItem>

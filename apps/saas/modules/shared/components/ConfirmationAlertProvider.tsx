@@ -33,7 +33,7 @@ const ConfirmationAlertContext = createContext<{
 });
 
 export function ConfirmationAlertProvider({ children }: PropsWithChildren) {
-	const t = useTranslations();
+	const t = useTranslations("common.confirmation");
 	const [confirmOptions, setConfirmOptions] = useState<ConfirmOptions | null>(
 		null,
 	);
@@ -64,8 +64,7 @@ export function ConfirmationAlertProvider({ children }: PropsWithChildren) {
 
 					<AlertDialogFooter>
 						<AlertDialogCancel>
-							{confirmOptions?.cancelLabel ??
-								t("common.confirmation.cancel")}
+							{confirmOptions?.cancelLabel ?? t("cancel")}
 						</AlertDialogCancel>
 						<Button
 							variant={
@@ -78,8 +77,7 @@ export function ConfirmationAlertProvider({ children }: PropsWithChildren) {
 								setConfirmOptions(null);
 							}}
 						>
-							{confirmOptions?.confirmLabel ??
-								t("common.confirmation.confirm")}
+							{confirmOptions?.confirmLabel ?? t("confirm")}
 						</Button>
 					</AlertDialogFooter>
 				</AlertDialogContent>

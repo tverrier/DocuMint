@@ -20,7 +20,7 @@ import { useState } from "react";
 
 export function UserLanguageForm() {
 	const currentLocale = useLocale();
-	const t = useTranslations();
+	const t = useTranslations("settings.account.language");
 	const router = useRouter();
 	const [locale, setLocale] = useState<Locale | undefined>(
 		currentLocale as Locale,
@@ -44,9 +44,9 @@ export function UserLanguageForm() {
 		try {
 			await updateLocaleMutation.mutateAsync();
 
-			toastSuccess(t("settings.account.language.notifications.success"));
+			toastSuccess(t("notifications.success"));
 		} catch {
-			toastError(t("settings.account.language.notifications.error"));
+			toastError(t("notifications.error"));
 		}
 	};
 
@@ -55,10 +55,7 @@ export function UserLanguageForm() {
 	}
 
 	return (
-		<SettingsItem
-			title={t("settings.account.language.title")}
-			description={t("settings.account.language.description")}
-		>
+		<SettingsItem title={t("title")} description={t("description")}>
 			<Select
 				value={locale}
 				onValueChange={(value) => {

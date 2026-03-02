@@ -17,7 +17,8 @@ const formSchema = z.object({
 
 export function ChangeEmailForm() {
 	const { user, reloadSession } = useSession();
-	const t = useTranslations();
+	const t = useTranslations("settings.account.changeEmail");
+	const tSettings = useTranslations("settings");
 
 	const form = useForm({
 		resolver: zodResolver(formSchema),
@@ -32,20 +33,17 @@ export function ChangeEmailForm() {
 		});
 
 		if (error) {
-			toastError(t("settings.account.changeEmail.notifications.error"));
+			toastError(t("notifications.error"));
 			return;
 		}
 
-		toastSuccess(t("settings.account.changeEmail.notifications.success"));
+		toastSuccess(t("notifications.success"));
 
 		reloadSession();
 	});
 
 	return (
-		<SettingsItem
-			title={t("settings.account.changeEmail.title")}
-			description={t("settings.account.changeEmail.description")}
-		>
+		<SettingsItem title={t("title")} description={t("description")}>
 			<form
 				onSubmit={(e) => {
 					e.preventDefault();
@@ -65,7 +63,7 @@ export function ChangeEmailForm() {
 							)
 						}
 					>
-						{t("settings.save")}
+						{tSettings("save")}
 					</Button>
 				</div>
 			</form>

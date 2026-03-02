@@ -6,10 +6,10 @@ import { getActiveOrganization, getSession } from "@/modules/auth/lib/server";
 import { InviteMemberForm } from "@/modules/organizations/components/InviteMemberForm";
 import { OrganizationMembersBlock } from "@/modules/organizations/components/OrganizationMembersBlock";
 export async function generateMetadata() {
-	const t = await getTranslations();
+	const t = await getTranslations("organizations.settings");
 
 	return {
-		title: t("organizations.settings.title"),
+		title: t("title"),
 	};
 }
 

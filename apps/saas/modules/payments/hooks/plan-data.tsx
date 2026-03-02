@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 type ProductReferenceId = keyof typeof config.plans;
 
 export function usePlanData() {
-	const t = useTranslations();
+	const t = useTranslations("pricing.products");
 
 	const planData: Record<
 		ProductReferenceId,
@@ -16,35 +16,35 @@ export function usePlanData() {
 		}
 	> = {
 		free: {
-			title: t("pricing.products.free.title"),
-			description: t("pricing.products.free.description"),
+			title: t("free.title"),
+			description: t("free.description"),
 			features: [
-				t("pricing.products.free.features.anotherFeature"),
-				t("pricing.products.free.features.limitedSupport"),
+				t("free.features.anotherFeature"),
+				t("free.features.limitedSupport"),
 			],
 		},
 		pro: {
-			title: t("pricing.products.pro.title"),
-			description: t("pricing.products.pro.description"),
+			title: t("pro.title"),
+			description: t("pro.description"),
 			features: [
-				t("pricing.products.pro.features.anotherFeature"),
-				t("pricing.products.pro.features.fullSupport"),
+				t("pro.features.anotherFeature"),
+				t("pro.features.fullSupport"),
 			],
 		},
 		enterprise: {
-			title: t("pricing.products.enterprise.title"),
-			description: t("pricing.products.enterprise.description"),
+			title: t("enterprise.title"),
+			description: t("enterprise.description"),
 			features: [
-				t("pricing.products.enterprise.features.unlimitedProjects"),
-				t("pricing.products.enterprise.features.enterpriseSupport"),
+				t("enterprise.features.unlimitedProjects"),
+				t("enterprise.features.enterpriseSupport"),
 			],
 		},
 		lifetime: {
-			title: t("pricing.products.lifetime.title"),
-			description: t("pricing.products.lifetime.description"),
+			title: t("lifetime.title"),
+			description: t("lifetime.description"),
 			features: [
-				t("pricing.products.lifetime.features.noRecurringCosts"),
-				t("pricing.products.lifetime.features.extendSupport"),
+				t("lifetime.features.noRecurringCosts"),
+				t("lifetime.features.extendSupport"),
 			],
 		},
 	};

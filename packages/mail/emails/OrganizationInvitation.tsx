@@ -17,23 +17,26 @@ export function OrganizationInvitation({
 } & BaseMailProps) {
 	const t = createTranslator({
 		locale,
-		messages: translations,
+		messages: {
+			...translations.organizationInvitation,
+			common: translations.common,
+		},
 	});
 
 	return (
 		<Wrapper>
 			<Heading className="text-xl">
-				{t.markup("organizationInvitation.headline", {
+				{t.markup("headline", {
 					organizationName,
 					strong: (chunks) => `<strong>${chunks}</strong>`,
 				})}
 			</Heading>
 			<Text>
-				{t("organizationInvitation.body", { organizationName })}
+				{t("body", { organizationName })}
 			</Text>
 
 			<PrimaryButton href={url}>
-				{t("organizationInvitation.join")}
+				{t("join")}
 			</PrimaryButton>
 
 			<Text className="mt-4 text-muted-foreground text-sm">

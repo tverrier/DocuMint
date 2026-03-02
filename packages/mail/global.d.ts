@@ -1,5 +1,5 @@
-import type { Messages } from "./lib/i18n";
+import type { MailMessages } from "@repo/i18n";
 
 declare global {
-	interface IntlMessages extends Messages {}
+	interface IntlMessages extends MailMessages {}
 }

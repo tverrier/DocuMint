@@ -48,7 +48,7 @@ export function OrganizationInvitationsList({
 }: {
 	organizationId: string;
 }) {
-	const t = useTranslations();
+	const t = useTranslations("organizations.settings.members");
 	const queryClient = useQueryClient();
 	const { user } = useSession();
 	const formatter = useFormatter();
@@ -82,19 +82,17 @@ export function OrganizationInvitationsList({
 			},
 			{
 				loading: t(
-					"organizations.settings.members.notifications.revokeInvitation.loading.description",
+					"notifications.revokeInvitation.loading.description",
 				),
 				success: () => {
 					queryClient.invalidateQueries({
 						queryKey: fullOrganizationQueryKey(organizationId),
 					});
 					return t(
-						"organizations.settings.members.notifications.revokeInvitation.success.description",
+						"notifications.revokeInvitation.success.description",
 					);
 				},
-				error: t(
-					"organizations.settings.members.notifications.revokeInvitation.error.description",
-				),
+				error: t("notifications.revokeInvitation.error.description"),
 			},
 		);
 	};
@@ -126,23 +124,20 @@ export function OrganizationInvitationsList({
 							<span className="flex items-center gap-0.5">
 								<InvitationStatusIcon className="size-3" />
 								{t(
-									`organizations.settings.members.invitations.invitationStatus.${row.original.status}`,
+									`invitations.invitationStatus.${row.original.status}`,
 								)}
 							</span>
 							<span>-</span>
 							<span>
-								{t(
-									"organizations.settings.members.invitations.expiresAt",
-									{
-										date: formatter.dateTime(
-											new Date(row.original.expiresAt),
-											{
-												dateStyle: "medium",
-												timeStyle: "short",
-											},
-										),
-									},
-								)}
+								{t("invitations.expiresAt", {
+									date: formatter.dateTime(
+										new Date(row.original.expiresAt),
+										{
+											dateStyle: "medium",
+											timeStyle: "short",
+										},
+									),
+								})}
 							</span>
 						</small>
 					</div>
@@ -179,9 +174,7 @@ export function OrganizationInvitationsList({
 										}
 									>
 										<MailXIcon className="mr-2 size-4" />
-										{t(
-											"organizations.settings.members.invitations.revoke",
-										)}
+										{t("invitations.revoke")}
 									</DropdownMenuItem>
 								</DropdownMenuContent>
 							</DropdownMenu>
@@ -227,9 +220,7 @@ export function OrganizationInvitationsList({
 								colSpan={columns.length}
 								className="h-24 text-center"
 							>
-								{t(
-									"organizations.settings.members.invitations.empty",
-								)}
+								{t("invitations.empty")}
 							</TableCell>
 						</TableRow>
 					)}

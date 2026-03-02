@@ -16,15 +16,15 @@ export function ForgotPassword({
 } & BaseMailProps) {
 	const t = createTranslator({
 		locale,
-		messages: translations,
+		messages: { ...translations.forgotPassword, common: translations.common },
 	});
 
 	return (
 		<Wrapper>
-			<Text>{t("forgotPassword.body")}</Text>
+			<Text>{t("body")}</Text>
 
 			<PrimaryButton href={url}>
-				{t("forgotPassword.resetPassword")} &rarr;
+				{t("resetPassword")} &rarr;
 			</PrimaryButton>
 
 			<Text className="text-muted-foreground text-sm">

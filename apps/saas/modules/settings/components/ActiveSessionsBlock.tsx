@@ -12,7 +12,7 @@ import { useSession } from "@/modules/auth/hooks/use-session";
 import { sessionQueryKey } from "@/modules/auth/lib/api";
 
 export function ActiveSessionsBlock() {
-	const t = useTranslations();
+	const t = useTranslations("settings.account.security.activeSessions");
 	const queryClient = useQueryClient();
 	const { session: currentSession } = useSession();
 
@@ -36,11 +36,7 @@ export function ActiveSessionsBlock() {
 			},
 			{
 				onSuccess: async () => {
-					toastSuccess(
-						t(
-							"settings.account.security.activeSessions.notifications.revokeSession.success",
-						),
-					);
+					toastSuccess(t("notifications.revokeSession.success"));
 
 					if (currentSession?.token === token) {
 						await queryClient.refetchQueries({
@@ -62,12 +58,7 @@ export function ActiveSessionsBlock() {
 	};
 
 	return (
-		<SettingsItem
-			title={t("settings.account.security.activeSessions.title")}
-			description={t(
-				"settings.account.security.activeSessions.description",
-			)}
-		>
+		<SettingsItem title={t("title")} description={t("description")}>
 			<div className="grid grid-cols-1 gap-2">
 				{isPending ? (
 					<div className="flex gap-2">
@@ -89,9 +80,7 @@ export function ActiveSessionsBlock() {
 								<div>
 									<strong className="block text-sm">
 										{session.id === currentSession?.id
-											? t(
-													"settings.account.security.activeSessions.currentSession",
-												)
+											? t("currentSession")
 											: session.ipAddress}
 									</strong>
 									<small className="block text-foreground/60 text-xs leading-tight">

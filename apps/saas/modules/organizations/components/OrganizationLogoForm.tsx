@@ -15,7 +15,8 @@ import { CropImageDialog } from "../../settings/components/CropImageDialog";
 import { OrganizationLogo } from "./OrganizationLogo";
 
 export function OrganizationLogoForm() {
-	const t = useTranslations();
+	const t = useTranslations("organizations.settings.logo");
+	const tAvatar = useTranslations("settings.account.avatar");
 	const [uploading, setUploading] = useState(false);
 	const [cropDialogOpen, setCropDialogOpen] = useState(false);
 	const [image, setImage] = useState<File | null>(null);
@@ -77,24 +78,21 @@ export function OrganizationLogoForm() {
 				throw error;
 			}
 
-			toastSuccess(t("settings.account.avatar.notifications.success"));
+			toastSuccess(tAvatar("notifications.success"));
 
 			refetchActiveOrganization();
 			queryClient.invalidateQueries({
 				queryKey: organizationListQueryKey,
 			});
 		} catch {
-			toastError(t("settings.account.avatar.notifications.error"));
+			toastError(tAvatar("notifications.error"));
 		} finally {
 			setUploading(false);
 		}
 	};
 
 	return (
-		<SettingsItem
-			title={t("organizations.settings.logo.title")}
-			description={t("organizations.settings.logo.description")}
-		>
+		<SettingsItem title={t("title")} description={t("description")}>
 			<div
 				className="relative size-24 rounded-full"
 				{...(getRootProps() as HTMLAttributes<HTMLDivElement>)}

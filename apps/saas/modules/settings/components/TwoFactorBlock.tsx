@@ -29,7 +29,8 @@ import { useSession } from "@/modules/auth/hooks/use-session";
 import { useUserAccountsQuery } from "@/modules/auth/lib/api";
 
 export function TwoFactorBlock() {
-	const t = useTranslations();
+	const t = useTranslations("settings.account.security.twoFactor");
+	const tActions = useTranslations("common.actions");
 	const { user, reloadSession } = useSession();
 
 	const [dialogOpen, setDialogOpen] = useState(false);
@@ -76,11 +77,7 @@ export function TwoFactorBlock() {
 		},
 
 		onError: () => {
-			toastError(
-				t(
-					"settings.account.security.twoFactor.notifications.enable.error.title",
-				),
-			);
+			toastError(t("notifications.enable.error.title"));
 		},
 	});
 
@@ -97,21 +94,13 @@ export function TwoFactorBlock() {
 
 			setDialogOpen(false);
 
-			toastSuccess(
-				t(
-					"settings.account.security.twoFactor.notifications.disable.success.title",
-				),
-			);
+			toastSuccess(t("notifications.disable.success.title"));
 
 			reloadSession();
 		},
 
 		onError: () => {
-			toastError(
-				t(
-					"settings.account.security.twoFactor.notifications.enable.error.title",
-				),
-			);
+			toastError(t("notifications.enable.error.title"));
 		},
 	});
 
@@ -126,11 +115,7 @@ export function TwoFactorBlock() {
 				throw error;
 			}
 
-			toastSuccess(
-				t(
-					"settings.account.security.twoFactor.notifications.verify.success.title",
-				),
-			);
+			toastSuccess(t("notifications.verify.success.title"));
 
 			reloadSession();
 			setDialogOpen(false);
@@ -158,28 +143,25 @@ export function TwoFactorBlock() {
 	}
 
 	return (
-		<SettingsItem
-			title={t("settings.account.security.twoFactor.title")}
-			description={t("settings.account.security.twoFactor.description")}
-		>
+		<SettingsItem title={t("title")} description={t("description")}>
 			{user?.twoFactorEnabled ? (
 				<div className="flex items-start flex-col gap-4">
 					<div className="flex items-center gap-1.5">
 						<ShieldCheckIcon className="size-6 text-green-500" />
 						<p className="text-sm text-foreground">
-							{t("settings.account.security.twoFactor.enabled")}
+							{t("enabled")}
 						</p>
 					</div>
 					<Button variant="secondary" onClick={verifyPassword}>
 						<XIcon className="mr-1.5 size-4" />
-						{t("settings.account.security.twoFactor.disable")}
+						{t("disable")}
 					</Button>
 				</div>
 			) : (
 				<div className="flex justify-start">
 					<Button variant="secondary" onClick={verifyPassword}>
 						<TabletSmartphoneIcon className="mr-1.5 size-4" />
-						{t("settings.account.security.twoFactor.enable")}
+						{t("enable")}
 					</Button>
 				</div>
 			)}
@@ -189,12 +171,8 @@ export function TwoFactorBlock() {
 					<DialogHeader>
 						<DialogTitle>
 							{dialogView === "password"
-								? t(
-										"settings.account.security.twoFactor.dialog.password.title",
-									)
-								: t(
-										"settings.account.security.twoFactor.dialog.totpUrl.title",
-									)}
+								? t("dialog.password.title")
+								: t("dialog.totpUrl.title")}
 						</DialogTitle>
 					</DialogHeader>
 
@@ -202,16 +180,12 @@ export function TwoFactorBlock() {
 						<form onSubmit={handleSubmit}>
 							<div className="grid grid-cols-1 gap-4">
 								<p className="text-sm text-foreground/60">
-									{t(
-										"settings.account.security.twoFactor.dialog.password.description",
-									)}
+									{t("dialog.password.description")}
 								</p>
 
 								<FormItem>
 									<Label className="block">
-										{t(
-											"settings.account.security.twoFactor.dialog.password.label",
-										)}
+										{t("dialog.password.label")}
 									</Label>
 									<PasswordInput
 										value={password}
@@ -229,7 +203,7 @@ export function TwoFactorBlock() {
 										disableTwoFactorMutation.isPending
 									}
 								>
-									{t("common.actions.continue")}
+									{tActions("continue")}
 									<ArrowRightIcon className="ml-1.5 size-4" />
 								</Button>
 							</div>
@@ -238,9 +212,7 @@ export function TwoFactorBlock() {
 						<form onSubmit={handleSubmit}>
 							<div className="grid grid-cols-1 gap-4">
 								<p className="text-sm text-foreground/60">
-									{t(
-										"settings.account.security.twoFactor.dialog.totpUrl.description",
-									)}
+									{t("dialog.totpUrl.description")}
 								</p>
 								<Card className="flex flex-col items-center gap-4 p-6">
 									<QRCode title={totpURI} value={totpURI} />
@@ -257,9 +229,7 @@ export function TwoFactorBlock() {
 								<div className="grid grid-cols-1 gap-4">
 									<FormItem>
 										<Label className="block">
-											{t(
-												"settings.account.security.twoFactor.dialog.totpUrl.code",
-											)}
+											{t("dialog.totpUrl.code")}
 										</Label>
 										<Input
 											value={totpCode}
@@ -278,7 +248,7 @@ export function TwoFactorBlock() {
 									loading={verifyTwoFactorMutation.isPending}
 								>
 									<CheckIcon className="mr-1.5 size-4" />
-									{t("common.actions.verify")}
+									{tActions("verify")}
 								</Button>
 							</div>
 						</form>

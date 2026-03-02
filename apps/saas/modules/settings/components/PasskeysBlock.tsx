@@ -17,7 +17,7 @@ import {
 } from "@/modules/auth/lib/api";
 
 export function PasskeysBlock() {
-	const t = useTranslations();
+	const t = useTranslations("settings.account.security.passkeys");
 	const queryClient = useQueryClient();
 	const formatter = useFormatter();
 
@@ -30,18 +30,10 @@ export function PasskeysBlock() {
 					queryClient.invalidateQueries({
 						queryKey: userPasskeyQueryKey,
 					});
-					toastSuccess(
-						t(
-							"settings.account.security.passkeys.notifications.addPasskey.success.title",
-						),
-					);
+					toastSuccess(t("notifications.addPasskey.success.title"));
 				},
 				onError: () => {
-					toastError(
-						t(
-							"settings.account.security.passkeys.notifications.addPasskey.error.title",
-						),
-					);
+					toastError(t("notifications.addPasskey.error.title"));
 				},
 			},
 		});
@@ -62,24 +54,15 @@ export function PasskeysBlock() {
 				});
 			},
 			{
-				loading: t(
-					"settings.account.security.passkeys.notifications.deletePasskey.loading.title",
-				),
-				success: t(
-					"settings.account.security.passkeys.notifications.deletePasskey.success.title",
-				),
-				error: t(
-					"settings.account.security.passkeys.notifications.deletePasskey.error.title",
-				),
+				loading: t("notifications.deletePasskey.loading.title"),
+				success: t("notifications.deletePasskey.success.title"),
+				error: t("notifications.deletePasskey.error.title"),
 			},
 		);
 	};
 
 	return (
-		<SettingsItem
-			title={t("settings.account.security.passkeys.title")}
-			description={t("settings.account.security.passkeys.description")}
-		>
+		<SettingsItem title={t("title")} description={t("description")}>
 			<div className="grid grid-cols-1 gap-2">
 				{isPending ? (
 					<div className="flex gap-2">
@@ -119,7 +102,7 @@ export function PasskeysBlock() {
 				<div className="flex justify-start">
 					<Button variant="secondary" onClick={addPasskey}>
 						<PlusIcon className="mr-1.5 size-4" />
-						Add passkey
+						{t("addPasskey")}
 					</Button>
 				</div>
 			</div>

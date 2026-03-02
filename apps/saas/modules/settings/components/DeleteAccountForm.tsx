@@ -10,7 +10,7 @@ import { useTranslations } from "next-intl";
 import { useSession } from "@/modules/auth/hooks/use-session";
 
 export function DeleteAccountForm() {
-	const t = useTranslations();
+	const t = useTranslations("settings.account.deleteAccount");
 	const { reloadSession } = useSession();
 	const { confirm } = useConfirmationAlert();
 
@@ -23,20 +23,18 @@ export function DeleteAccountForm() {
 			}
 		},
 		onSuccess: () => {
-			toastSuccess(
-				t("settings.account.deleteAccount.notifications.success"),
-			);
+			toastSuccess(t("notifications.success"));
 			reloadSession();
 		},
 		onError: () => {
-			toastError(t("settings.account.deleteAccount.notifications.error"));
+			toastError(t("notifications.error"));
 		},
 	});
 
 	const confirmDelete = () => {
 		confirm({
-			title: t("settings.account.deleteAccount.title"),
-			message: t("settings.account.deleteAccount.confirmation"),
+			title: t("title"),
+			message: t("confirmation"),
 			onConfirm: async () => {
 				await deleteUserMutation.mutateAsync();
 			},
@@ -44,14 +42,10 @@ export function DeleteAccountForm() {
 	};
 
 	return (
-		<SettingsItem
-			danger
-			title={t("settings.account.deleteAccount.title")}
-			description={t("settings.account.deleteAccount.description")}
-		>
+		<SettingsItem danger title={t("title")} description={t("description")}>
 			<div className="mt-4 flex justify-end">
 				<Button variant="destructive" onClick={() => confirmDelete()}>
-					{t("settings.account.deleteAccount.submit")}
+					{t("submit")}
 				</Button>
 			</div>
 		</SettingsItem>

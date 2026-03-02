@@ -47,7 +47,7 @@ export function OrganizationMembersList({
 }: {
 	organizationId: string;
 }) {
-	const t = useTranslations();
+	const t = useTranslations("organizations.settings.members");
 	const queryClient = useQueryClient();
 	const { user } = useSession();
 	const { data: organization } = useFullOrganizationQuery(organizationId);
@@ -71,7 +71,7 @@ export function OrganizationMembersList({
 			},
 			{
 				loading: t(
-					"organizations.settings.members.notifications.updateMembership.loading.description",
+					"notifications.updateMembership.loading.description",
 				),
 				success: () => {
 					queryClient.invalidateQueries({
@@ -79,12 +79,10 @@ export function OrganizationMembersList({
 					});
 
 					return t(
-						"organizations.settings.members.notifications.updateMembership.success.description",
+						"notifications.updateMembership.success.description",
 					);
 				},
-				error: t(
-					"organizations.settings.members.notifications.updateMembership.error.description",
-				),
+				error: t("notifications.updateMembership.error.description"),
 			},
 		);
 	};
@@ -98,21 +96,15 @@ export function OrganizationMembersList({
 				});
 			},
 			{
-				loading: t(
-					"organizations.settings.members.notifications.removeMember.loading.description",
-				),
+				loading: t("notifications.removeMember.loading.description"),
 				success: () => {
 					queryClient.invalidateQueries({
 						queryKey: fullOrganizationQueryKey(organizationId),
 					});
 
-					return t(
-						"organizations.settings.members.notifications.removeMember.success.description",
-					);
+					return t("notifications.removeMember.success.description");
 				},
-				error: t(
-					"organizations.settings.members.notifications.removeMember.error.description",
-				),
+				error: t("notifications.removeMember.error.description"),
 			},
 		);
 	};
@@ -186,9 +178,7 @@ export function OrganizationMembersList({
 												}
 											>
 												<TrashIcon className="mr-2 size-4" />
-												{t(
-													"organizations.settings.members.removeMember",
-												)}
+												{t("removeMember")}
 											</DropdownMenuItem>
 										)}
 										{row.original.userId === user?.id && (
@@ -201,9 +191,7 @@ export function OrganizationMembersList({
 												}
 											>
 												<LogOutIcon className="mr-2 size-4" />
-												{t(
-													"organizations.settings.members.leaveOrganization",
-												)}
+												{t("leaveOrganization")}
 											</DropdownMenuItem>
 										)}
 									</DropdownMenuContent>

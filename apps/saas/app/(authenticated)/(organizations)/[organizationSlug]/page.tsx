@@ -26,7 +26,7 @@ export default async function OrganizationPage({
 	params: Promise<{ organizationSlug: string }>;
 }) {
 	const { organizationSlug } = await params;
-	const t = await getTranslations();
+	const t = await getTranslations("organizations.start");
 
 	const activeOrganization = await getActiveOrganization(
 		organizationSlug as string,
@@ -40,7 +40,7 @@ export default async function OrganizationPage({
 		<div>
 			<PageHeader
 				title={activeOrganization.name}
-				subtitle={t("organizations.start.subtitle")}
+				subtitle={t("subtitle")}
 			/>
 
 			<OrganizationStart />

@@ -9,7 +9,7 @@ import { getSession } from "@/modules/auth/lib/server";
 import { SettingsMenu } from "@/modules/settings/components/SettingsMenu";
 
 export default async function AdminLayout({ children }: PropsWithChildren) {
-	const t = await getTranslations();
+	const t = await getTranslations("admin");
 	const session = await getSession();
 
 	if (!session) {
@@ -22,20 +22,17 @@ export default async function AdminLayout({ children }: PropsWithChildren) {
 
 	return (
 		<>
-			<PageHeader
-				title={t("admin.title")}
-				subtitle={t("admin.description")}
-			/>
+			<PageHeader title={t("title")} subtitle={t("description")} />
 
 			<SettingsMenu
 				className="mb-6"
 				menuItems={[
 					{
 						avatar: <Logo className="size-8" withLabel={false} />,
-						title: t("admin.title"),
+						title: t("title"),
 						items: [
 							{
-								title: t("admin.menu.users"),
+								title: t("menu.users"),
 								href: "/admin/users",
 								icon: (
 									<UsersIcon className="size-4 opacity-50" />
@@ -44,9 +41,7 @@ export default async function AdminLayout({ children }: PropsWithChildren) {
 							...(config.organizations.enable
 								? [
 										{
-											title: t(
-												"admin.menu.organizations",
-											),
+											title: t("menu.organizations"),
 											href: "/admin/organizations",
 											icon: (
 												<Building2Icon className="size-4 opacity-50" />

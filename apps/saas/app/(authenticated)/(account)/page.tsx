@@ -31,13 +31,13 @@ export default async function AppStartPage() {
 		redirect(`/${organization.slug}`);
 	}
 
-	const t = await getTranslations();
+	const t = await getTranslations("start");
 
 	return (
 		<div className="">
 			<PageHeader
-				title={t("start.welcome", { name: session?.user.name })}
-				subtitle={t("start.subtitle")}
+				title={t("welcome", { name: session?.user.name })}
+				subtitle={t("subtitle")}
 			/>
 
 			<div>

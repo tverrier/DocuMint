@@ -8,7 +8,7 @@ import { useState } from "react";
 import { useSession } from "@/modules/auth/hooks/use-session";
 
 export function SetPasswordForm() {
-	const t = useTranslations();
+	const t = useTranslations("settings.account.security.setPassword");
 	const { user } = useSession();
 	const [submitting, setSubmitting] = useState(false);
 
@@ -26,18 +26,10 @@ export function SetPasswordForm() {
 			},
 			{
 				onSuccess: () => {
-					toastSuccess(
-						t(
-							"settings.account.security.setPassword.notifications.success",
-						),
-					);
+					toastSuccess(t("notifications.success"));
 				},
 				onError: () => {
-					toastError(
-						t(
-							"settings.account.security.setPassword.notifications.error",
-						),
-					);
+					toastError(t("notifications.error"));
 				},
 				onResponse: () => {
 					setSubmitting(false);
@@ -47,13 +39,10 @@ export function SetPasswordForm() {
 	};
 
 	return (
-		<SettingsItem
-			title={t("settings.account.security.setPassword.title")}
-			description={t("settings.account.security.setPassword.description")}
-		>
+		<SettingsItem title={t("title")} description={t("description")}>
 			<div className="flex justify-end">
 				<Button type="submit" loading={submitting} onClick={onSubmit}>
-					{t("settings.account.security.setPassword.submit")}
+					{t("submit")}
 				</Button>
 			</div>
 		</SettingsItem>

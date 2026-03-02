@@ -21,7 +21,8 @@ export default async function SettingsLayout({
 }: PropsWithChildren<{
 	params: Promise<{ organizationSlug: string }>;
 }>) {
-	const t = await getTranslations();
+	const t = await getTranslations("settings");
+	const tOrg = await getTranslations("organizations.settings");
 	const session = await getSession();
 	const { organizationSlug } = await params;
 	const organization = await getActiveOrganization(organizationSlug);
@@ -39,7 +40,7 @@ export default async function SettingsLayout({
 
 	const menuItems = [
 		{
-			title: t("settings.menu.organization.title"),
+			title: t("menu.organization.title"),
 			avatar: (
 				<OrganizationLogo
 					name={organization.name}
@@ -48,12 +49,12 @@ export default async function SettingsLayout({
 			),
 			items: [
 				{
-					title: t("settings.menu.organization.general"),
+					title: t("menu.organization.general"),
 					href: `${organizationSettingsBasePath}/general`,
 					icon: <Settings2Icon className="size-4 opacity-50" />,
 				},
 				{
-					title: t("settings.menu.organization.members"),
+					title: t("menu.organization.members"),
 					href: `${organizationSettingsBasePath}/members`,
 					icon: <Users2Icon className="size-4 opacity-50" />,
 				},
@@ -62,7 +63,7 @@ export default async function SettingsLayout({
 				userIsOrganizationAdmin
 					? [
 							{
-								title: t("settings.menu.organization.billing"),
+								title: t("menu.organization.billing"),
 								href: `${organizationSettingsBasePath}/billing`,
 								icon: (
 									<CreditCardIcon className="size-4 opacity-50" />
@@ -73,9 +74,7 @@ export default async function SettingsLayout({
 				...(userIsOrganizationAdmin
 					? [
 							{
-								title: t(
-									"settings.menu.organization.dangerZone",
-								),
+								title: t("menu.organization.dangerZone"),
 								href: `${organizationSettingsBasePath}/danger-zone`,
 								icon: (
 									<TriangleAlertIcon className="size-4 opacity-50" />
@@ -89,10 +88,7 @@ export default async function SettingsLayout({
 
 	return (
 		<>
-			<PageHeader
-				title={t("organizations.settings.title")}
-				subtitle={t("organizations.settings.subtitle")}
-			/>
+			<PageHeader title={tOrg("title")} subtitle={tOrg("subtitle")} />
 
 			<SettingsMenu menuItems={menuItems} className="mb-6" />
 

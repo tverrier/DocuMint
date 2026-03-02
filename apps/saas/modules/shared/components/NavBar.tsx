@@ -29,7 +29,7 @@ import { OrganzationSelect } from "../../organizations/components/OrganizationSe
 import { useSidebar } from "../lib/sidebar-context";
 
 export function NavBar() {
-	const t = useTranslations();
+	const t = useTranslations("app.menu");
 	const pathname = usePathname();
 	const { user } = useSession();
 	const { activeOrganization, isOrganizationAdmin } = useActiveOrganization();
@@ -41,13 +41,13 @@ export function NavBar() {
 
 	const menuItems = [
 		{
-			label: t("app.menu.start"),
+			label: t("start"),
 			href: basePath,
 			icon: HomeIcon,
 			isActive: pathname === basePath,
 		},
 		{
-			label: t("app.menu.aiChatbot"),
+			label: t("aiChatbot"),
 			href: "/chatbot",
 			icon: BotMessageSquareIcon,
 			isActive: pathname.startsWith("/chatbot"),
@@ -55,7 +55,7 @@ export function NavBar() {
 		...(activeOrganization && isOrganizationAdmin
 			? [
 					{
-						label: t("app.menu.organizationSettings"),
+						label: t("organizationSettings"),
 						href: `${basePath}/settings`,
 						icon: SettingsIcon,
 						isActive: pathname.startsWith(`${basePath}/settings/`),
@@ -63,7 +63,7 @@ export function NavBar() {
 				]
 			: []),
 		{
-			label: t("app.menu.accountSettings"),
+			label: t("accountSettings"),
 			href: "/settings",
 			icon: UserCog2Icon,
 			isActive: pathname.startsWith("/settings/"),
@@ -71,7 +71,7 @@ export function NavBar() {
 		...(user?.role === "admin"
 			? [
 					{
-						label: t("app.menu.admin"),
+						label: t("admin"),
 						href: "/admin",
 						icon: UserCogIcon,
 						isActive: pathname.startsWith("/admin/"),

@@ -4,10 +4,10 @@ import { ChangeOrganizationNameForm } from "@/modules/organizations/components/C
 import { OrganizationLogoForm } from "@/modules/organizations/components/OrganizationLogoForm";
 
 export async function generateMetadata() {
-	const t = await getTranslations();
+	const t = await getTranslations("organizations.settings");
 
 	return {
-		title: t("organizations.settings.title"),
+		title: t("title"),
 	};
 }
 

@@ -8,10 +8,10 @@ import { UserAvatarForm } from "@/modules/settings/components/UserAvatarForm";
 import { UserLanguageForm } from "@/modules/settings/components/UserLanguageForm";
 
 export async function generateMetadata() {
-	const t = await getTranslations();
+	const t = await getTranslations("settings.account");
 
 	return {
-		title: t("settings.account.title"),
+		title: t("title"),
 	};
 }
 

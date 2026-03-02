@@ -488,6 +488,7 @@
 					"title": "Verbundene Konten"
 				},
 				"passkeys": {
+					"addPasskey": "Passkey hinzufügen",
 					"description": "Verwende Passkeys als sichere alternative zu Passwörtern.",
 					"notifications": {
 						"addPasskey": {

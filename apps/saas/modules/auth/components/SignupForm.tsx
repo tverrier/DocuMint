@@ -45,7 +45,8 @@ const formSchema = z.object({
 });
 
 export function SignupForm({ prefillEmail }: { prefillEmail?: string }) {
-	const t = useTranslations();
+	const t = useTranslations("auth.signup");
+	const tLogin = useTranslations("auth.login");
 	const router = useRouter();
 	const { user, loaded: sessionLoaded } = useSession();
 	const { getAuthErrorMessage } = useAuthErrorMessages();
@@ -121,19 +122,13 @@ export function SignupForm({ prefillEmail }: { prefillEmail?: string }) {
 
 	return (
 		<div>
-			<h1 className="font-bold text-xl md:text-2xl">
-				{t("auth.signup.title")}
-			</h1>
-			<p className="mt-1 mb-6 text-foreground/60">
-				{t("auth.signup.message")}
-			</p>
+			<h1 className="font-bold text-xl md:text-2xl">{t("title")}</h1>
+			<p className="mt-1 mb-6 text-foreground/60">{t("message")}</p>
 
 			{form.formState.isSubmitSuccessful && !invitationOnlyMode ? (
 				<Alert variant="success">
 					<MailboxIcon />
-					<AlertTitle>
-						{t("auth.signup.hints.verifyEmail")}
-					</AlertTitle>
+					<AlertTitle>{t("hints.verifyEmail")}</AlertTitle>
 				</Alert>
 			) : (
 				<>
@@ -161,9 +156,7 @@ export function SignupForm({ prefillEmail }: { prefillEmail?: string }) {
 								name="name"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>
-											{t("auth.signup.name")}
-										</FormLabel>
+										<FormLabel>{t("name")}</FormLabel>
 										<FormControl>
 											<Input {...field} />
 										</FormControl>
@@ -177,9 +170,7 @@ export function SignupForm({ prefillEmail }: { prefillEmail?: string }) {
 								name="email"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>
-											{t("auth.signup.email")}
-										</FormLabel>
+										<FormLabel>{t("email")}</FormLabel>
 										<FormControl>
 											<Input
 												{...field}
@@ -199,7 +190,7 @@ export function SignupForm({ prefillEmail }: { prefillEmail?: string }) {
 									render={({ field }) => (
 										<FormItem>
 											<FormLabel>
-												{t("auth.signup.password")}
+												{t("password")}
 											</FormLabel>
 											<FormControl>
 												<div className="relative">
@@ -240,7 +231,7 @@ export function SignupForm({ prefillEmail }: { prefillEmail?: string }) {
 								variant="primary"
 								loading={form.formState.isSubmitting}
 							>
-								{t("auth.signup.submit")}
+								{t("submit")}
 							</Button>
 						</form>
 					</Form>
@@ -251,7 +242,7 @@ export function SignupForm({ prefillEmail }: { prefillEmail?: string }) {
 								<div className="relative my-6 h-4">
 									<hr className="relative top-2" />
 									<p className="-translate-x-1/2 absolute top-0 left-1/2 mx-auto inline-block h-4 bg-card px-2 text-center font-medium text-foreground/60 text-sm leading-tight">
-										{t("auth.login.continueWith")}
+										{tLogin("continueWith")}
 									</p>
 								</div>
 
@@ -274,7 +265,7 @@ export function SignupForm({ prefillEmail }: { prefillEmail?: string }) {
 
 			<div className="mt-6 text-center text-sm">
 				<span className="text-foreground/60">
-					{t("auth.signup.alreadyHaveAccount")}{" "}
+					{t("alreadyHaveAccount")}{" "}
 				</span>
 				<Link
 					href={withQuery(
@@ -282,7 +273,7 @@ export function SignupForm({ prefillEmail }: { prefillEmail?: string }) {
 						Object.fromEntries(searchParams.entries()),
 					)}
 				>
-					{t("auth.signup.signIn")}
+					{t("signIn")}
 					<ArrowRightIcon className="ml-1 inline size-4 align-middle" />
 				</Link>
 			</div>

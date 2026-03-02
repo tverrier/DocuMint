@@ -20,7 +20,7 @@ export default async function OrganizationFormPage({
 	const { id } = await params;
 	const { backTo } = await searchParams;
 
-	const t = await getTranslations();
+	const t = await getTranslations("admin.organizations");
 	const queryClient = getServerQueryClient();
 
 	await queryClient.prefetchQuery({
@@ -41,7 +41,7 @@ export default async function OrganizationFormPage({
 					<Button variant="link" size="sm" asChild className="px-0">
 						<Link href={backTo ?? getAdminPath("/organizations")}>
 							<ArrowLeftIcon className="mr-1.5 size-4" />
-							{t("admin.organizations.backToList")}
+							{t("backToList")}
 						</Link>
 					</Button>
 				</div>

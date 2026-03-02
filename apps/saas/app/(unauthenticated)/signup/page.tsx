@@ -9,10 +9,10 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export async function generateMetadata() {
-	const t = await getTranslations();
+	const t = await getTranslations("auth.signup");
 
 	return {
-		title: t("auth.signup.title"),
+		title: t("title"),
 	};
 }
 export default async function SignupPage({

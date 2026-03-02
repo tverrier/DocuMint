@@ -5,10 +5,10 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export async function generateMetadata() {
-	const t = await getTranslations();
+	const t = await getTranslations("auth.forgotPassword");
 
 	return {
-		title: t("auth.forgotPassword.title"),
+		title: t("title"),
 	};
 }
 

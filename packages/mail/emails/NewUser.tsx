@@ -19,12 +19,12 @@ export function NewUser({
 } & BaseMailProps) {
 	const t = createTranslator({
 		locale,
-		messages: translations,
+		messages: { ...translations.newUser, common: translations.common },
 	});
 
 	return (
 		<Wrapper>
-			<Text>{t("newUser.body")}</Text>
+			<Text>{t("body")}</Text>
 
 			<Text>
 				{t("common.otp")}
@@ -35,7 +35,7 @@ export function NewUser({
 			<Text>{t("common.useLink")}</Text>
 
 			<PrimaryButton href={url}>
-				{t("newUser.confirmEmail")} &rarr;
+				{t("confirmEmail")} &rarr;
 			</PrimaryButton>
 
 			<Text className="text-muted-foreground text-sm">

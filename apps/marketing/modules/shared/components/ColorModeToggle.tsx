@@ -19,7 +19,7 @@ export function ColorModeToggle() {
 		(theme === "system" ? resolvedTheme : theme) ?? "light",
 	);
 	const isClient = useIsClient();
-	const t = useTranslations();
+	const t = useTranslations("common.colorMode");
 
 	const colorModeOptions = [
 		{ value: "light", icon: SunIcon },
@@ -65,7 +65,7 @@ export function ColorModeToggle() {
 				{colorModeOptions.map((option) => {
 					const Icon = option.icon;
 					const isActive = option.value === value;
-					const label = t(`common.colorMode.${option.value}`);
+					const label = t(option.value);
 
 					return (
 						<Tooltip key={option.value}>

@@ -12,15 +12,15 @@ export function LoginModeSwitch({
 	onChange: (mode: string) => void;
 	className?: string;
 }) {
-	const t = useTranslations();
+	const t = useTranslations("auth.login.modes");
 	return (
 		<Tabs value={activeMode} onValueChange={onChange} className={className}>
 			<TabsList className="w-full">
 				<TabsTrigger value="password" className="flex-1">
-					{t("auth.login.modes.password")}
+					{t("password")}
 				</TabsTrigger>
 				<TabsTrigger value="magic-link" className="flex-1">
-					{t("auth.login.modes.magicLink")}
+					{t("magicLink")}
 				</TabsTrigger>
 			</TabsList>
 		</Tabs>

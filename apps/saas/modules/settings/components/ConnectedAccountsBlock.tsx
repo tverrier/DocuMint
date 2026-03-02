@@ -12,7 +12,7 @@ import {
 import { useUserAccountsQuery } from "@/modules/auth/lib/api";
 
 export function ConnectedAccountsBlock() {
-	const t = useTranslations();
+	const t = useTranslations("settings.account.security.connectedAccounts");
 
 	const { data, isPending } = useUserAccountsQuery();
 
@@ -30,9 +30,7 @@ export function ConnectedAccountsBlock() {
 	};
 
 	return (
-		<SettingsItem
-			title={t("settings.account.security.connectedAccounts.title")}
-		>
+		<SettingsItem title={t("title")}>
 			<div className="grid grid-cols-1 divide-y">
 				{Object.entries(oAuthProviders).map(
 					([provider, providerData]) => {
@@ -67,11 +65,7 @@ export function ConnectedAccountsBlock() {
 										}
 									>
 										<LinkIcon className="mr-1.5 size-4" />
-										<span>
-											{t(
-												"settings.account.security.connectedAccounts.connect",
-											)}
-										</span>
+										<span>{t("connect")}</span>
 									</Button>
 								)}
 							</div>

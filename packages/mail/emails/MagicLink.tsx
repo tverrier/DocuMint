@@ -15,17 +15,17 @@ export function MagicLink({
 } & BaseMailProps) {
 	const t = createTranslator({
 		locale,
-		messages: translations,
+		messages: { ...translations.magicLink, common: translations.common },
 	});
 
 	return (
 		<Wrapper>
-			<Text>{t("magicLink.body")}</Text>
+			<Text>{t("body")}</Text>
 
 			<Text>{t("common.useLink")}</Text>
 
 			<PrimaryButton href={url}>
-				{t("magicLink.login")} &rarr;
+				{t("login")} &rarr;
 			</PrimaryButton>
 
 			<Text className="text-muted-foreground text-sm">

@@ -5,10 +5,10 @@ import { getSession } from "@/modules/auth/lib/server";
 import { DeleteAccountForm } from "@/modules/settings/components/DeleteAccountForm";
 
 export async function generateMetadata() {
-	const t = await getTranslations();
+	const t = await getTranslations("settings.menu.account");
 
 	return {
-		title: t("settings.account.title"),
+		title: t("dangerZone"),
 	};
 }
 

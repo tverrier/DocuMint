@@ -5,23 +5,16 @@ import { useTranslations } from "next-intl";
 import { UserAvatarUpload } from "./UserAvatarUpload";
 
 export function UserAvatarForm() {
-	const t = useTranslations();
+	const t = useTranslations("settings.account.avatar");
 
 	return (
-		<SettingsItem
-			title={t("settings.account.avatar.title")}
-			description={t("settings.account.avatar.description")}
-		>
+		<SettingsItem title={t("title")} description={t("description")}>
 			<UserAvatarUpload
 				onSuccess={() => {
-					toastSuccess(
-						t("settings.account.avatar.notifications.success"),
-					);
+					toastSuccess(t("notifications.success"));
 				}}
 				onError={() => {
-					toastError(
-						t("settings.account.avatar.notifications.error"),
-					);
+					toastError(t("notifications.error"));
 				}}
 			/>
 		</SettingsItem>

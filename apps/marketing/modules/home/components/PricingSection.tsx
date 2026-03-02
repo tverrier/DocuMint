@@ -62,7 +62,7 @@ function formatPrice(
 }
 
 export function PricingSection() {
-	const t = useTranslations();
+	const t = useTranslations("pricing");
 	const format = useFormatter();
 	const [interval, setBillingInterval] = useState<"month" | "year">("month");
 
@@ -77,45 +77,39 @@ export function PricingSection() {
 		() =>
 			[
 				{
-					title: t("pricing.products.free.title") ?? "",
-					description: t("pricing.products.free.description") ?? "",
+					title: t("products.free.title") ?? "",
+					description: t("products.free.description") ?? "",
 					features: [
-						t("pricing.products.free.features.anotherFeature") ??
-							"",
-						t("pricing.products.free.features.limitedSupport") ??
-							"",
+						t("products.free.features.anotherFeature") ?? "",
+						t("products.free.features.limitedSupport") ?? "",
 					],
 					price: 0,
-					cta: t("pricing.getStarted") ?? "",
+					cta: t("getStarted") ?? "",
 					to: signupUrl ?? "#",
 				},
 				{
-					title: t("pricing.products.pro.title") ?? "",
-					description: t("pricing.products.pro.description") ?? "",
+					title: t("products.pro.title") ?? "",
+					description: t("products.pro.description") ?? "",
 					features: [
-						t("pricing.products.pro.features.anotherFeature") ?? "",
-						t("pricing.products.pro.features.fullSupport") ?? "",
+						t("products.pro.features.anotherFeature") ?? "",
+						t("products.pro.features.fullSupport") ?? "",
 					],
 					monthlyPrice: 29,
 					yearlyPrice: 299,
-					cta: t("pricing.getStarted") ?? "",
+					cta: t("getStarted") ?? "",
 					recommended: true,
 					trialPeriod: 7,
 					to: signupUrl ?? "#",
 				},
 				{
-					title: t("pricing.products.lifetime.title") ?? "",
-					description:
-						t("pricing.products.lifetime.description") ?? "",
+					title: t("products.lifetime.title") ?? "",
+					description: t("products.lifetime.description") ?? "",
 					features: [
-						t(
-							"pricing.products.lifetime.features.noRecurringCosts",
-						) ?? "",
-						t("pricing.products.lifetime.features.extendSupport") ??
-							"",
+						t("products.lifetime.features.noRecurringCosts") ?? "",
+						t("products.lifetime.features.extendSupport") ?? "",
 					],
 					price: 499,
-					cta: t("pricing.getStarted") ?? "",
+					cta: t("getStarted") ?? "",
 					to: signupUrl ?? "#",
 				},
 			] satisfies Array<{
@@ -145,10 +139,10 @@ export function PricingSection() {
 			<div className="container">
 				<div className="mb-6 max-w-3xl mx-auto text-center">
 					<h1 className="font-medium text-2xl md:text-3xl lg:text-4xl xl:text-5xl leading-tight text-foreground">
-						{t("pricing.title")}
+						{t("title")}
 					</h1>
 					<p className="mt-2 text-foreground/60 text-sm sm:text-lg">
-						{t("pricing.description")}
+						{t("description")}
 					</p>
 				</div>
 
@@ -166,10 +160,10 @@ export function PricingSection() {
 							>
 								<TabsList className="border-foreground/10">
 									<TabsTrigger value="month">
-										{t("pricing.monthly")}
+										{t("monthly")}
 									</TabsTrigger>
 									<TabsTrigger value="year">
-										{t("pricing.yearly")}
+										{t("yearly")}
 									</TabsTrigger>
 								</TabsList>
 							</Tabs>
@@ -209,7 +203,7 @@ export function PricingSection() {
 									{recommended && (
 										<div className="flex items-center justify-center absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-2 py-1 text-center font-semibold text-primary-foreground text-xs">
 											<StarIcon className="mr-1.5 inline-block size-3" />
-											{t("pricing.recommended")}
+											{t("recommended")}
 										</div>
 									)}
 									<div
@@ -249,12 +243,9 @@ export function PricingSection() {
 												trialPeriod > 0 && (
 													<div className="mt-4 flex items-center justify-start font-medium text-primary text-sm opacity-80">
 														<BadgePercentIcon className="mr-2 size-4" />
-														{t(
-															"pricing.trialPeriod",
-															{
-																days: trialPeriod,
-															},
-														)}
+														{t("trialPeriod", {
+															days: trialPeriod,
+														})}
 													</div>
 												)}
 										</div>
@@ -295,18 +286,12 @@ export function PricingSection() {
 															{interval ===
 																"year" &&
 															yearlyPrice != null
-																? t(
-																		"pricing.year",
-																		{
-																			count: 1,
-																		},
-																	)
-																: t(
-																		"pricing.month",
-																		{
-																			count: 1,
-																		},
-																	)}
+																? t("year", {
+																		count: 1,
+																	})
+																: t("month", {
+																		count: 1,
+																	})}
 														</span>
 													)}
 												</strong>
