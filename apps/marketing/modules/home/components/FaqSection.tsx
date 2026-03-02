@@ -24,10 +24,6 @@ export function FaqSection({ className }: { className?: string }) {
 		answer: t(`items.${key}.answer`),
 	}));
 
-	if (!items) {
-		return null;
-	}
-
 	return (
 		<section
 			className={cn("scroll-mt-20 py-12 lg:py-16", className)}
