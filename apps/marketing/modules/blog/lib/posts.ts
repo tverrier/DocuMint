@@ -9,6 +9,22 @@ import { allPosts } from "content-collections";
 const defaultLocale = i18nConfig.defaultLocale;
 
 /**
+ * Returns paths of all published posts for use in generateStaticParams.
+ */
+export function getPublishedPostPaths(): string[] {
+	const paths = getUniqueBasePaths(allPosts);
+	return paths.filter((path) => {
+		const post = getLocalizedDocumentWithFallback(
+			allPosts,
+			path,
+			defaultLocale,
+			{ defaultLocale },
+		);
+		return post?.published === true;
+	});
+}
+
+/**
  * Returns all posts for the given locale. Always includes default-language posts;
  * localized versions (e.g. .de.mdx) overwrite content only when they exist.
  */

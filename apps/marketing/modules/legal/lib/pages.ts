@@ -9,6 +9,13 @@ import { allLegalPages } from "content-collections";
 const defaultLocale = i18nConfig.defaultLocale;
 
 /**
+ * Returns paths of all legal pages for use in generateStaticParams.
+ */
+export function getAllLegalPagePaths(): string[] {
+	return getUniqueBasePaths(allLegalPages);
+}
+
+/**
  * Returns all legal pages for the given locale. Always includes default-language
  * pages; localized versions (e.g. .de.md) overwrite content only when they exist.
  */

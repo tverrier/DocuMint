@@ -1,8 +1,13 @@
 import { PostContent } from "@blog/components/PostContent";
 import { localeRedirect } from "@i18n/routing";
-import { getLegalPageByPath } from "@legal/lib/pages";
+import { getAllLegalPagePaths, getLegalPageByPath } from "@legal/lib/pages";
 import { getActivePathFromUrlParam } from "@shared/lib/content";
-import { getLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
+
+export function generateStaticParams() {
+	const paths = getAllLegalPagePaths();
+	return paths.map((path) => ({ path: [path] }));
+}
 
 type Params = {
 	path: string;
@@ -10,11 +15,7 @@ type Params = {
 };
 
 export async function generateMetadata(props: { params: Promise<Params> }) {
-	const params = await props.params;
-
-	const { path } = params;
-
-	const locale = await getLocale();
+	const { path, locale } = await props.params;
 	const activePath = getActivePathFromUrlParam(path);
 	const page = await getLegalPageByPath(activePath, { locale });
 
@@ -27,11 +28,9 @@ export async function generateMetadata(props: { params: Promise<Params> }) {
 }
 
 export default async function LegalPage(props: { params: Promise<Params> }) {
-	const params = await props.params;
+	const { path, locale } = await props.params;
+	setRequestLocale(locale);
 
-	const { path } = params;
-
-	const locale = await getLocale();
 	const activePath = getActivePathFromUrlParam(path);
 	const page = await getLegalPageByPath(activePath, { locale });
 

@@ -1,18 +1,24 @@
 import { PostListItem } from "@blog/components/PostListItem";
 import { getAllPosts } from "@blog/lib/posts";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
-export async function generateMetadata() {
-	const t = await getTranslations();
+export async function generateMetadata(props: {
+	params: Promise<{ locale: string }>;
+}) {
+	const { locale } = await props.params;
+	const t = await getTranslations({ locale, namespace: "blog" });
 	return {
-		title: t("blog.title"),
+		title: t("title"),
 	};
 }
 
-export default async function BlogListPage() {
-	const locale = await getLocale();
-	const t = await getTranslations();
+export default async function BlogListPage(props: {
+	params: Promise<{ locale: string }>;
+}) {
+	const { locale } = await props.params;
+	setRequestLocale(locale);
 
+	const t = await getTranslations();
 	const posts = await getAllPosts(locale);
 
 	return (

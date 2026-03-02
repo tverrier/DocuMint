@@ -1,7 +1,12 @@
 import { ChangelogSection } from "@changelog/components/ChangelogSection";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
-export default async function ChangelogPage() {
+export default async function ChangelogPage(props: {
+	params: Promise<{ locale: string }>;
+}) {
+	const { locale } = await props.params;
+	setRequestLocale(locale);
+
 	const t = await getTranslations();
 
 	return (

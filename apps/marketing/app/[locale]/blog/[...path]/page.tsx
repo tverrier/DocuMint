@@ -1,10 +1,15 @@
 import { PostContent } from "@blog/components/PostContent";
-import { getPostBySlug } from "@blog/lib/posts";
+import { getPostBySlug, getPublishedPostPaths } from "@blog/lib/posts";
 import { LocaleLink, localeRedirect } from "@i18n/routing";
 import { getActivePathFromUrlParam } from "@shared/lib/content";
 import Image from "next/image";
-import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getBaseUrl } from "@/lib/base-url";
+
+export function generateStaticParams() {
+	const paths = getPublishedPostPaths();
+	return paths.map((path) => ({ path: [path] }));
+}
 
 type Params = {
 	path: string;
@@ -12,11 +17,7 @@ type Params = {
 };
 
 export async function generateMetadata(props: { params: Promise<Params> }) {
-	const params = await props.params;
-
-	const { path } = params;
-
-	const locale = await getLocale();
+	const { path, locale } = await props.params;
 	const slug = getActivePathFromUrlParam(path);
 	const post = await getPostBySlug(slug, { locale });
 

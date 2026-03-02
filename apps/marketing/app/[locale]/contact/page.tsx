@@ -1,14 +1,22 @@
 import { ContactForm } from "@home/components/ContactForm";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
-export async function generateMetadata() {
-	const t = await getTranslations();
+export async function generateMetadata(props: {
+	params: Promise<{ locale: string }>;
+}) {
+	const { locale } = await props.params;
+	const t = await getTranslations({ locale, namespace: "contact" });
 	return {
-		title: t("contact.title"),
+		title: t("title"),
 	};
 }
 
-export default async function ContactPage() {
+export default async function ContactPage(props: {
+	params: Promise<{ locale: string }>;
+}) {
+	const { locale } = await props.params;
+	setRequestLocale(locale);
+
 	const t = await getTranslations();
 	return (
 		<div className="container max-w-xl pt-24 pb-16">

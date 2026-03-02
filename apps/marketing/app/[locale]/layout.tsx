@@ -21,7 +21,11 @@ const sansFont = Figtree({
 	variable: "--font-sans",
 });
 
-const locales = Object.keys(i18nConfig.locales);
+const locales = Object.keys(i18nConfig.locales) as string[];
+
+export function generateStaticParams() {
+	return locales.map((locale) => ({ locale }));
+}
 
 export default async function MarketingLayout({
 	children,
@@ -29,11 +33,11 @@ export default async function MarketingLayout({
 }: PropsWithChildren<{ params: Promise<{ locale: string }> }>) {
 	const { locale } = await params;
 
-	setRequestLocale(locale);
-
-	if (!locales.includes(locale as any)) {
+	if (!locales.includes(locale)) {
 		notFound();
 	}
+
+	setRequestLocale(locale);
 
 	const messages = await getMessages();
 
