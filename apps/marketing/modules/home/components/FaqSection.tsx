@@ -30,16 +30,16 @@ export function FaqSection({ className }: { className?: string }) {
 
 	return (
 		<section
-			className={cn("scroll-mt-20 py-12 lg:py-16 xl:py-24", className)}
+			className={cn("scroll-mt-20 py-12 lg:py-16", className)}
 			id="faq"
 		>
 			<div className="container">
-				<div className="grid grid-cols-1 gap-6 md:gap-8 lg:gap-12 max-w-xl mx-auto">
+				<div className="grid grid-cols-1 gap-6 md:gap-8 lg:gap-12 max-w-2xl mx-auto">
 					<div className="text-center">
-						<h1 className="mb-2 font-medium text-xl md:text-2xl lg:text-3xl xl:text-4xl leading-tighter text-foreground">
+						<h1 className="font-medium text-2xl md:text-3xl lg:text-4xl xl:text-5xl leading-tight text-foreground">
 							{t("title")}
 						</h1>
-						<p className="text-foreground/60 text-sm sm:text-lg">
+						<p className="text-foreground/60 text-sm sm:text-lg mt-2">
 							{t("description")}
 						</p>
 					</div>

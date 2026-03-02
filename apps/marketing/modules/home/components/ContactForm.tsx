@@ -25,7 +25,7 @@ export function ContactForm() {
 		resolver: zodResolver(
 			z.object({
 				name: z.string().min(1),
-				email: z.string().email(),
+				email: z.email(),
 				message: z.string().min(10),
 			}),
 		),

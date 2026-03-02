@@ -82,8 +82,6 @@ export function LoginForm() {
 
 	useEffect(() => {
 		if (sessionLoaded && user) {
-			console.log("user", user);
-			console.log("redirecting to", redirectPath);
 			router.replace(redirectPath);
 		}
 	}, [user, sessionLoaded]);

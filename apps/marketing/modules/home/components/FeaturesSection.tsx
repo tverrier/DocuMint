@@ -13,36 +13,34 @@ import { useTranslations } from "next-intl";
 import type { JSXElementConstructor, ReactNode } from "react";
 import heroImage from "../../../public/images/feature.svg";
 
-interface FeatureTab {
-	id: string;
-	title: string;
-	icon: JSXElementConstructor<{
-		className?: string;
-		width?: string;
-		height?: string;
-	}>;
-	subtitle?: string;
-	description?: ReactNode;
-	image?: StaticImageData;
-	imageBorder?: boolean;
-	stack?: {
-		title: string;
-		href: string;
-		icon: JSXElementConstructor<any>;
-	}[];
-	highlights?: {
-		title: string;
-		description: string;
-		icon: JSXElementConstructor<any>;
-		demoLink?: string;
-		docsUrl?: string;
-	}[];
-}
-
-function useFeatureTabs(): FeatureTab[] {
+export function FeaturesSection() {
 	const t = useTranslations("home.features");
 
-	return [
+	const featureTabs: Array<{
+		id: string;
+		title: string;
+		icon: JSXElementConstructor<{
+			className?: string;
+			width?: string;
+			height?: string;
+		}>;
+		subtitle?: string;
+		description?: ReactNode;
+		image?: StaticImageData;
+		imageBorder?: boolean;
+		stack?: {
+			title: string;
+			href: string;
+			icon: JSXElementConstructor<any>;
+		}[];
+		highlights?: {
+			title: string;
+			description: string;
+			icon: JSXElementConstructor<any>;
+			demoLink?: string;
+			docsUrl?: string;
+		}[];
+	}> = [
 		{
 			id: "feature1",
 			title: t("feature1.title"),
@@ -98,14 +96,9 @@ function useFeatureTabs(): FeatureTab[] {
 			],
 		},
 	];
-}
-
-export function Features() {
-	const t = useTranslations("home.features");
-	const featureTabs = useFeatureTabs();
 
 	return (
-		<section id="features" className="scroll-my-20 py-12 lg:py-16 xl:py-24">
+		<section id="features" className="scroll-my-20 py-12 lg:py-16">
 			<div className="container">
 				<div className="mb-6 lg:mb-0 max-w-3xl mx-auto text-center">
 					<small className="font-medium text-xs uppercase tracking-wider text-primary mb-4 block">

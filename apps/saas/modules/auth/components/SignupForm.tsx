@@ -39,7 +39,7 @@ import {
 import { SocialSigninButton } from "./SocialSigninButton";
 
 const formSchema = z.object({
-	email: z.string().email(),
+	email: z.email(),
 	name: z.string().min(1),
 	password: z.string(),
 });

@@ -1,10 +1,10 @@
 import { PostContent } from "@blog/components/PostContent";
 import { getPostBySlug } from "@blog/lib/posts";
 import { LocaleLink, localeRedirect } from "@i18n/routing";
-import { getBaseUrl } from "@/lib/base-url";
 import { getActivePathFromUrlParam } from "@shared/lib/content";
 import Image from "next/image";
 import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
+import { getBaseUrl } from "@/lib/base-url";
 
 type Params = {
 	path: string;

@@ -1,7 +1,7 @@
-import { config } from "@repo/i18n/config";
+import { config as i18nConfig } from "@repo/i18n/config";
 import { cn, Logo } from "@repo/ui";
-import Link from "next/link";
-import { type PropsWithChildren, Suspense } from "react";
+import type { PropsWithChildren } from "react";
+import { config } from "@/config";
 import { ColorModeToggle } from "./ColorModeToggle";
 import { Footer } from "./Footer";
 import { LocaleSwitch } from "./LocaleSwitch";
@@ -15,15 +15,13 @@ export function AuthWrapper({
 			<div className="flex w-full flex-col items-center justify-between gap-8">
 				<div className="container">
 					<div className="flex items-center justify-between">
-						<Link href="/" className="block">
+						<a href={config.marketingUrl ?? "/"} className="block">
 							<Logo />
-						</Link>
+						</a>
 
 						<div className="flex items-center justify-end gap-2">
-							{Object.keys(config.locales).length > 1 && (
-								<Suspense>
-									<LocaleSwitch withLocaleInUrl={false} />
-								</Suspense>
+							{Object.keys(i18nConfig.locales).length > 1 && (
+								<LocaleSwitch />
 							)}
 							<ColorModeToggle />
 						</div>

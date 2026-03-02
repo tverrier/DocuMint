@@ -12,7 +12,7 @@ import { z } from "zod";
 import { useSession } from "@/modules/auth/hooks/use-session";
 
 const formSchema = z.object({
-	email: z.string().email(),
+	email: z.email(),
 });
 
 export function ChangeEmailForm() {

@@ -11,7 +11,7 @@ import { config as i18nConfig } from "@repo/i18n/config";
 import { logger } from "@repo/logs";
 import { sendEmail } from "@repo/mail";
 import { cancelSubscription } from "@repo/payments";
-import { getBaseUrl } from "./lib/base-url";
+import { getBaseUrl } from "@repo/utils";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import {
@@ -36,7 +36,7 @@ const getLocaleFromRequest = (request?: Request) => {
 	);
 };
 
-const appUrl = getBaseUrl();
+const appUrl = getBaseUrl(process.env.NEXT_PUBLIC_SAAS_URL, 3000);
 
 export const auth = betterAuth({
 	baseURL: appUrl,
@@ -231,7 +231,7 @@ export const auth = betterAuth({
 
 				const url = new URL(
 					existingUser ? "/login" : "/signup",
-					getBaseUrl(),
+					getBaseUrl(process.env.NEXT_PUBLIC_SAAS_URL, 3000),
 				);
 
 				url.searchParams.set("invitationId", id);

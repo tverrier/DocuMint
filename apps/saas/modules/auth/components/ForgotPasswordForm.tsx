@@ -21,7 +21,7 @@ import * as z from "zod";
 import { useAuthErrorMessages } from "@/modules/auth/hooks/errors-messages";
 
 const formSchema = z.object({
-	email: z.string().email(),
+	email: z.email(),
 });
 
 export function ForgotPasswordForm() {

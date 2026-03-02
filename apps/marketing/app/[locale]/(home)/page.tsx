@@ -1,7 +1,7 @@
 import { FaqSection } from "@home/components/FaqSection";
-import { Features } from "@home/components/Features";
-import { Hero } from "@home/components/Hero";
-import { Newsletter } from "@home/components/Newsletter";
+import { FeaturesSection } from "@home/components/FeaturesSection";
+import { HeroSection } from "@home/components/HeroSection";
+import { NewsletterSection } from "@home/components/NewsletterSection";
 import { PricingSection } from "@home/components/PricingSection";
 import { setRequestLocale } from "next-intl/server";
 
@@ -15,11 +15,11 @@ export default async function Home({
 
 	return (
 		<>
-			<Hero />
-			<Features />
+			<HeroSection />
+			<FeaturesSection />
 			<PricingSection />
 			<FaqSection />
-			<Newsletter />
+			<NewsletterSection />
 		</>
 	);
 }
