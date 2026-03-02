@@ -1,13 +1,13 @@
 {
 	"dependencies": {
-		"@aws-sdk/client-s3": "3.437.0",
-		"@aws-sdk/s3-request-presigner": "3.437.0",
+		"@aws-sdk/client-s3": "catalog:",
+		"@aws-sdk/s3-request-presigner": "catalog:",
 		"@repo/logs": "workspace:*"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.3.13",
+		"@biomejs/biome": "catalog:",
 		"@repo/tsconfig": "workspace:*",
-		"@types/node": "^24.10.1"
+		"@types/node": "catalog:"
 	},
 	"main": "./index.ts",
 	"name": "@repo/storage",
