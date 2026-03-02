@@ -31,8 +31,10 @@ jobs:
       - uses: pnpm/action-setup@v4
       - name: Install dependencies
         run: pnpm install && pnpm --filter database generate
-      - name: Run Playwright tests
-        run: pnpm --filter web e2e:ci
+      - name: Run Playwright tests for SaaS app
+        run: pnpm --filter saas e2e:ci
+      - name: Run Playwright tests for Marketing app
+        run: pnpm --filter marketing e2e:ci
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:

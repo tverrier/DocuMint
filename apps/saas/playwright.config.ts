@@ -32,7 +32,7 @@ export default defineConfig({
 		},
 	],
 	webServer: {
-		command: "pnpm --filter web run build && pnpm --filter web run start",
+		command: "pnpm --filter saas run build && pnpm --filter saas run start",
 		url: "http://localhost:3000",
 		reuseExistingServer: !process.env.CI,
 		stdout: "pipe",

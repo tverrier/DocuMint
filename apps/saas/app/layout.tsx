@@ -43,23 +43,21 @@ export default async function RootLayout({ children }: PropsWithChildren) {
 			>
 				<NuqsAdapter>
 					<NextIntlClientProvider messages={messages}>
-						<ApiClientProvider>
-							<ThemeProvider
-								attribute="class"
-								disableTransitionOnChange
-								enableSystem
-								defaultTheme={config.defaultTheme}
-								themes={Array.from(config.enabledThemes)}
-							>
-								<ApiClientProvider>
-									<ClientProviders>
-										{children}
+						<ThemeProvider
+							attribute="class"
+							disableTransitionOnChange
+							enableSystem
+							defaultTheme={config.defaultTheme}
+							themes={Array.from(config.enabledThemes)}
+						>
+							<ApiClientProvider>
+								<ClientProviders>
+									{children}
 
-										<Toaster position="top-right" />
-									</ClientProviders>
-								</ApiClientProvider>
-							</ThemeProvider>
-						</ApiClientProvider>
+									<Toaster position="top-right" />
+								</ClientProviders>
+							</ApiClientProvider>
+						</ThemeProvider>
 					</NextIntlClientProvider>
 				</NuqsAdapter>
 			</body>
