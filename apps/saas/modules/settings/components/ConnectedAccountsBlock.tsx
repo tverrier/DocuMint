@@ -31,7 +31,7 @@ export function ConnectedAccountsBlock() {
 
 	return (
 		<SettingsItem title={t("title")}>
-			<div className="grid grid-cols-1 divide-y">
+			<div className="grid grid-cols-1 gap-2">
 				{Object.entries(oAuthProviders).map(
 					([provider, providerData]) => {
 						const isLinked = isProviderLinked(
@@ -41,7 +41,7 @@ export function ConnectedAccountsBlock() {
 						return (
 							<div
 								key={provider}
-								className="flex h-14 items-center justify-between gap-2 py-2"
+								className="flex items-center justify-between gap-2 rounded-2xl p-4 border"
 							>
 								<div className="flex items-center gap-2">
 									<providerData.icon className="size-4 text-primary/50" />
@@ -52,12 +52,17 @@ export function ConnectedAccountsBlock() {
 								{isPending ? (
 									<Skeleton className="h-10 w-28" />
 								) : isLinked ? (
-									<CheckCircle2Icon className="size-6 text-success" />
+									<Button
+										variant="secondary"
+										disabled
+										className="cursor-default"
+									>
+										<CheckCircle2Icon className="mr-1.5 size-4 text-success" />
+										<span>{t("connected")}</span>
+									</Button>
 								) : (
 									<Button
-										variant={
-											isLinked ? "outline" : "secondary"
-										}
+										variant="secondary"
 										onClick={() =>
 											linkProvider(
 												provider as OAuthProvider,

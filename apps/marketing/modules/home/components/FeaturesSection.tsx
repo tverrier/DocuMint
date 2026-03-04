@@ -121,7 +121,7 @@ export function FeaturesSection() {
 						return (
 							<div
 								key={tab.id}
-								className="bg-card border rounded-3xl p-6 md:p-8 lg:p-12"
+								className="bg-card border rounded-4xl p-6 md:p-8 lg:p-12"
 							>
 								<div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
 									<div className="flex justify-center">

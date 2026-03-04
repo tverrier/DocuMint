@@ -195,7 +195,7 @@ export function OrganizationInvitationsList({
 	});
 
 	return (
-		<div className="rounded-md border">
+		<div className="rounded-2xl border">
 			<Table>
 				<TableBody>
 					{table.getRowModel().rows?.length ? (

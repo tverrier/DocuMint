@@ -230,7 +230,7 @@ export function OrganizationMembersList({
 	});
 
 	return (
-		<div className="rounded-lg border">
+		<div className="rounded-2xl border">
 			<Table>
 				<TableBody>
 					{table.getRowModel().rows?.length ? (

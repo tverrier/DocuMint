@@ -102,7 +102,7 @@ export function AiChat() {
 				className="flex flex-1 flex-col gap-4 overflow-y-auto py-8"
 			>
 				{messages.length === 0 && (
-					<div className="flex flex-1 flex-col items-center justify-center gap-6 px-4">
+					<div className="flex flex-1 flex-col items-center justify-center gap-6">
 						<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 w-full">
 							{PROMPT_SUGGESTIONS.map((suggestion, index) => {
 								const Icon = suggestion.icon;
@@ -110,7 +110,7 @@ export function AiChat() {
 									<Button
 										key={index}
 										type="button"
-										variant="secondary"
+										variant="outline"
 										onClick={async () => {
 											try {
 												await sendMessage({
@@ -123,7 +123,7 @@ export function AiChat() {
 											}
 										}}
 										disabled={status === "streaming"}
-										className="group h-auto gap-2 rounded-xl p-4 text-center"
+										className="group h-auto gap-2 rounded-2xl p-4 text-center bg-card"
 									>
 										<Icon className="size-6 text-primary" />
 										<span className="text-sm text-foreground">

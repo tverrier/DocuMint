@@ -14,19 +14,17 @@ function AppContent({ children }: PropsWithChildren) {
 		<div className="bg-background">
 			<NavBar />
 			<div
-				className={cn("flex", {
-					"min-h-[calc(100vh)] md:ml-[280px]":
-						useSidebarLayout && !isCollapsed,
-					"min-h-[calc(100vh)] md:ml-[80px]":
-						useSidebarLayout && isCollapsed,
+				className={cn("flex min-h-screen", {
+					"md:ml-[280px]": useSidebarLayout && !isCollapsed,
+					"md:ml-[80px]": useSidebarLayout && isCollapsed,
 				})}
 			>
 				<main
 					className={cn(
-						"py-6 bg-card px-4 md:p-8 min-h-full w-full border-t md:border-t-0 md:border-l",
+						"bg-background py-4 w-full border-t md:border-t-0 md:border-l",
 					)}
 				>
-					<div className="container px-0 h-full">{children}</div>
+					<div className="container h-full">{children}</div>
 				</main>
 			</div>
 		</div>

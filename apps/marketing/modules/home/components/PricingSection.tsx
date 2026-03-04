@@ -132,10 +132,7 @@ export function PricingSection() {
 	);
 
 	return (
-		<section
-			id="pricing"
-			className="scroll-mt-16 py-12 lg:py-16 bg-primary/5"
-		>
+		<section id="pricing" className="scroll-mt-16 py-12 lg:py-16 border-y">
 			<div className="container">
 				<div className="mb-6 max-w-3xl mx-auto text-center">
 					<h1 className="font-medium text-2xl md:text-3xl lg:text-4xl xl:text-5xl leading-tight text-foreground">

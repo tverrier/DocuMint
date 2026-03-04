@@ -484,6 +484,7 @@
 				},
 				"connectedAccounts": {
 					"connect": "Verbinden",
+					"connected": "Verbunden",
 					"disconnect": "Trennen",
 					"title": "Verbundene Konten"
 				},

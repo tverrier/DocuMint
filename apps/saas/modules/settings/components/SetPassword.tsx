@@ -40,11 +40,9 @@ export function SetPasswordForm() {
 
 	return (
 		<SettingsItem title={t("title")} description={t("description")}>
-			<div className="flex justify-end">
-				<Button type="submit" loading={submitting} onClick={onSubmit}>
-					{t("submit")}
-				</Button>
-			</div>
+			<Button type="submit" loading={submitting} onClick={onSubmit}>
+				{t("submit")}
+			</Button>
 		</SettingsItem>
 	);
 }

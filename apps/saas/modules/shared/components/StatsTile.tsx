@@ -59,13 +59,11 @@ export function StatsTile({
 	return (
 		<Card>
 			<CardHeader className="pb-2">
-				<CardTitle className="text-foreground/60 text-sm">
-					{title}
-				</CardTitle>
+				<CardTitle>{title}</CardTitle>
 			</CardHeader>
 			<CardContent>
 				<div className="flex items-center justify-between">
-					<strong className="font-bold text-2xl">
+					<strong className="font-semibold text-2xl lg:text-3xl">
 						{formattedValue}
 						{context && <small>{context}</small>}
 					</strong>

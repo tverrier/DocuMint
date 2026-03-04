@@ -26,6 +26,7 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { config } from "@/config";
 import { OrganzationSelect } from "../../organizations/components/OrganizationSelect";
+import { useIsMobile } from "../hooks/use-media-query";
 import { useSidebar } from "../lib/sidebar-context";
 
 export function NavBar() {
@@ -34,6 +35,10 @@ export function NavBar() {
 	const { user } = useSession();
 	const { activeOrganization, isOrganizationAdmin } = useActiveOrganization();
 	const { isCollapsed, toggleCollapsed } = useSidebar();
+	const isMobile = useIsMobile();
+
+	// Never use collapsed style on mobile - always show expanded
+	const isCollapsedEffective = isCollapsed && !isMobile;
 
 	const { useSidebarLayout } = config;
 
@@ -44,7 +49,7 @@ export function NavBar() {
 			label: t("start"),
 			href: basePath,
 			icon: HomeIcon,
-			isActive: pathname === basePath,
+			isActive: pathname === "/" || pathname === basePath,
 		},
 		{
 			label: t("aiChatbot"),
@@ -85,7 +90,7 @@ export function NavBar() {
 			className={cn("w-full", {
 				"w-full md:fixed md:top-0 md:left-0 md:h-full md:w-[280px]":
 					useSidebarLayout,
-				"md:w-[80px]": useSidebarLayout && isCollapsed,
+				"md:w-[80px]": useSidebarLayout && isCollapsedEffective,
 			})}
 		>
 			<div
@@ -110,7 +115,7 @@ export function NavBar() {
 						{authConfig.organizations.enable &&
 							!authConfig.organizations.hideOrganization && (
 								<>
-									{!isCollapsed && (
+									{!isCollapsedEffective && (
 										<span
 											className={cn(
 												"hidden opacity-30 md:block",
@@ -128,10 +133,12 @@ export function NavBar() {
 										className={cn({
 											"md:mt-2": useSidebarLayout,
 											"md:flex md:justify-center":
-												useSidebarLayout && isCollapsed,
+												useSidebarLayout &&
+												isCollapsedEffective,
 										})}
 										collapsed={
-											isCollapsed && useSidebarLayout
+											isCollapsedEffective &&
+											useSidebarLayout
 										}
 									/>
 								</>
@@ -153,12 +160,12 @@ export function NavBar() {
 				<TooltipProvider delayDuration={0}>
 					<ul
 						className={cn(
-							"no-scrollbar mt-4 flex list-none items-center justify-start gap-2 overflow-x-auto text-sm",
+							"no-scrollbar mt-4 flex list-none items-center justify-start gap-2 text-sm -mx-6 md:mx-0 px-6 md:px-0",
 							{
 								"md:mx-0 md:my-6 md:flex md:flex-col md:items-stretch md:gap-1 md:px-0":
 									useSidebarLayout,
 								"md:items-center":
-									useSidebarLayout && isCollapsed,
+									useSidebarLayout && isCollapsedEffective,
 							},
 						)}
 					>
@@ -171,11 +178,12 @@ export function NavBar() {
 										{
 											"font-semibold bg-card border-border":
 												menuItem.isActive,
-											"hover:bg-muted/50":
+											"hover:bg-accent/50":
 												!menuItem.isActive,
 											"md:w-full": useSidebarLayout,
 											"md:justify-center md:px-2":
-												useSidebarLayout && isCollapsed,
+												useSidebarLayout &&
+												isCollapsedEffective,
 										},
 									)}
 									prefetch
@@ -188,7 +196,8 @@ export function NavBar() {
 												: "text-muted-foreground opacity-60",
 										)}
 									/>
-									{(!isCollapsed || !useSidebarLayout) && (
+									{(!isCollapsedEffective ||
+										!useSidebarLayout) && (
 										<span
 											className={cn({
 												"text-foreground":
@@ -203,7 +212,7 @@ export function NavBar() {
 								</Link>
 							);
 
-							if (isCollapsed && useSidebarLayout) {
+							if (isCollapsedEffective && useSidebarLayout) {
 								return (
 									<li key={menuItem.href}>
 										<Tooltip>
@@ -228,7 +237,8 @@ export function NavBar() {
 				<div
 					className={cn("mt-auto mb-0 hidden flex-col gap-2 pb-4", {
 						"md:flex": useSidebarLayout,
-						"md:items-center": useSidebarLayout && isCollapsed,
+						"md:items-center":
+							useSidebarLayout && isCollapsedEffective,
 					})}
 				>
 					{useSidebarLayout && (
@@ -254,10 +264,10 @@ export function NavBar() {
 					<div
 						className={cn({
 							"md:flex md:justify-center":
-								useSidebarLayout && isCollapsed,
+								useSidebarLayout && isCollapsedEffective,
 						})}
 					>
-						<UserMenu showUserName={!isCollapsed} />
+						<UserMenu showUserName={!isCollapsedEffective} />
 					</div>
 				</div>
 			</div>

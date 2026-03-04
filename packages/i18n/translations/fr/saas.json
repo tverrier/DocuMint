@@ -485,6 +485,7 @@
 				},
 				"connectedAccounts": {
 					"connect": "Connecter",
+					"connected": "Connecté",
 					"disconnect": "Déconnecter",
 					"title": "Comptes connectés"
 				},

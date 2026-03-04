@@ -73,7 +73,7 @@ export function ActiveSessionsBlock() {
 					sessions?.map((session) => (
 						<div
 							key={session.id}
-							className="flex justify-between gap-4"
+							className="flex justify-between gap-4 rounded-2xl p-4 border"
 						>
 							<div className="flex gap-2">
 								<ComputerIcon className="size-6 shrink-0 text-primary/50" />
