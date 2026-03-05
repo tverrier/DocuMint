@@ -209,6 +209,10 @@
 		"notifications": {
 			"accountSetupFailed": "Es tut uns leid, aber wir konnten dein Konto nicht einrichten. \nBitte versuche es später noch einmal."
 		},
+		"pricing": {
+			"planSelected": "Dein Plan wurde erfolgreich ausgewählt.",
+			"skip": "Vorerst überspringen"
+		},
 		"step": "Schritt {step} / {total}",
 		"title": "Richte dein Konto ein"
 	},

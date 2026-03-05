@@ -24,7 +24,11 @@ const formSchema = z.object({
 	name: z.string(),
 });
 
-export function OnboardingStep1({ onCompleted }: { onCompleted: () => void }) {
+export function OnboardingAccountStep({
+	onCompleted,
+}: {
+	onCompleted: () => void;
+}) {
 	const t = useTranslations("onboarding");
 	const { user } = useSession();
 	const form = useForm({

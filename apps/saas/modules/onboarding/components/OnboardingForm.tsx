@@ -5,8 +5,9 @@ import { useRouter } from "@shared/hooks/router";
 import { clearCache } from "@shared/lib/cache";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { useMemo } from "react";
 import { withQuery } from "ufo";
-import { OnboardingStep1 } from "./OnboardingStep1";
+import { OnboardingAccountStep } from "./OnboardingAccountStep";
 
 export function OnboardingForm() {
 	const t = useTranslations("onboarding");
@@ -19,7 +20,7 @@ export function OnboardingForm() {
 		? Number.parseInt(stepSearchParam, 10)
 		: 1;
 
-	// biome-ignore lint/correctness/noUnusedVariables: Will be used with more steps
+	// biome-ignore lint/correctness/noUnusedVariables: used for redirecting to the next step
 	const setStep = (step: number) => {
 		router.replace(
 			withQuery(window.location.search ?? "", {
@@ -37,11 +38,17 @@ export function OnboardingForm() {
 		router.replace(redirectTo ?? "/");
 	};
 
-	const steps = [
-		{
-			component: <OnboardingStep1 onCompleted={() => onCompleted()} />,
-		},
-	];
+	const steps = useMemo(() => {
+		const allSteps: { component: React.ReactNode }[] = [
+			{
+				component: (
+					<OnboardingAccountStep onCompleted={() => onCompleted()} />
+				),
+			},
+		];
+
+		return allSteps;
+	}, []);
 
 	return (
 		<div>

@@ -210,6 +210,10 @@
 		"notifications": {
 			"accountSetupFailed": "Lo sentimos, no pudimos configurar tu cuenta. Por favor, inténtalo más tarde."
 		},
+		"pricing": {
+			"planSelected": "Tu plan ha sido seleccionado correctamente.",
+			"skip": "Omitir por ahora"
+		},
 		"step": "Paso {step} / {total}",
 		"title": "Configura tu cuenta"
 	},
