@@ -361,65 +361,6 @@
 			"subtitle": "¡Bienvenido a la página de inicio de esta organización!"
 		}
 	},
-	"pricing": {
-		"choosePlan": "Elegir plan",
-		"contactSales": "Contactar ventas",
-		"description": "Elige el plan que mejor te funcione.",
-		"getStarted": "Comenzar",
-		"month": "{count, plural, one {mes} other {{count} meses}}",
-		"monthly": "Mensual",
-		"products": {
-			"basic": {
-				"description": "Perfecto para equipos pequeños.",
-				"features": {
-					"anotherFeature": "Otra función increíble",
-					"limitedSupport": "Soporte limitado"
-				},
-				"title": "Básico"
-			},
-			"enterprise": {
-				"description": "Plan personalizado según tus necesidades",
-				"features": {
-					"enterpriseSupport": "Soporte empresarial",
-					"unlimitedProjects": "Proyectos ilimitados"
-				},
-				"title": "Empresa"
-			},
-			"free": {
-				"description": "Comienza gratis",
-				"features": {
-					"anotherFeature": "Otra función increíble",
-					"limitedSupport": "Soporte limitado"
-				},
-				"title": "Gratis"
-			},
-			"lifetime": {
-				"description": "Compra una vez. Úsalo para siempre.",
-				"features": {
-					"extendSupport": "Soporte extendido",
-					"noRecurringCosts": "Sin costos recurrentes"
-				},
-				"title": "De por vida"
-			},
-			"pro": {
-				"description": "Ideal para equipos",
-				"features": {
-					"anotherFeature": "Otra función increíble",
-					"fiveMembers": "Hasta 5 miembros",
-					"fullSupport": "Soporte completo"
-				},
-				"title": "Pro"
-			}
-		},
-		"purchase": "Comprar",
-		"recommended": "Recomendado",
-		"subscribe": "Suscribirse",
-		"title": "Precios",
-		"trialPeriod": "{days} {days, plural, one {día} other {días}} de prueba gratis",
-		"year": "{count, plural, one {año} other {{count} años}}",
-		"yearly": "Anual",
-		"perSeat": "asiento"
-	},
 	"settings": {
 		"account": {
 			"avatar": {
@@ -615,121 +556,6 @@
 		"subtitle": "Consulta las últimas estadísticas de tu negocio.",
 		"welcome": "¡Bienvenido {name}!"
 	},
-	"zod": {
-		"errors": {
-			"invalid_arguments": "Argumentos de función no válidos",
-			"invalid_date": "Fecha no válida",
-			"invalid_enum_value": "Valor de enumeración no válido. Se esperaba {- options}, se recibió '{received}'",
-			"invalid_intersection_types": "No se pudieron fusionar los resultados de la intersección",
-			"invalid_literal": "Valor literal no válido, se esperaba {expected}",
-			"invalid_return_type": "Tipo de retorno de función no válido",
-			"invalid_string": {
-				"cuid": "{validation} no válido",
-				"datetime": "{validation} no válido",
-				"email": "{validation} no válido",
-				"endsWith": "Entrada no válida: debe terminar con \"{endsWith}\"",
-				"regex": "No válido",
-				"startsWith": "Entrada no válida: debe comenzar con \"{startsWith}\"",
-				"url": "{validation} no válido",
-				"uuid": "{validation} no válido"
-			},
-			"invalid_type": "Se esperaba {expected}, se recibió {received}",
-			"invalid_type_received_undefined": "Requerido",
-			"invalid_union": "Entrada no válida",
-			"invalid_union_discriminator": "Valor discriminador no válido. Se esperaba {- options}",
-			"not_finite": "El número debe ser finito",
-			"not_multiple_of": "El número debe ser múltiplo de {multipleOf}",
-			"too_big": {
-				"array": {
-					"exact": "El array debe contener exactamente {maximum} elemento(s)",
-					"inclusive": "El array debe contener como máximo {maximum} elemento(s)",
-					"not_inclusive": "El array debe contener menos de {maximum} elemento(s)"
-				},
-				"date": {
-					"exact": "La fecha debe ser exactamente {- maximum, datetime}",
-					"inclusive": "La fecha debe ser menor o igual a {- maximum, datetime}",
-					"not_inclusive": "La fecha debe ser menor que {- maximum, datetime}"
-				},
-				"number": {
-					"exact": "El número debe ser exactamente {maximum}",
-					"inclusive": "El número debe ser menor o igual a {maximum}",
-					"not_inclusive": "El número debe ser menor que {maximum}"
-				},
-				"set": {
-					"exact": "Entrada no válida",
-					"inclusive": "Entrada no válida",
-					"not_inclusive": "Entrada no válida"
-				},
-				"string": {
-					"exact": "La cadena debe contener exactamente {maximum} carácter(es)",
-					"inclusive": "La cadena debe contener como máximo {maximum} carácter(es)",
-					"not_inclusive": "La cadena debe contener menos de {maximum} carácter(es)"
-				}
-			},
-			"too_small": {
-				"array": {
-					"exact": "El array debe contener exactamente {minimum} elemento(s)",
-					"inclusive": "El array debe contener al menos {minimum} elemento(s)",
-					"not_inclusive": "El array debe contener más de {minimum} elemento(s)"
-				},
-				"date": {
-					"exact": "La fecha debe ser exactamente {- minimum, datetime}",
-					"inclusive": "La fecha debe ser mayor o igual a {- minimum, datetime}",
-					"not_inclusive": "La fecha debe ser mayor que {- minimum, datetime}"
-				},
-				"number": {
-					"exact": "El número debe ser exactamente {minimum}",
-					"inclusive": "El número debe ser mayor o igual a {minimum}",
-					"not_inclusive": "El número debe ser mayor que {minimum}"
-				},
-				"set": {
-					"exact": "Entrada no válida",
-					"inclusive": "Entrada no válida",
-					"not_inclusive": "Entrada no válida"
-				},
-				"string": {
-					"exact": "La cadena debe contener exactamente {minimum} carácter(es)",
-					"inclusive": "La cadena debe contener al menos {minimum} carácter(es)",
-					"not_inclusive": "La cadena debe contener más de {minimum} carácter(es)"
-				}
-			},
-			"unrecognized_keys": "Clave(s) no reconocida(s) en el objeto: {- keys}"
-		},
-		"types": {
-			"array": "array",
-			"bigint": "bigint",
-			"boolean": "boolean",
-			"date": "fecha",
-			"float": "float",
-			"function": "función",
-			"integer": "entero",
-			"map": "mapa",
-			"nan": "nan",
-			"never": "never",
-			"null": "null",
-			"number": "número",
-			"object": "objeto",
-			"promise": "promise",
-			"set": "set",
-			"string": "cadena",
-			"symbol": "symbol",
-			"undefined": "undefined",
-			"unknown": "unknown",
-			"void": "void"
-		},
-		"validations": {
-			"cuid": "cuid",
-			"cuid2": "cuid2",
-			"datetime": "datetime",
-			"email": "correo",
-			"emoji": "emoji",
-			"ip": "ip",
-			"regex": "regex",
-			"ulid": "ulid",
-			"url": "url",
-			"uuid": "uuid"
-		}
-	},
 	"common": {
 		"confirmation": {
 			"cancel": "Cancelar",
@@ -743,6 +569,12 @@
 			"system": "Sistema",
 			"light": "Claro",
 			"dark": "Oscuro"
+		},
+		"passwordCriteria": {
+			"minLength": "Mín. 8 caracteres",
+			"upperAndLowercase": "Mayúsculas y minúsculas",
+			"number": "Número",
+			"specialCharacter": "Carácter especial"
 		}
 	}
 }

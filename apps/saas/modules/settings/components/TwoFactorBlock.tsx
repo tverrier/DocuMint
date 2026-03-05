@@ -11,8 +11,8 @@ import {
 import { FormItem } from "@repo/ui/components/form";
 import { Input } from "@repo/ui/components/input";
 import { Label } from "@repo/ui/components/label";
-import { PasswordInput } from "@repo/ui/components/password-input";
 import { toastError, toastSuccess } from "@repo/ui/components/toast";
+import { PasswordInput } from "@shared/components/PasswordInput";
 import { SettingsItem } from "@shared/components/SettingsItem";
 import { useMutation } from "@tanstack/react-query";
 import {

@@ -1224,6 +1224,10 @@ importers:
         version: 5.9.3
 
   packages/utils:
+    dependencies:
+      zod:
+        specifier: 'catalog:'
+        version: 4.3.6
     devDependencies:
       '@biomejs/biome':
         specifier: 'catalog:'

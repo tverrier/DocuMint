@@ -10,8 +10,8 @@ import {
 	FormLabel,
 	FormMessage,
 } from "@repo/ui/components/form";
-import { PasswordInput } from "@repo/ui/components/password-input";
 import { toastError, toastSuccess } from "@repo/ui/components/toast";
+import { PasswordInput } from "@shared/components/PasswordInput";
 import { SettingsItem } from "@shared/components/SettingsItem";
 import { useRouter } from "@shared/hooks/router";
 import { useTranslations } from "next-intl";

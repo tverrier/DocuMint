@@ -14,17 +14,12 @@ import {
 	FormMessage,
 } from "@repo/ui/components/form";
 import { Input } from "@repo/ui/components/input";
-import {
-	AlertTriangleIcon,
-	ArrowRightIcon,
-	EyeIcon,
-	EyeOffIcon,
-	MailboxIcon,
-} from "lucide-react";
+import { passwordSchema } from "@repo/utils";
+import { AlertTriangleIcon, ArrowRightIcon, MailboxIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { withQuery } from "ufo";
 import { z } from "zod";
@@ -32,6 +27,7 @@ import { config } from "@/config";
 import { useAuthErrorMessages } from "@/modules/auth/hooks/errors-messages";
 import { useSession } from "@/modules/auth/hooks/use-session";
 import { OrganizationInvitationAlert } from "@/modules/organizations/components/OrganizationInvitationAlert";
+import { PasswordInput } from "@/modules/shared/components/PasswordInput";
 import {
 	type OAuthProvider,
 	oAuthProviders,
@@ -41,7 +37,7 @@ import { SocialSigninButton } from "./SocialSigninButton";
 const formSchema = z.object({
 	email: z.email(),
 	name: z.string().min(1),
-	password: z.string(),
+	password: passwordSchema,
 });
 
 export function SignupForm({ prefillEmail }: { prefillEmail?: string }) {
@@ -52,7 +48,6 @@ export function SignupForm({ prefillEmail }: { prefillEmail?: string }) {
 	const { getAuthErrorMessage } = useAuthErrorMessages();
 	const searchParams = useSearchParams();
 
-	const [showPassword, setShowPassword] = useState(false);
 	const invitationId = searchParams.get("invitationId");
 	const email = searchParams.get("email");
 	const redirectTo = searchParams.get("redirectTo");
@@ -193,33 +188,12 @@ export function SignupForm({ prefillEmail }: { prefillEmail?: string }) {
 												{t("password")}
 											</FormLabel>
 											<FormControl>
-												<div className="relative">
-													<Input
-														type={
-															showPassword
-																? "text"
-																: "password"
-														}
-														className="pr-10"
-														{...field}
-														autoComplete="new-password"
-													/>
-													<button
-														type="button"
-														onClick={() =>
-															setShowPassword(
-																!showPassword,
-															)
-														}
-														className="absolute inset-y-0 right-0 flex items-center pr-4 text-primary text-xl"
-													>
-														{showPassword ? (
-															<EyeOffIcon className="size-4" />
-														) : (
-															<EyeIcon className="size-4" />
-														)}
-													</button>
-												</div>
+												<PasswordInput
+													autoComplete="new-password"
+													showGenerateButton
+													showPasswordCriteria
+													{...field}
+												/>
 											</FormControl>
 											<FormMessage />
 										</FormItem>

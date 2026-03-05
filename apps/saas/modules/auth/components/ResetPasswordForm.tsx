@@ -12,7 +12,7 @@ import {
 	FormLabel,
 	FormMessage,
 } from "@repo/ui/components/form";
-import { PasswordInput } from "@repo/ui/components/password-input";
+import { PasswordInput } from "@shared/components/PasswordInput";
 import { useRouter } from "@shared/hooks/router";
 import { AlertTriangleIcon, ArrowLeftIcon, MailboxIcon } from "lucide-react";
 import Link from "next/link";

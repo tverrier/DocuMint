@@ -13,7 +13,6 @@ export * from "./components/input";
 export * from "./components/input-otp";
 export * from "./components/label";
 export * from "./components/logo";
-export * from "./components/password-input";
 export * from "./components/progress";
 export * from "./components/select";
 export * from "./components/sheet";

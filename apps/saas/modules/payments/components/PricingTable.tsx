@@ -3,6 +3,7 @@
 import { usePlanData } from "@payments/hooks/plan-data";
 import type { PlanId } from "@payments/types";
 import { config as paymentsConfig } from "@repo/payments/config";
+import type { PaidPlan } from "@repo/payments/types";
 import { cn } from "@repo/ui";
 import { Button } from "@repo/ui/components/button";
 import { Tabs, TabsList, TabsTrigger } from "@repo/ui/components/tabs";
@@ -54,7 +55,9 @@ export function PricingTable({
 		const plan = plans[planId as keyof typeof plans];
 		const price =
 			"prices" in plan
-				? plan.prices?.find((price) => price.productId === productId)
+				? (plan as PaidPlan).prices.find(
+						(price) => price.productId === productId,
+					)
 				: undefined;
 
 		if (!price) {
@@ -82,13 +85,14 @@ export function PricingTable({
 	};
 
 	const filteredPlans = Object.entries(plans).filter(
-		([planId]) =>
-			planId !== activePlanId && (!activePlanId || planId !== "free"),
+		([planId]) => planId !== activePlanId,
 	);
 
 	const hasSubscriptions = filteredPlans.some(([_, plan]) =>
 		"prices" in plan
-			? plan.prices?.some((price) => price.type === "recurring")
+			? (plan as PaidPlan).prices.some(
+					(price) => price.type === "recurring",
+				)
 			: false,
 	);
 
@@ -121,167 +125,159 @@ export function PricingTable({
 					"@4xl:grid-cols-4": filteredPlans.length >= 4,
 				})}
 			>
-				{filteredPlans
-					.filter(([planId]) => planId !== activePlanId)
-					.map(([planId, plan]) => {
-						const isFree = "isFree" in plan ? plan.isFree : false;
-						const isEnterprise =
-							"isEnterprise" in plan ? plan.isEnterprise : false;
-						const prices =
-							"prices" in plan ? plan.prices : undefined;
-						const recommended =
-							"recommended" in plan ? plan.recommended : false;
-						const hidden = "hidden" in plan ? plan.hidden : false;
+				{filteredPlans.map(([planId, plan]) => {
+					const isEnterprise =
+						"isEnterprise" in plan ? plan.isEnterprise : false;
+					const prices =
+						"prices" in plan
+							? (plan as PaidPlan).prices
+							: undefined;
+					const recommended = plan.recommended ?? false;
+					const hidden = plan.hidden ?? false;
 
-						const { title, description, features } =
-							planData[planId as keyof typeof planData];
+					const planDataEntry =
+						planData[planId as keyof typeof planData];
 
-						const price = isFree
-							? {
-									amount: 0,
-									currency: localeCurrency,
-									interval,
-									productId: "",
-									type: "recurring",
-								}
-							: prices?.find(
-									(price) =>
-										!hidden &&
-										(price.type === "one-time" ||
-											price.interval === interval) &&
-										price.currency === localeCurrency,
-								);
+					if (!planDataEntry) {
+						return null;
+					}
 
-						if (!price && !isEnterprise) {
-							return null;
-						}
+					const { title, description, features } = planDataEntry;
 
-						return (
-							<div
-								key={planId}
-								className={cn(
-									"rounded-3xl bg-card border p-6",
-									{
-										"border-primary": recommended,
-									},
-								)}
-								data-test="price-table-plan"
-							>
-								<div className="flex h-full flex-col justify-between gap-4">
-									<div>
-										{recommended && (
-											<div className="-mt-9 flex justify-center">
-												<div className="mb-2 flex h-6 w-auto items-center gap-1.5 rounded-full bg-primary px-2 py-1 font-semibold text-primary-foreground text-xs">
-													<StarIcon className="size-3" />
-													{t("recommended")}
-												</div>
+					const price = prices?.find(
+						(price) =>
+							!hidden &&
+							(price.type === "one-time" ||
+								price.interval === interval) &&
+							price.currency === localeCurrency,
+					);
+
+					if (!price && !isEnterprise) {
+						return null;
+					}
+
+					return (
+						<div
+							key={planId}
+							className={cn(
+								"rounded-3xl bg-card border p-6",
+								{
+									"border-primary": recommended,
+								},
+							)}
+							data-test="price-table-plan"
+						>
+							<div className="flex h-full flex-col justify-between gap-4">
+								<div>
+									{recommended && (
+										<div className="-mt-9 flex justify-center">
+											<div className="mb-2 flex h-6 w-auto items-center gap-1.5 rounded-full bg-primary px-2 py-1 font-semibold text-primary-foreground text-xs">
+												<StarIcon className="size-3" />
+												{t("recommended")}
 											</div>
+										</div>
+									)}
+									<h3
+										className={cn(
+											"my-0 font-semibold text-2xl",
+											{
+												"font-bold text-primary":
+													recommended,
+											},
 										)}
-										<h3
-											className={cn(
-												"my-0 font-semibold text-2xl",
-												{
-													"font-bold text-primary":
-														recommended,
-												},
-											)}
-										>
-											{title}
-										</h3>
-										{description && (
-											<div className="prose mt-2 text-foreground/60 text-sm">
-												{description}
-											</div>
-										)}
+									>
+										{title}
+									</h3>
+									{description && (
+										<div className="prose mt-2 text-foreground/60 text-sm">
+											{description}
+										</div>
+									)}
 
-										{!!features?.length && (
-											<ul className="mt-4 grid list-none gap-2 text-sm">
-												{features.map(
-													(feature, key) => (
-														<li
-															key={key}
-															className="flex items-center justify-start"
-														>
-															<CheckIcon className="mr-2 size-4 text-primary" />
-															<span>
-																{feature}
-															</span>
-														</li>
-													),
-												)}
-											</ul>
-										)}
+									{!!features?.length && (
+										<ul className="mt-4 grid list-none gap-2 text-sm">
+											{features.map((feature, key) => (
+												<li
+													key={key}
+													className="flex items-center justify-start"
+												>
+													<CheckIcon className="mr-2 size-4 text-primary" />
+													<span>{feature}</span>
+												</li>
+											))}
+										</ul>
+									)}
 
-										{price &&
-											"trialPeriodDays" in price &&
-											price.trialPeriodDays && (
-												<div className="mt-4 flex items-center justify-start font-medium text-primary text-sm opacity-80">
-													<BadgePercentIcon className="mr-2 size-4" />
-													{t("trialPeriod", {
-														days: price.trialPeriodDays,
-													})}
-												</div>
-											)}
-									</div>
-
-									<div>
-										{price && (
-											<strong
-												className="block font-medium text-2xl lg:text-3xl"
-												data-test="price-table-plan-price"
-											>
-												{format.number(price.amount, {
-													style: "currency",
-													currency: price.currency,
+									{price &&
+										"trialPeriodDays" in price &&
+										price.trialPeriodDays && (
+											<div className="mt-4 flex items-center justify-start font-medium text-primary text-sm opacity-80">
+												<BadgePercentIcon className="mr-2 size-4" />
+												{t("trialPeriod", {
+													days: price.trialPeriodDays,
 												})}
-												{"interval" in price && (
+											</div>
+										)}
+								</div>
+
+								<div>
+									{price && (
+										<strong
+											className="block font-medium text-2xl lg:text-3xl"
+											data-test="price-table-plan-price"
+										>
+											{format.number(price.amount, {
+												style: "currency",
+												currency: price.currency,
+											})}
+											{"interval" in price && (
+												<span className="font-normal text-xs opacity-60">
+													{" / "}
+													{interval === "month"
+														? t("month", {
+																count: 1,
+															})
+														: t("year", {
+																count: 1,
+															})}
+												</span>
+											)}
+											{organizationId &&
+												"seatBased" in price &&
+												price.seatBased && (
 													<span className="font-normal text-xs opacity-60">
 														{" / "}
-														{interval === "month"
-															? t("month", {
-																	count: 1,
-																})
-															: t("year", {
-																	count: 1,
-																})}
+														{t("perSeat")}
 													</span>
 												)}
-												{organizationId &&
-													"seatBased" in price &&
-													price.seatBased && (
-														<span className="font-normal text-xs opacity-60">
-															{" / "}
-															{t("perSeat")}
-														</span>
-													)}
-											</strong>
-										)}
+										</strong>
+									)}
 
-										<Button
-											className="mt-4 w-full"
-											variant={
-												recommended
-													? "primary"
-													: "secondary"
-											}
-											onClick={() =>
-												onSelectPlan(
-													planId as PlanId,
-													price?.productId,
-												)
-											}
-											loading={loading === planId}
-										>
-											{userId || organizationId
-												? t("choosePlan")
-												: t("getStarted")}
-											<ArrowRightIcon className="ml-2 size-4" />
-										</Button>
-									</div>
+									<Button
+										className="mt-4 w-full"
+										variant={
+											recommended
+												? "primary"
+												: "secondary"
+										}
+										onClick={() =>
+											onSelectPlan(
+												planId as PlanId,
+												price?.productId,
+											)
+										}
+										loading={loading === planId}
+									>
+										{userId || organizationId
+											? t("choosePlan")
+											: t("getStarted")}
+										<ArrowRightIcon className="ml-2 size-4" />
+									</Button>
 								</div>
 							</div>
-						);
-					})}
+						</div>
+					);
+				})}
 			</div>
 		</div>
 	);

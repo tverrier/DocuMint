@@ -1,6 +1,7 @@
 import type { PurchaseSchema } from "@repo/database";
 import type { z } from "zod";
 import { config } from "../config";
+import type { PaidPlan } from "../types";
 
 type PlanId = keyof typeof config.plans;
 type PurchaseWithoutTimestamps = Omit<
@@ -10,20 +11,23 @@ type PurchaseWithoutTimestamps = Omit<
 
 const planEntries = Object.entries(config.plans);
 
+function findPlanByProductId(productId: string) {
+	return planEntries.find(
+		([_, plan]) =>
+			"prices" in plan &&
+			(plan as PaidPlan).prices.some(
+				(price) => price.productId === productId,
+			),
+	);
+}
+
 function getActivePlanFromPurchases(purchases?: PurchaseWithoutTimestamps[]) {
 	const subscriptionPurchase = purchases?.find(
 		(purchase) => purchase.type === "SUBSCRIPTION",
 	);
 
 	if (subscriptionPurchase) {
-		const plan = planEntries.find(
-			([_, plan]) =>
-				"prices" in plan &&
-				plan.prices?.some(
-					(price) =>
-						price.productId === subscriptionPurchase.productId,
-				),
-		);
+		const plan = findPlanByProductId(subscriptionPurchase.productId);
 
 		if (!plan) {
 			return null;
@@ -35,7 +39,7 @@ function getActivePlanFromPurchases(purchases?: PurchaseWithoutTimestamps[]) {
 			id: planId as PlanId,
 			price:
 				"prices" in planDetails
-					? planDetails.prices.find(
+					? (planDetails as PaidPlan).prices.find(
 							(price) =>
 								price.productId ===
 								subscriptionPurchase.productId,
@@ -51,13 +55,7 @@ function getActivePlanFromPurchases(purchases?: PurchaseWithoutTimestamps[]) {
 	);
 
 	if (oneTimePurchase) {
-		const plan = planEntries.find(
-			([_, plan]) =>
-				"prices" in plan &&
-				plan.prices?.some(
-					(price) => price.productId === oneTimePurchase.productId,
-				),
-		);
+		const plan = findPlanByProductId(oneTimePurchase.productId);
 
 		if (!plan) {
 			return null;
@@ -69,7 +67,7 @@ function getActivePlanFromPurchases(purchases?: PurchaseWithoutTimestamps[]) {
 			id: planId as PlanId,
 			price:
 				"prices" in planDetails
-					? planDetails.prices.find(
+					? (planDetails as PaidPlan).prices.find(
 							(price) =>
 								price.productId === oneTimePurchase.productId,
 						)
@@ -79,17 +77,15 @@ function getActivePlanFromPurchases(purchases?: PurchaseWithoutTimestamps[]) {
 		};
 	}
 
-	const freePlan = planEntries.find(
-		([_, plan]) => "isFree" in plan && plan.isFree,
-	);
+	if (!config.requireActiveSubscription) {
+		return {
+			id: "free" as PlanId,
+			price: undefined,
+			status: "active",
+		};
+	}
 
-	return freePlan
-		? {
-				id: freePlan[0] as PlanId,
-				price: undefined,
-				status: "active",
-			}
-		: null;
+	return null;
 }
 
 export function createPurchasesHelper(purchases: PurchaseWithoutTimestamps[]) {
@@ -105,27 +101,40 @@ export function createPurchasesHelper(purchases: PurchaseWithoutTimestamps[]) {
 	};
 
 	const hasPurchase = (planId: PlanId) => {
-		return !!purchases?.some((purchase) =>
-			planEntries.find(([id]) => {
-				if (id !== planId) {
-					return false;
-				}
+		return !!purchases?.some((purchase) => {
+			const plan = planEntries.find(([id]) => id === planId);
+			if (!plan) {
+				return false;
+			}
 
-				const plan = planEntries.find(([id]) => id === planId);
-				if (!plan) {
-					return false;
-				}
+			const [_, planDetails] = plan;
 
-				const [_, planDetails] = plan;
-
-				return "prices" in planDetails
-					? planDetails.prices?.some(
-							(price) => price.productId === purchase.productId,
-						)
-					: false;
-			}),
-		);
+			return "prices" in planDetails
+				? (planDetails as PaidPlan).prices.some(
+						(price) => price.productId === purchase.productId,
+					)
+				: false;
+		});
 	};
 
 	return { activePlan, hasSubscription, hasPurchase };
+}
+
+export function getLimitsForPlan(planId?: string): Record<string, number> {
+	if (!planId) {
+		return config.defaultLimits;
+	}
+	const plan = config.plans[planId];
+	if (!plan || "isEnterprise" in plan) {
+		return {};
+	}
+	return { ...config.defaultLimits, ...plan.limits };
+}
+
+export function getPlanLimit(
+	planId: string | undefined,
+	key: string,
+): number {
+	const limits = getLimitsForPlan(planId);
+	return limits[key] ?? 0;
 }

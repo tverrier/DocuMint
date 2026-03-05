@@ -6,6 +6,7 @@ import {
 	getCustomerIdFromEntity,
 } from "@repo/payments";
 import { config } from "@repo/payments/config";
+import type { PaidPlan } from "@repo/payments/types";
 import { z } from "zod";
 import { localeMiddleware } from "../../../orpc/middleware/locale-middleware";
 import { protectedProcedure } from "../../../orpc/procedures";
@@ -43,12 +44,12 @@ export const createCheckoutLink = protectedProcedure
 						},
 			);
 
-			const plans = config.plans;
-
-			const plan = Object.entries(plans).find(
-				([_planId, plan]) =>
+			const plan = Object.entries(config.plans).find(
+				([_, plan]) =>
 					"prices" in plan &&
-					plan.prices?.find((price) => price.productId === productId),
+					(plan as PaidPlan).prices.some(
+						(price) => price.productId === productId,
+					),
 			);
 
 			if (!plan) {
@@ -58,10 +59,12 @@ export const createCheckoutLink = protectedProcedure
 			const [_, planDetails] = plan;
 
 			const price =
-				"prices" in planDetails &&
-				planDetails.prices?.find(
-					(price) => price.productId === productId,
-				);
+				"prices" in planDetails
+					? (planDetails as PaidPlan).prices.find(
+							(price) => price.productId === productId,
+						)
+					: undefined;
+
 			const trialPeriodDays =
 				price && "trialPeriodDays" in price
 					? price.trialPeriodDays

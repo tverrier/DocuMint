@@ -1,12 +1,19 @@
-export const config = {
-	billingAttachedTo: "user" as "user" | "organization", // 'users' or 'organizations'
+import type { PaymentsConfig } from "./types";
+
+export const config: PaymentsConfig = {
+	billingAttachedTo: "user",
+	requireActiveSubscription: false,
+	defaultLimits: {
+		projects: 3,
+		members: 1,
+	},
 	plans: {
-		// The free plan is treated differently. It will automatically be assigned if the user has no other plan.
-		free: {
-			isFree: true,
-		},
 		pro: {
 			recommended: true,
+			limits: {
+				projects: 100,
+				members: 25,
+			},
 			prices: [
 				{
 					type: "recurring",
@@ -31,6 +38,10 @@ export const config = {
 			],
 		},
 		lifetime: {
+			limits: {
+				projects: -1,
+				members: -1,
+			},
 			prices: [
 				{
 					type: "one-time",
@@ -45,4 +56,4 @@ export const config = {
 			isEnterprise: true,
 		},
 	},
-} as const;
+};

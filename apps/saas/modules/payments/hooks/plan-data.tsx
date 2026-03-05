@@ -1,53 +1,37 @@
-import type { config } from "@repo/payments/config";
+import { config } from "@repo/payments/config";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
-type ProductReferenceId = keyof typeof config.plans;
+type PlanDataEntry = {
+	title: string;
+	description: ReactNode;
+	features: ReactNode[];
+};
 
 export function usePlanData() {
 	const t = useTranslations("pricing.products");
 
-	const planData: Record<
-		ProductReferenceId,
-		{
-			title: string;
-			description: ReactNode;
-			features: ReactNode[];
-		}
-	> = {
-		free: {
+	const planData: Record<string, PlanDataEntry> = {};
+
+	for (const planId of Object.keys(config.plans)) {
+		planData[planId] = {
+			title: t(`${planId}.title`),
+			description: t(`${planId}.description`),
+			features: Object.values(
+				(t.raw(`${planId}.features`) as Record<string, string>) ?? {},
+			),
+		};
+	}
+
+	if (!config.requireActiveSubscription) {
+		planData.free = {
 			title: t("free.title"),
 			description: t("free.description"),
-			features: [
-				t("free.features.anotherFeature"),
-				t("free.features.limitedSupport"),
-			],
-		},
-		pro: {
-			title: t("pro.title"),
-			description: t("pro.description"),
-			features: [
-				t("pro.features.anotherFeature"),
-				t("pro.features.fullSupport"),
-			],
-		},
-		enterprise: {
-			title: t("enterprise.title"),
-			description: t("enterprise.description"),
-			features: [
-				t("enterprise.features.unlimitedProjects"),
-				t("enterprise.features.enterpriseSupport"),
-			],
-		},
-		lifetime: {
-			title: t("lifetime.title"),
-			description: t("lifetime.description"),
-			features: [
-				t("lifetime.features.noRecurringCosts"),
-				t("lifetime.features.extendSupport"),
-			],
-		},
-	};
+			features: Object.values(
+				(t.raw("free.features") as Record<string, string>) ?? {},
+			),
+		};
+	}
 
 	return { planData };
 }

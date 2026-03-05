@@ -11,5 +11,8 @@
 		"type-check": "tsc --noEmit"
 	},
 	"types": "./**/.tsx",
-	"version": "0.0.0"
+	"version": "0.0.0",
+	"dependencies": {
+		"zod": "catalog:"
+	}
 }
