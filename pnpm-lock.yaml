@@ -215,8 +215,8 @@ importers:
         specifier: ^1.41.0
         version: 1.42.0
       hono:
-        specifier: ^4.11.10
-        version: 4.11.10
+        specifier: ^4.12.4
+        version: 4.12.4
       input-otp:
         specifier: ^1.4.2
         version: 1.4.2(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
@@ -455,7 +455,7 @@ importers:
         version: link:../utils
       '@scalar/hono-api-reference':
         specifier: ^0.9.24
-        version: 0.9.25(hono@4.11.10)
+        version: 0.9.25(hono@4.12.4)
       '@sindresorhus/slugify':
         specifier: ^3.0.0
         version: 3.0.0
@@ -463,8 +463,8 @@ importers:
         specifier: ^1.0.2
         version: 1.1.1
       hono:
-        specifier: ^4.11.10
-        version: 4.11.10
+        specifier: ^4.12.4
+        version: 4.12.4
       nanoid:
         specifier: ^5.1.6
         version: 5.1.6
@@ -5765,8 +5765,8 @@ packages:
     resolution: {integrity: sha512-BIdolzGpDO9MQ4nu3AUuDwHZZ+KViNm+EZ75Ae55eMXMqLVhDFqEMXxtUe9Qh8hjL+pIna/frs2j6Y2yD5Ua/g==}
     engines: {node: '>=16.9.0'}
 
-  hono@4.11.10:
-    resolution: {integrity: sha512-kyWP5PAiMooEvGrA9jcD3IXF7ATu8+o7B3KCbPXid5se52NPqnOpM/r9qeW2heMnOekF4kqR1fXJqCYeCLKrZg==}
+  hono@4.12.4:
+    resolution: {integrity: sha512-ooiZW1Xy8rQ4oELQ++otI2T9DsKpV0M6c6cO6JGx4RTfav9poFFLlet9UMXHZnoM1yG0HWGlQLswBGX3RZmHtg==}
     engines: {node: '>=16.9.0'}
 
   hosted-git-info@2.8.9:
@@ -11377,10 +11377,10 @@ snapshots:
     dependencies:
       '@scalar/types': 0.5.0
 
-  '@scalar/hono-api-reference@0.9.25(hono@4.11.10)':
+  '@scalar/hono-api-reference@0.9.25(hono@4.12.4)':
     dependencies:
       '@scalar/core': 0.3.23
-      hono: 4.11.10
+      hono: 4.12.4
 
   '@scalar/types@0.5.0':
     dependencies:
@@ -13583,7 +13583,7 @@ snapshots:
 
   hono@4.10.6: {}
 
-  hono@4.11.10: {}
+  hono@4.12.4: {}
 
   hosted-git-info@2.8.9: {}
 
