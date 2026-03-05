@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-03-05 v2.0.5
+
+### Fixes
+
+#### SaaS app layout – purchase list organization scoping
+- **Payments / organizations**: When redirecting unsubscribed users to the choose-plan page, `organizationId` is now only passed to the payments list when organizations are enabled **and** billing is attached to the organization (`billingAttachedTo === "organization"`). Previously, `organizationId` was passed whenever organizations were enabled, which could incorrectly scope or look up purchases by organization when billing was configured at the user level and cause a redirect loop.
+
+---
+
 ## 2026-03-02 v2.0.4
 
 ### Dependency updates
