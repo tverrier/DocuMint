@@ -2,7 +2,6 @@ import { config as authConfig } from "@repo/auth/config";
 import { config as paymentsConfig } from "@repo/payments/config";
 import { createPurchasesHelper } from "@repo/payments/lib/helper";
 import { orpcClient } from "@shared/lib/orpc-client";
-import { attemptAsync } from "es-toolkit";
 import { redirect } from "next/navigation";
 import type { PropsWithChildren } from "react";
 import { getOrganizationList, getSession } from "@/modules/auth/lib/server";
@@ -39,17 +38,9 @@ export default async function MainLayout({ children }: PropsWithChildren) {
 			? session?.session.activeOrganizationId || organizations?.at(0)?.id
 			: undefined;
 
-		const [error, data] = await attemptAsync(() =>
-			orpcClient.payments.listPurchases({
-				organizationId,
-			}),
-		);
-
-		if (error) {
-			throw new Error("Failed to fetch purchases");
-		}
-
-		const purchases = data?.purchases ?? [];
+		const purchases = await orpcClient.payments.listPurchases({
+			organizationId,
+		});
 
 		const { activePlan } = createPurchasesHelper(purchases);
 
