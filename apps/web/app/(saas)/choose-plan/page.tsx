@@ -3,11 +3,10 @@ import { config as paymentsConfig } from "@repo/payments/config";
 import { createPurchasesHelper } from "@repo/payments/lib/helper";
 import { getOrganizationList, getSession } from "@saas/auth/lib/server";
 import { PricingTable } from "@saas/payments/components/PricingTable";
-import { getPurchases } from "@saas/payments/lib/server";
 import { AuthWrapper } from "@saas/shared/components/AuthWrapper";
-import { attemptAsync } from "es-toolkit";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { orpcClient } from "@/modules/shared/lib/orpc-client";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -42,13 +41,9 @@ export default async function ChoosePlanPage() {
 		organizationId = organization.id;
 	}
 
-	const [error, purchases] = await attemptAsync(() =>
-		getPurchases(organizationId),
-	);
-
-	if (error || !purchases) {
-		throw new Error("Failed to fetch purchases");
-	}
+	const purchases = await orpcClient.payments.listPurchases({
+		organizationId,
+	});
 
 	const { activePlan } = createPurchasesHelper(purchases);
 

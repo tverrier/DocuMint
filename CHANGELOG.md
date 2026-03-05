@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-03-05 v2.0.6
+
+### Refactoring
+
+#### oRPC server-side client and payments
+- **Server-side oRPC**: Introduced a server-only oRPC client that calls the API router directly (no HTTP) during SSR. Added `@orpc/server` (1.13.6) to `apps/web`, new `orpc.server.ts` that sets `globalThis.$orpcClient` via `createRouterClient(router, ...)`, and `instrumentation.ts` plus root layout import so the server client is registered before use.
+- **orpc-client**: Client now throws on the server ("RPCLink is not allowed on the server side") and uses `window.location.origin` for the RPC URL; exports `orpcClient` as `globalThis.$orpcClient ?? createORPCClient(link)` so server code uses the direct router client.
+- **API**: `packages/api` now exports `router`; `payments.listPurchases` procedure returns the purchases array directly instead of `{ purchases }`.
+- **Payments**: Removed `getPurchases` and `apps/web/modules/saas/payments/lib/server.ts`. Account and organization billing pages and choose-plan page now call `orpcClient.payments.listPurchases()` directly; removed `attemptAsync` (es-toolkit) in favor of direct `await`. `usePurchases` hook updated to use `data ?? []` to match the new procedure return shape.
+
+---
+
 ## 2026-03-05 v2.0.5
 
 ### Fixes

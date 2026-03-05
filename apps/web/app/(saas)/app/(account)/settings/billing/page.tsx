@@ -6,7 +6,6 @@ import { SettingsList } from "@saas/shared/components/SettingsList";
 import { orpcClient } from "@shared/lib/orpc-client";
 import { orpc } from "@shared/lib/orpc-query-utils";
 import { getServerQueryClient } from "@shared/lib/server";
-import { attemptAsync } from "es-toolkit";
 import { getTranslations } from "next-intl/server";
 
 export async function generateMetadata() {
@@ -19,15 +18,7 @@ export async function generateMetadata() {
 
 export default async function BillingSettingsPage() {
 	const session = await getSession();
-	const [error, data] = await attemptAsync(() =>
-		orpcClient.payments.listPurchases({}),
-	);
-
-	if (error) {
-		throw new Error("Failed to fetch purchases");
-	}
-
-	const purchases = data?.purchases ?? [];
+	const purchases = await orpcClient.payments.listPurchases({});
 
 	const queryClient = getServerQueryClient();
 

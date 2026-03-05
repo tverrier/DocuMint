@@ -11,7 +11,7 @@ export const usePurchases = (organizationId?: string) => {
 		}),
 	);
 
-	const purchases = data?.purchases ?? [];
+	const purchases = data ?? [];
 
 	const { activePlan, hasSubscription, hasPurchase } =
 		createPurchasesHelper(purchases);

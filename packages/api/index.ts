@@ -7,6 +7,8 @@ import { cors } from "hono/cors";
 import { logger as honoLogger } from "hono/logger";
 import { openApiHandler, rpcHandler } from "./orpc/handler";
 
+export { router } from "./orpc/router";
+
 export const app = new Hono()
 	.basePath("/api")
 	// Logger middleware

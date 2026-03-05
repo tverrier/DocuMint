@@ -24,10 +24,10 @@ export const listPurchases = protectedProcedure
 			const purchases =
 				await getPurchasesByOrganizationId(organizationId);
 
-			return { purchases };
+			return purchases;
 		}
 
 		const purchases = await getPurchasesByUserId(user.id);
 
-		return { purchases };
+		return purchases;
 	});

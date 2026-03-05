@@ -3,6 +3,7 @@ import type { PropsWithChildren } from "react";
 import "./globals.css";
 import "cropperjs/dist/cropper.css";
 import { config } from "@/config";
+import "@shared/lib/orpc.server";
 
 export const metadata: Metadata = {
 	title: {

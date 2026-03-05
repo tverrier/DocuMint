@@ -6,7 +6,6 @@ import { SettingsList } from "@saas/shared/components/SettingsList";
 import { orpcClient } from "@shared/lib/orpc-client";
 import { orpc } from "@shared/lib/orpc-query-utils";
 import { getServerQueryClient } from "@shared/lib/server";
-import { attemptAsync } from "es-toolkit";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
@@ -30,17 +29,10 @@ export default async function BillingSettingsPage({
 		return notFound();
 	}
 
-	const [error, purchasesData] = await attemptAsync(() =>
-		orpcClient.payments.listPurchases({
-			organizationId: organization.id,
-		}),
-	);
+	const purchases = await orpcClient.payments.listPurchases({
+		organizationId: organization.id,
+	});
 
-	if (error) {
-		throw new Error("Failed to fetch purchases");
-	}
-
-	const purchases = purchasesData?.purchases ?? [];
 	const queryClient = getServerQueryClient();
 
 	await queryClient.prefetchQuery({
@@ -49,7 +41,7 @@ export default async function BillingSettingsPage({
 				organizationId: organization.id,
 			},
 		}),
-		queryFn: () => purchasesData,
+		queryFn: () => purchases,
 	});
 
 	const { activePlan } = createPurchasesHelper(purchases);
