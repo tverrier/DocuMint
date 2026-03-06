@@ -6,6 +6,7 @@ on:
 
 env:
   DATABASE_URL: ${{ secrets.DATABASE_URL }}
+  BETTER_AUTH_SECRET: someRandomSecret1234567890 # This is a dummy secret for the e2e tests
 
 jobs:
   lint:

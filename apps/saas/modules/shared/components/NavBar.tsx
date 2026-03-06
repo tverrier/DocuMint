@@ -57,7 +57,9 @@ export function NavBar() {
 			icon: BotMessageSquareIcon,
 			isActive: pathname.startsWith("/chatbot"),
 		},
-		...(activeOrganization && isOrganizationAdmin
+		...(authConfig.organizations.enable &&
+		activeOrganization &&
+		isOrganizationAdmin
 			? [
 					{
 						label: t("organizationSettings"),

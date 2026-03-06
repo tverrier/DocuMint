@@ -1,6 +1,6 @@
 export interface RecurringPrice {
 	type: "recurring";
-	productId: string;
+	priceId: string;
 	interval: "month" | "year";
 	amount: number;
 	currency: string;
@@ -10,7 +10,7 @@ export interface RecurringPrice {
 
 export interface OneTimePrice {
 	type: "one-time";
-	productId: string;
+	priceId: string;
 	amount: number;
 	currency: string;
 }
