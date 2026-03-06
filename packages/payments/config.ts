@@ -3,17 +3,9 @@ import type { PaymentsConfig } from "./types";
 export const config: PaymentsConfig = {
 	billingAttachedTo: "user",
 	requireActiveSubscription: false,
-	defaultLimits: {
-		projects: 3,
-		members: 1,
-	},
 	plans: {
 		pro: {
 			recommended: true,
-			limits: {
-				projects: 100,
-				members: 25,
-			},
 			prices: [
 				{
 					type: "recurring",
@@ -38,10 +30,6 @@ export const config: PaymentsConfig = {
 			],
 		},
 		lifetime: {
-			limits: {
-				projects: -1,
-				members: -1,
-			},
 			prices: [
 				{
 					type: "one-time",

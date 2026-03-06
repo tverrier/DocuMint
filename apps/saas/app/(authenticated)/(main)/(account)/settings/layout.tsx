@@ -1,4 +1,6 @@
+import { getSession } from "@auth/lib/server";
 import { config as paymentsConfig } from "@repo/payments/config";
+import { SettingsMenu } from "@settings/components/SettingsMenu";
 import { PageHeader } from "@shared/components/PageHeader";
 import { UserAvatar } from "@shared/components/UserAvatar";
 import {
@@ -10,8 +12,6 @@ import {
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import type { PropsWithChildren } from "react";
-import { getSession } from "@/modules/auth/lib/server";
-import { SettingsMenu } from "@/modules/settings/components/SettingsMenu";
 export default async function SettingsLayout({ children }: PropsWithChildren) {
 	const t = await getTranslations("settings");
 	const session = await getSession();

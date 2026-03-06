@@ -1,6 +1,6 @@
+import { config } from "@config";
 import { cn, Logo } from "@repo/ui";
 import type { PropsWithChildren } from "react";
-import { config } from "@/config";
 import { ColorModeToggle } from "./ColorModeToggle";
 import { Footer } from "./Footer";
 import { LocaleSwitch } from "./LocaleSwitch";

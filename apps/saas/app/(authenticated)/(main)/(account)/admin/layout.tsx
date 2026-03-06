@@ -1,12 +1,12 @@
+import { getSession } from "@auth/lib/server";
 import { config } from "@repo/auth/config";
 import { Logo } from "@repo/ui";
+import { SettingsMenu } from "@settings/components/SettingsMenu";
 import { PageHeader } from "@shared/components/PageHeader";
 import { Building2Icon, UsersIcon } from "lucide-react";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import type { PropsWithChildren } from "react";
-import { getSession } from "@/modules/auth/lib/server";
-import { SettingsMenu } from "@/modules/settings/components/SettingsMenu";
 
 export default async function AdminLayout({ children }: PropsWithChildren) {
 	const t = await getTranslations("admin");

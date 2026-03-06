@@ -1,23 +1,16 @@
+import { userAccountQueryKey, userPasskeyQueryKey } from "@auth/lib/api";
+import { getSession, getUserAccounts, getUserPasskeys } from "@auth/lib/server";
 import { config } from "@repo/auth/config";
+import { ActiveSessionsBlock } from "@settings/components/ActiveSessionsBlock";
+import { ChangePasswordForm } from "@settings/components/ChangePassword";
+import { ConnectedAccountsBlock } from "@settings/components/ConnectedAccountsBlock";
+import { PasskeysBlock } from "@settings/components/PasskeysBlock";
+import { SetPasswordForm } from "@settings/components/SetPassword";
+import { TwoFactorBlock } from "@settings/components/TwoFactorBlock";
 import { SettingsList } from "@shared/components/SettingsList";
 import { getServerQueryClient } from "@shared/lib/server";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import {
-	userAccountQueryKey,
-	userPasskeyQueryKey,
-} from "@/modules/auth/lib/api";
-import {
-	getSession,
-	getUserAccounts,
-	getUserPasskeys,
-} from "@/modules/auth/lib/server";
-import { ActiveSessionsBlock } from "@/modules/settings/components/ActiveSessionsBlock";
-import { ChangePasswordForm } from "@/modules/settings/components/ChangePassword";
-import { ConnectedAccountsBlock } from "@/modules/settings/components/ConnectedAccountsBlock";
-import { PasskeysBlock } from "@/modules/settings/components/PasskeysBlock";
-import { SetPasswordForm } from "@/modules/settings/components/SetPassword";
-import { TwoFactorBlock } from "@/modules/settings/components/TwoFactorBlock";
 
 export async function generateMetadata() {
 	const t = await getTranslations("settings.account.security");

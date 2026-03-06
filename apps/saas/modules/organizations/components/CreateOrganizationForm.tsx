@@ -1,6 +1,11 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useActiveOrganization } from "@organizations/hooks/use-active-organization";
+import {
+	organizationListQueryKey,
+	useCreateOrganizationMutation,
+} from "@organizations/lib/api";
 import { Button } from "@repo/ui/components/button";
 import {
 	Form,
@@ -17,11 +22,6 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { useActiveOrganization } from "@/modules/organizations/hooks/use-active-organization";
-import {
-	organizationListQueryKey,
-	useCreateOrganizationMutation,
-} from "@/modules/organizations/lib/api";
 
 const formSchema = z.object({
 	name: z.string().min(3).max(32),

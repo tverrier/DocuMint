@@ -1,8 +1,8 @@
 "use client";
+import { sessionQueryKey, useSessionQuery } from "@auth/lib/api";
 import { authClient } from "@repo/auth/client";
 import { useQueryClient } from "@tanstack/react-query";
 import { type ReactNode, useEffect, useState } from "react";
-import { sessionQueryKey, useSessionQuery } from "@/modules/auth/lib/api";
 import { SessionContext } from "../lib/session-context";
 
 export function SessionProvider({ children }: { children: ReactNode }) {

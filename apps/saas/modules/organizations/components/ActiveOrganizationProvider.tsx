@@ -1,5 +1,11 @@
 "use client";
 
+import { useSession } from "@auth/hooks/use-session";
+import { sessionQueryKey } from "@auth/lib/api";
+import {
+	activeOrganizationQueryKey,
+	useActiveOrganizationQuery,
+} from "@organizations/lib/api";
 import { authClient } from "@repo/auth/client";
 import { isOrganizationAdmin } from "@repo/auth/lib/helper";
 import { config as paymentsConfig } from "@repo/payments/config";
@@ -8,12 +14,6 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 import nProgress from "nprogress";
 import { type ReactNode, useEffect, useState } from "react";
-import { useSession } from "@/modules/auth/hooks/use-session";
-import { sessionQueryKey } from "@/modules/auth/lib/api";
-import {
-	activeOrganizationQueryKey,
-	useActiveOrganizationQuery,
-} from "@/modules/organizations/lib/api";
 import { ActiveOrganizationContext } from "../lib/active-organization-context";
 
 export function ActiveOrganizationProvider({

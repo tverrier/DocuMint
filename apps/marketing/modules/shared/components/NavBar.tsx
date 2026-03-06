@@ -1,5 +1,6 @@
 "use client";
 
+import { config } from "@config";
 import { LocaleLink, useLocalePathname } from "@i18n/routing";
 import { cn, Logo } from "@repo/ui";
 import { Button } from "@repo/ui/components/button";
@@ -16,7 +17,6 @@ import NextLink from "next/link";
 import { useTranslations } from "next-intl";
 import { Suspense, useEffect, useState } from "react";
 import { useDebounceCallback } from "usehooks-ts";
-import { config } from "@/config";
 
 export function NavBar() {
 	const t = useTranslations("common.menu");

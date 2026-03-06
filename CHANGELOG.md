@@ -240,7 +240,7 @@ The centralized config package has been removed in favor of scoped configuration
 
 **Migration steps:**
 1. Update imports from `@repo/config` or `config` to package-specific configs:
-   - `import { config } from "@/config"` for web app
+   - `import { config } from "@config"` for web app
    - `import { config as i18nConfig } from "@repo/i18n/config"` for package configs
 2. Update any code referencing the old config package structure
 3. Review each package's config file to understand what configuration is available

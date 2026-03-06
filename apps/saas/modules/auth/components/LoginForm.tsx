@@ -1,6 +1,10 @@
 "use client";
 
+import { useAuthErrorMessages } from "@auth/hooks/errors-messages";
+import { sessionQueryKey } from "@auth/lib/api";
+import { config } from "@config";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { OrganizationInvitationAlert } from "@organizations/components/OrganizationInvitationAlert";
 import { authClient } from "@repo/auth/client";
 import { config as authConfig } from "@repo/auth/config";
 import { Alert, AlertDescription, AlertTitle } from "@repo/ui/components/alert";
@@ -30,10 +34,6 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { withQuery } from "ufo";
 import { z } from "zod";
-import { config } from "@/config";
-import { useAuthErrorMessages } from "@/modules/auth/hooks/errors-messages";
-import { sessionQueryKey } from "@/modules/auth/lib/api";
-import { OrganizationInvitationAlert } from "@/modules/organizations/components/OrganizationInvitationAlert";
 import {
 	type OAuthProvider,
 	oAuthProviders,

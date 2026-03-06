@@ -1,10 +1,10 @@
+import { getOrganizationList, getSession } from "@auth/lib/server";
+import { OrganizationsGrid } from "@organizations/components/OrganizationsGrid";
 import { config } from "@repo/auth/config";
 import { Card } from "@repo/ui";
 import { PageHeader } from "@shared/components/PageHeader";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { getOrganizationList, getSession } from "@/modules/auth/lib/server";
-import { OrganizationsGrid } from "@/modules/organizations/components/OrganizationsGrid";
 
 export default async function AppStartPage() {
 	const session = await getSession();

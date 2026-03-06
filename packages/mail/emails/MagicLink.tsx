@@ -24,9 +24,7 @@ export function MagicLink({
 
 			<Text>{t("common.useLink")}</Text>
 
-			<PrimaryButton href={url}>
-				{t("login")} &rarr;
-			</PrimaryButton>
+			<PrimaryButton href={url}>{t("login")} &rarr;</PrimaryButton>
 
 			<Text className="text-muted-foreground text-sm">
 				{t("common.openLinkInBrowser")}

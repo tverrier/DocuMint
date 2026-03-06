@@ -21,7 +21,6 @@ export interface PaidPlan {
 	prices: PlanPrice[];
 	recommended?: boolean;
 	hidden?: boolean;
-	limits?: Record<string, number>;
 }
 
 export interface EnterprisePlan {
@@ -35,7 +34,6 @@ export type Plan = PaidPlan | EnterprisePlan;
 export interface PaymentsConfig {
 	billingAttachedTo: "user" | "organization";
 	requireActiveSubscription: boolean;
-	defaultLimits: Record<string, number>;
 	plans: Record<string, Plan>;
 }
 

@@ -1,15 +1,15 @@
 "use client";
+import {
+	type OAuthProvider,
+	oAuthProviders,
+} from "@auth/constants/oauth-providers";
+import { useUserAccountsQuery } from "@auth/lib/api";
 import { authClient } from "@repo/auth/client";
 import { Button } from "@repo/ui/components/button";
 import { Skeleton } from "@repo/ui/components/skeleton";
 import { SettingsItem } from "@shared/components/SettingsItem";
 import { CheckCircle2Icon, LinkIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import {
-	type OAuthProvider,
-	oAuthProviders,
-} from "@/modules/auth/constants/oauth-providers";
-import { useUserAccountsQuery } from "@/modules/auth/lib/api";
 
 export function ConnectedAccountsBlock() {
 	const t = useTranslations("settings.account.security.connectedAccounts");

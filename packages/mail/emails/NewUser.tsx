@@ -8,7 +8,6 @@ import type { BaseMailProps } from "../types";
 
 export function NewUser({
 	url,
-	name,
 	otp,
 	locale,
 	translations,
@@ -34,9 +33,7 @@ export function NewUser({
 
 			<Text>{t("common.useLink")}</Text>
 
-			<PrimaryButton href={url}>
-				{t("confirmEmail")} &rarr;
-			</PrimaryButton>
+			<PrimaryButton href={url}>{t("confirmEmail")} &rarr;</PrimaryButton>
 
 			<Text className="text-muted-foreground text-sm">
 				{t("common.openLinkInBrowser")}

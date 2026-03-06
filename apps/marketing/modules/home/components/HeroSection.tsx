@@ -1,10 +1,10 @@
 "use client";
 
+import { config } from "@config";
 import { Button } from "@repo/ui/components/button";
 import { ArrowRightIcon } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { config } from "@/config";
 import heroImage from "../../../public/images/hero-image.png";
 import heroImageDark from "../../../public/images/hero-image-dark.png";
 

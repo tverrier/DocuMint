@@ -1,9 +1,9 @@
 "use client";
 
+import { config } from "@config";
 import { authClient } from "@repo/auth/client";
 import { Button } from "@repo/ui/components/button";
 import { parseAsString, useQueryState } from "nuqs";
-import { config } from "@/config";
 import { oAuthProviders } from "../constants/oauth-providers";
 
 export function SocialSigninButton({

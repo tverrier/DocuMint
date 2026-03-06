@@ -1,5 +1,6 @@
 "use client";
 
+import { useSession } from "@auth/hooks/use-session";
 import { authClient } from "@repo/auth/client";
 import { Spinner } from "@repo/ui";
 import { UserAvatar } from "@shared/components/UserAvatar";
@@ -7,7 +8,6 @@ import { orpc } from "@shared/lib/orpc-query-utils";
 import { useMutation } from "@tanstack/react-query";
 import { type HTMLAttributes, useState } from "react";
 import { useDropzone } from "react-dropzone";
-import { useSession } from "@/modules/auth/hooks/use-session";
 import { CropImageDialog } from "./CropImageDialog";
 
 export function UserAvatarUpload({

@@ -1,8 +1,8 @@
+import { getActiveOrganization } from "@auth/lib/server";
+import OrganizationStart from "@organizations/components/OrganizationStart";
 import { PageHeader } from "@shared/components/PageHeader";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { getActiveOrganization } from "@/modules/auth/lib/server";
-import OrganizationStart from "@/modules/organizations/components/OrganizationStart";
 
 export async function generateMetadata({
 	params,

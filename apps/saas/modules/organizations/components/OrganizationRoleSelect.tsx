@@ -1,3 +1,4 @@
+import { useOrganizationMemberRoles } from "@organizations/hooks/member-roles";
 import type { OrganizationMemberRole } from "@repo/auth";
 import {
 	Select,
@@ -6,7 +7,6 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@repo/ui/components/select";
-import { useOrganizationMemberRoles } from "@/modules/organizations/hooks/member-roles";
 
 export function OrganizationRoleSelect({
 	value,

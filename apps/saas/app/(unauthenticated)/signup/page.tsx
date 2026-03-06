@@ -1,9 +1,9 @@
+import { SignupForm } from "@auth/components/SignupForm";
+import { getInvitation } from "@auth/lib/server";
 import { config } from "@repo/auth/config";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { withQuery } from "ufo";
-import { SignupForm } from "@/modules/auth/components/SignupForm";
-import { getInvitation } from "@/modules/auth/lib/server";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;

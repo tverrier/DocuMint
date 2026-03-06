@@ -1,7 +1,7 @@
+import { config } from "@config";
 import { LocaleLink } from "@i18n/routing";
 import { Logo } from "@repo/ui";
 import { useTranslations } from "next-intl";
-import { config } from "@/config";
 
 export function Footer() {
 	const t = useTranslations("common.footer");

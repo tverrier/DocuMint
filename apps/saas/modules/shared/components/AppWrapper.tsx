@@ -1,8 +1,8 @@
 "use client";
 
+import { config } from "@config";
 import { cn } from "@repo/ui";
 import type { PropsWithChildren } from "react";
-import { config } from "@/config";
 import { SidebarProvider, useSidebar } from "../lib/sidebar-context";
 import { NavBar } from "./NavBar";
 

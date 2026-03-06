@@ -1,8 +1,8 @@
+import { getSession } from "@auth/lib/server";
+import { DeleteAccountForm } from "@settings/components/DeleteAccountForm";
 import { SettingsList } from "@shared/components/SettingsList";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { getSession } from "@/modules/auth/lib/server";
-import { DeleteAccountForm } from "@/modules/settings/components/DeleteAccountForm";
 
 export async function generateMetadata() {
 	const t = await getTranslations("settings.menu.account");

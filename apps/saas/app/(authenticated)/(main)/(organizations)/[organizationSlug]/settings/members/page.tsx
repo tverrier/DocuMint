@@ -1,10 +1,10 @@
+import { getActiveOrganization, getSession } from "@auth/lib/server";
+import { InviteMemberForm } from "@organizations/components/InviteMemberForm";
+import { OrganizationMembersBlock } from "@organizations/components/OrganizationMembersBlock";
 import { isOrganizationAdmin } from "@repo/auth/lib/helper";
 import { SettingsList } from "@shared/components/SettingsList";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { getActiveOrganization, getSession } from "@/modules/auth/lib/server";
-import { InviteMemberForm } from "@/modules/organizations/components/InviteMemberForm";
-import { OrganizationMembersBlock } from "@/modules/organizations/components/OrganizationMembersBlock";
 export async function generateMetadata() {
 	const t = await getTranslations("organizations.settings");
 

@@ -1,7 +1,6 @@
+import { config } from "@config";
 import type { Metadata } from "next";
 import type { PropsWithChildren } from "react";
-import { config } from "@/config";
-import "@shared/lib/orpc.server";
 
 import "./globals.css";
 

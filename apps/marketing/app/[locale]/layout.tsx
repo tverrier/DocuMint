@@ -1,6 +1,8 @@
 import { AnalyticsScript } from "@analytics";
+import { config } from "@config";
 import { config as i18nConfig } from "@i18n/config";
 import { cn } from "@repo/ui";
+import { ClientProviders } from "@shared/components/ClientProviders";
 import { ConsentBanner } from "@shared/components/ConsentBanner";
 import { ConsentProvider } from "@shared/components/ConsentProvider";
 import { Footer } from "@shared/components/Footer";
@@ -12,8 +14,6 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { ThemeProvider } from "next-themes";
 import type { PropsWithChildren } from "react";
-import { config } from "@/config";
-import { ClientProviders } from "@/modules/shared/components/ClientProviders";
 
 const sansFont = Figtree({
 	weight: ["300", "400", "500", "600", "700"],

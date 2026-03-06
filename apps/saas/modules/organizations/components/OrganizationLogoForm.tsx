@@ -1,5 +1,7 @@
 "use client";
 
+import { useActiveOrganization } from "@organizations/hooks/use-active-organization";
+import { organizationListQueryKey } from "@organizations/lib/api";
 import { authClient } from "@repo/auth/client";
 import { Spinner } from "@repo/ui";
 import { toastError, toastSuccess } from "@repo/ui/components/toast";
@@ -9,8 +11,6 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { type HTMLAttributes, useState } from "react";
 import { useDropzone } from "react-dropzone";
-import { useActiveOrganization } from "@/modules/organizations/hooks/use-active-organization";
-import { organizationListQueryKey } from "@/modules/organizations/lib/api";
 import { CropImageDialog } from "../../settings/components/CropImageDialog";
 import { OrganizationLogo } from "./OrganizationLogo";
 

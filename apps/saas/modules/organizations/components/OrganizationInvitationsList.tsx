@@ -1,5 +1,10 @@
 "use client";
 
+import { useSession } from "@auth/hooks/use-session";
+import {
+	fullOrganizationQueryKey,
+	useFullOrganizationQuery,
+} from "@organizations/lib/api";
 import type { ActiveOrganization } from "@repo/auth";
 import { authClient } from "@repo/auth/client";
 import { isOrganizationAdmin } from "@repo/auth/lib/helper";
@@ -37,11 +42,6 @@ import {
 } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo } from "react";
-import { useSession } from "@/modules/auth/hooks/use-session";
-import {
-	fullOrganizationQueryKey,
-	useFullOrganizationQuery,
-} from "@/modules/organizations/lib/api";
 import { OrganizationRoleSelect } from "./OrganizationRoleSelect";
 export function OrganizationInvitationsList({
 	organizationId,

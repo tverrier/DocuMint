@@ -1,14 +1,14 @@
 "use client";
 
+import { OrganizationLogo } from "@organizations/components/OrganizationLogo";
+import { useActiveOrganization } from "@organizations/hooks/use-active-organization";
+import { useOrganizationListQuery } from "@organizations/lib/api";
 import { config } from "@repo/auth/config";
 import { Card } from "@repo/ui/components/card";
 import { ChevronRightIcon, PlusCircleIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { OrganizationLogo } from "@/modules/organizations/components/OrganizationLogo";
-import { useActiveOrganization } from "@/modules/organizations/hooks/use-active-organization";
-import { useOrganizationListQuery } from "@/modules/organizations/lib/api";
 
 export function OrganizationsGrid() {
 	const t = useTranslations("organizations.organizationsGrid");

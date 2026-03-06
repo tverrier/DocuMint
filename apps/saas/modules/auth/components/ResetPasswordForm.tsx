@@ -1,5 +1,8 @@
 "use client";
 
+import { useAuthErrorMessages } from "@auth/hooks/errors-messages";
+import { useSession } from "@auth/hooks/use-session";
+import { config } from "@config";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { authClient } from "@repo/auth/client";
 import { Alert, AlertTitle } from "@repo/ui/components/alert";
@@ -20,9 +23,6 @@ import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
-import { config } from "@/config";
-import { useAuthErrorMessages } from "@/modules/auth/hooks/errors-messages";
-import { useSession } from "@/modules/auth/hooks/use-session";
 
 const formSchema = z.object({
 	password: z.string().min(8),

@@ -1,4 +1,7 @@
 "use client";
+import { useSession } from "@auth/hooks/use-session";
+import { sessionQueryKey } from "@auth/lib/api";
+import { config } from "@config";
 import { authClient } from "@repo/auth/client";
 import { Button } from "@repo/ui/components/button";
 import { Skeleton } from "@repo/ui/components/skeleton";
@@ -7,9 +10,6 @@ import { SettingsItem } from "@shared/components/SettingsItem";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ComputerIcon, XIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { config } from "@/config";
-import { useSession } from "@/modules/auth/hooks/use-session";
-import { sessionQueryKey } from "@/modules/auth/lib/api";
 
 export function ActiveSessionsBlock() {
 	const t = useTranslations("settings.account.security.activeSessions");

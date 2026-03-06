@@ -31,13 +31,9 @@ export function OrganizationInvitation({
 					strong: (chunks) => `<strong>${chunks}</strong>`,
 				})}
 			</Heading>
-			<Text>
-				{t("body", { organizationName })}
-			</Text>
+			<Text>{t("body", { organizationName })}</Text>
 
-			<PrimaryButton href={url}>
-				{t("join")}
-			</PrimaryButton>
+			<PrimaryButton href={url}>{t("join")}</PrimaryButton>
 
 			<Text className="mt-4 text-muted-foreground text-sm">
 				{t("common.openLinkInBrowser")}

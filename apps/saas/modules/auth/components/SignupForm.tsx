@@ -1,6 +1,10 @@
 "use client";
 
+import { useAuthErrorMessages } from "@auth/hooks/errors-messages";
+import { useSession } from "@auth/hooks/use-session";
+import { config } from "@config";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { OrganizationInvitationAlert } from "@organizations/components/OrganizationInvitationAlert";
 import { authClient } from "@repo/auth/client";
 import { config as authConfig } from "@repo/auth/config";
 import { Alert, AlertDescription, AlertTitle } from "@repo/ui/components/alert";
@@ -15,6 +19,7 @@ import {
 } from "@repo/ui/components/form";
 import { Input } from "@repo/ui/components/input";
 import { passwordSchema } from "@repo/utils";
+import { PasswordInput } from "@shared/components/PasswordInput";
 import { AlertTriangleIcon, ArrowRightIcon, MailboxIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -23,11 +28,6 @@ import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { withQuery } from "ufo";
 import { z } from "zod";
-import { config } from "@/config";
-import { useAuthErrorMessages } from "@/modules/auth/hooks/errors-messages";
-import { useSession } from "@/modules/auth/hooks/use-session";
-import { OrganizationInvitationAlert } from "@/modules/organizations/components/OrganizationInvitationAlert";
-import { PasswordInput } from "@/modules/shared/components/PasswordInput";
 import {
 	type OAuthProvider,
 	oAuthProviders,

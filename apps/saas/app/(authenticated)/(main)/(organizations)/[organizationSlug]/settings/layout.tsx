@@ -1,6 +1,9 @@
+import { getActiveOrganization, getSession } from "@auth/lib/server";
+import { OrganizationLogo } from "@organizations/components/OrganizationLogo";
 import { config as authConfig } from "@repo/auth/config";
 import { isOrganizationAdmin } from "@repo/auth/lib/helper";
 import { config as paymentsConfig } from "@repo/payments/config";
+import { SettingsMenu } from "@settings/components/SettingsMenu";
 import { PageHeader } from "@shared/components/PageHeader";
 import {
 	CreditCardIcon,
@@ -11,9 +14,6 @@ import {
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import type { PropsWithChildren } from "react";
-import { getActiveOrganization, getSession } from "@/modules/auth/lib/server";
-import { OrganizationLogo } from "@/modules/organizations/components/OrganizationLogo";
-import { SettingsMenu } from "@/modules/settings/components/SettingsMenu";
 
 export default async function SettingsLayout({
 	children,

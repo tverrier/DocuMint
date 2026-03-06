@@ -1,8 +1,8 @@
+import { getOrganizationList } from "@auth/lib/server";
+import { CreateOrganizationForm } from "@organizations/components/CreateOrganizationForm";
 import { config } from "@repo/auth/config";
 import { AuthWrapper } from "@shared/components/AuthWrapper";
 import { redirect } from "next/navigation";
-import { getOrganizationList } from "@/modules/auth/lib/server";
-import { CreateOrganizationForm } from "@/modules/organizations/components/CreateOrganizationForm";
 
 export const dynamic = "force-dynamic";
 

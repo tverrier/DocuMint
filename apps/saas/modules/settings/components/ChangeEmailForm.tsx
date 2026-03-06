@@ -1,5 +1,6 @@
 "use client";
 
+import { useSession } from "@auth/hooks/use-session";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { authClient } from "@repo/auth/client";
 import { Button } from "@repo/ui/components/button";
@@ -9,7 +10,6 @@ import { SettingsItem } from "@shared/components/SettingsItem";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { useSession } from "@/modules/auth/hooks/use-session";
 
 const formSchema = z.object({
 	email: z.email(),

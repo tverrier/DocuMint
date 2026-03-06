@@ -1,11 +1,12 @@
+import { getActiveOrganization } from "@auth/lib/server";
+import { activeOrganizationQueryKey } from "@organizations/lib/api";
+import { listPurchases } from "@payments/lib/server";
 import { config as paymentsConfig } from "@repo/payments/config";
 import { AppWrapper } from "@shared/components/AppWrapper";
 import { orpc } from "@shared/lib/orpc-query-utils";
 import { getServerQueryClient } from "@shared/lib/server";
 import { notFound } from "next/navigation";
 import type { PropsWithChildren } from "react";
-import { getActiveOrganization } from "@/modules/auth/lib/server";
-import { activeOrganizationQueryKey } from "@/modules/organizations/lib/api";
 
 export default async function OrganizationLayout({
 	children,
@@ -31,13 +32,14 @@ export default async function OrganizationLayout({
 	});
 
 	if (paymentsConfig.billingAttachedTo === "organization") {
-		await queryClient.prefetchQuery(
-			orpc.payments.listPurchases.queryOptions({
+		await queryClient.prefetchQuery({
+			queryKey: orpc.payments.listPurchases.queryKey({
 				input: {
 					organizationId: organization.id,
 				},
 			}),
-		);
+			queryFn: () => listPurchases(organization.id),
+		});
 	}
 
 	return <AppWrapper>{children}</AppWrapper>;

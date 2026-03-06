@@ -1,5 +1,7 @@
 "use client";
 
+import { useActiveOrganization } from "@organizations/hooks/use-active-organization";
+import { useOrganizationListQuery } from "@organizations/lib/api";
 import { authClient } from "@repo/auth/client";
 import { Button } from "@repo/ui/components/button";
 import { toastError, toastSuccess } from "@repo/ui/components/toast";
@@ -7,8 +9,6 @@ import { useConfirmationAlert } from "@shared/components/ConfirmationAlertProvid
 import { SettingsItem } from "@shared/components/SettingsItem";
 import { useRouter } from "@shared/hooks/router";
 import { useTranslations } from "next-intl";
-import { useActiveOrganization } from "@/modules/organizations/hooks/use-active-organization";
-import { useOrganizationListQuery } from "@/modules/organizations/lib/api";
 
 export function DeleteOrganizationForm() {
 	const t = useTranslations("organizations.settings.deleteOrganization");

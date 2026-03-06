@@ -1,9 +1,9 @@
+import { getSession } from "@auth/lib/server";
 import { OnboardingForm } from "@onboarding/components/OnboardingForm";
 import { config } from "@repo/auth/config";
 import { AuthWrapper } from "@shared/components/AuthWrapper";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { getSession } from "@/modules/auth/lib/server";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;

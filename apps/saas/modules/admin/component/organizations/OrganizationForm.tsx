@@ -2,6 +2,14 @@
 
 import { getAdminPath } from "@admin/lib/links";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { InviteMemberForm } from "@organizations/components/InviteMemberForm";
+import { OrganizationMembersBlock } from "@organizations/components/OrganizationMembersBlock";
+import {
+	fullOrganizationQueryKey,
+	useCreateOrganizationMutation,
+	useFullOrganizationQuery,
+	useUpdateOrganizationMutation,
+} from "@organizations/lib/api";
 import { Button } from "@repo/ui/components/button";
 import {
 	Card,
@@ -25,14 +33,6 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { InviteMemberForm } from "@/modules/organizations/components/InviteMemberForm";
-import { OrganizationMembersBlock } from "@/modules/organizations/components/OrganizationMembersBlock";
-import {
-	fullOrganizationQueryKey,
-	useCreateOrganizationMutation,
-	useFullOrganizationQuery,
-	useUpdateOrganizationMutation,
-} from "@/modules/organizations/lib/api";
 
 const organizationFormSchema = z.object({
 	name: z.string().min(1),

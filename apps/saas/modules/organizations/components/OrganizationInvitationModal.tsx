@@ -1,5 +1,7 @@
 "use client";
 
+import { OrganizationLogo } from "@organizations/components/OrganizationLogo";
+import { organizationListQueryKey } from "@organizations/lib/api";
 import { authClient } from "@repo/auth/client";
 import { Button } from "@repo/ui/components/button";
 import { useRouter } from "@shared/hooks/router";
@@ -7,8 +9,6 @@ import { useQueryClient } from "@tanstack/react-query";
 import { CheckIcon, XIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { OrganizationLogo } from "@/modules/organizations/components/OrganizationLogo";
-import { organizationListQueryKey } from "@/modules/organizations/lib/api";
 
 export function OrganizationInvitationModal({
 	invitationId,

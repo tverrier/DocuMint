@@ -1,11 +1,11 @@
+import { getSession } from "@auth/lib/server";
+import { ChangeEmailForm } from "@settings/components/ChangeEmailForm";
+import { ChangeNameForm } from "@settings/components/ChangeNameForm";
+import { UserAvatarForm } from "@settings/components/UserAvatarForm";
+import { UserLanguageForm } from "@settings/components/UserLanguageForm";
 import { SettingsList } from "@shared/components/SettingsList";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { getSession } from "@/modules/auth/lib/server";
-import { ChangeEmailForm } from "@/modules/settings/components/ChangeEmailForm";
-import { ChangeNameForm } from "@/modules/settings/components/ChangeNameForm";
-import { UserAvatarForm } from "@/modules/settings/components/UserAvatarForm";
-import { UserLanguageForm } from "@/modules/settings/components/UserLanguageForm";
 
 export async function generateMetadata() {
 	const t = await getTranslations("settings.account");

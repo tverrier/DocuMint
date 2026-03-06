@@ -1,7 +1,7 @@
 import type { config } from "./config";
+import type mailMessages from "./translations/en/mail.json";
 import type marketingMessages from "./translations/en/marketing.json";
 import type saasMessages from "./translations/en/saas.json";
-import type mailMessages from "./translations/en/mail.json";
 import type sharedMessages from "./translations/en/shared.json";
 
 export type Locale = keyof typeof config.locales;

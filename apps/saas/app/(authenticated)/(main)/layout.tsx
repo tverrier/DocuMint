@@ -1,10 +1,11 @@
+import { getOrganizationList, getSession } from "@auth/lib/server";
+import { listPurchases } from "@repo/api/modules/payments/procedures/list-purchases";
 import { config as authConfig } from "@repo/auth/config";
 import { config as paymentsConfig } from "@repo/payments/config";
 import { createPurchasesHelper } from "@repo/payments/lib/helper";
-import { orpcClient } from "@shared/lib/orpc-client";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import type { PropsWithChildren } from "react";
-import { getOrganizationList, getSession } from "@/modules/auth/lib/server";
 
 export default async function MainLayout({ children }: PropsWithChildren) {
 	const session = await getSession();
@@ -38,7 +39,9 @@ export default async function MainLayout({ children }: PropsWithChildren) {
 			? session?.session.activeOrganizationId || organizations?.at(0)?.id
 			: undefined;
 
-		const purchases = await orpcClient.payments.listPurchases({
+		const purchases = await listPurchases.callable({
+			context: { headers: await headers() },
+		})({
 			organizationId,
 		});
 

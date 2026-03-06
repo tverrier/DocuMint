@@ -1,5 +1,5 @@
-import { getMessagesForLocale as getMessages } from "@repo/i18n";
 import type { MailMessages } from "@repo/i18n";
+import { getMessagesForLocale as getMessages } from "@repo/i18n";
 
 export type Messages = MailMessages;
 

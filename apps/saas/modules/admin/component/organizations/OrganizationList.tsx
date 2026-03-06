@@ -1,6 +1,7 @@
 "use client";
 
 import { getAdminPath } from "@admin/lib/links";
+import { OrganizationLogo } from "@organizations/components/OrganizationLogo";
 import { authClient } from "@repo/auth/client";
 import { Button } from "@repo/ui/components/button";
 import { Card } from "@repo/ui/components/card";
@@ -37,7 +38,6 @@ import { parseAsInteger, parseAsString, useQueryState } from "nuqs";
 import { useEffect, useMemo, useRef } from "react";
 import { withQuery } from "ufo";
 import { useDebounceValue } from "usehooks-ts";
-import { OrganizationLogo } from "@/modules/organizations/components/OrganizationLogo";
 
 const ITEMS_PER_PAGE = 10;
 

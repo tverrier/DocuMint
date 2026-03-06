@@ -1,4 +1,5 @@
 "use client";
+import { userPasskeyQueryKey, useUserPasskeysQuery } from "@auth/lib/api";
 import { authClient } from "@repo/auth/client";
 import { Button } from "@repo/ui/components/button";
 import { Skeleton } from "@repo/ui/components/skeleton";
@@ -11,10 +12,6 @@ import { SettingsItem } from "@shared/components/SettingsItem";
 import { useQueryClient } from "@tanstack/react-query";
 import { KeyIcon, PlusIcon, TrashIcon } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
-import {
-	userPasskeyQueryKey,
-	useUserPasskeysQuery,
-} from "@/modules/auth/lib/api";
 
 export function PasskeysBlock() {
 	const t = useTranslations("settings.account.security.passkeys");

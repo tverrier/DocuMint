@@ -1,10 +1,10 @@
 import { getOrganizationList, getSession } from "@auth/lib/server";
 import { PricingTable } from "@payments/components/PricingTable";
-import { getPurchases } from "@payments/lib/server";
-import { AuthWrapper } from "@shared/components/AuthWrapper";
+import { listPurchases } from "@payments/lib/server";
 import { config as authConfig } from "@repo/auth/config";
 import { config as paymentsConfig } from "@repo/payments/config";
 import { createPurchasesHelper } from "@repo/payments/lib/helper";
+import { AuthWrapper } from "@shared/components/AuthWrapper";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
@@ -41,7 +41,7 @@ export default async function ChoosePlanPage() {
 		organizationId = organization.id;
 	}
 
-	const purchases = await getPurchases(organizationId);
+	const purchases = await listPurchases(organizationId);
 
 	const { activePlan } = createPurchasesHelper(purchases);
 

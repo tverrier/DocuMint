@@ -1,5 +1,6 @@
 "use client";
 
+import { useAuthErrorMessages } from "@auth/hooks/errors-messages";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { authClient } from "@repo/auth/client";
 import { Alert, AlertDescription, AlertTitle } from "@repo/ui/components/alert";
@@ -18,7 +19,6 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
-import { useAuthErrorMessages } from "@/modules/auth/hooks/errors-messages";
 
 const formSchema = z.object({
 	email: z.email(),

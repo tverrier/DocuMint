@@ -1,8 +1,8 @@
 import { config as i18nConfig } from "@i18n/config";
+import { getBaseUrl } from "@shared/lib/base-url";
 import { getUniqueBasePaths } from "@shared/lib/content";
 import { allLegalPages, allPosts } from "content-collections";
 import type { MetadataRoute } from "next";
-import { getBaseUrl } from "@/lib/base-url";
 
 const baseUrl = getBaseUrl();
 const locales = Object.keys(i18nConfig.locales);

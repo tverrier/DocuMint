@@ -7,10 +7,10 @@ import { getLocale, getMessages } from "next-intl/server";
 import { ThemeProvider } from "next-themes";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import type { PropsWithChildren } from "react";
-import { config } from "@/config";
-import { ClientProviders } from "@/modules/shared/components/ClientProviders";
 import "./globals.css";
 import "cropperjs/dist/cropper.css";
+import { config } from "@config";
+import { ClientProviders } from "@shared/components/ClientProviders";
 
 const sansFont = Figtree({
 	weight: ["300", "400", "500", "600", "700"],

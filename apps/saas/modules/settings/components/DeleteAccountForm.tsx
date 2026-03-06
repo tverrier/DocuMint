@@ -1,5 +1,6 @@
 "use client";
 
+import { useSession } from "@auth/hooks/use-session";
 import { authClient } from "@repo/auth/client";
 import { Button } from "@repo/ui/components/button";
 import { toastError, toastSuccess } from "@repo/ui/components/toast";
@@ -7,7 +8,6 @@ import { useConfirmationAlert } from "@shared/components/ConfirmationAlertProvid
 import { SettingsItem } from "@shared/components/SettingsItem";
 import { useMutation } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import { useSession } from "@/modules/auth/hooks/use-session";
 
 export function DeleteAccountForm() {
 	const t = useTranslations("settings.account.deleteAccount");

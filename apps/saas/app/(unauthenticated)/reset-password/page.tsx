@@ -1,5 +1,5 @@
+import { ResetPasswordForm } from "@auth/components/ResetPasswordForm";
 import { getTranslations } from "next-intl/server";
-import { ResetPasswordForm } from "@/modules/auth/components/ResetPasswordForm";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;

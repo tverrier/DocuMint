@@ -15,9 +15,12 @@ export const listPurchases = protectedProcedure
 			"Get all purchases of the current user or the provided organization",
 	})
 	.input(
-		z.object({
-			organizationId: z.string().optional(),
-		}),
+		z
+			.object({
+				organizationId: z.string().optional(),
+			})
+			.optional()
+			.default({}),
 	)
 	.handler(async ({ input: { organizationId }, context: { user } }) => {
 		if (organizationId) {

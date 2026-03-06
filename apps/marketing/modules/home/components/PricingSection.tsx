@@ -1,5 +1,6 @@
 "use client";
 
+import { config } from "@config";
 import { LocaleLink } from "@i18n/routing";
 import { config as paymentsConfig } from "@repo/payments/config";
 import type { PaidPlan } from "@repo/payments/types";
@@ -14,7 +15,6 @@ import {
 } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
-import { config } from "@/config";
 
 export function PricingSection() {
 	const t = useTranslations("pricing");
@@ -59,7 +59,8 @@ export function PricingSection() {
 
 		for (const [planId, plan] of Object.entries(paymentsConfig.plans)) {
 			const isEnterprise = "isEnterprise" in plan;
-			const prices = "prices" in plan ? (plan as PaidPlan).prices : undefined;
+			const prices =
+				"prices" in plan ? (plan as PaidPlan).prices : undefined;
 
 			result.push({
 				id: planId,
@@ -257,9 +258,7 @@ export function PricingSection() {
 													}
 													asChild
 												>
-													<LocaleLink
-														href={plan.to}
-													>
+													<LocaleLink href={plan.to}>
 														{plan.cta}
 														<ArrowRightIcon className="ml-2 size-4" />
 													</LocaleLink>

@@ -1,5 +1,5 @@
+import { OtpForm } from "@auth/components/OtpForm";
 import { getTranslations } from "next-intl/server";
-import { OtpForm } from "@/modules/auth/components/OtpForm";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;

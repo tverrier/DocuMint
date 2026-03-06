@@ -8,7 +8,6 @@ import type { BaseMailProps } from "../types";
 
 export function EmailVerification({
 	url,
-	name,
 	locale,
 	translations,
 }: {
@@ -27,9 +26,7 @@ export function EmailVerification({
 		<Wrapper>
 			<Text>{t("body")}</Text>
 
-			<PrimaryButton href={url}>
-				{t("confirmEmail")} &rarr;
-			</PrimaryButton>
+			<PrimaryButton href={url}>{t("confirmEmail")} &rarr;</PrimaryButton>
 
 			<Text className="text-muted-foreground text-sm">
 				{t("common.openLinkInBrowser")}

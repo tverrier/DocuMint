@@ -1,5 +1,6 @@
 import { OrganizationForm } from "@admin/component/organizations/OrganizationForm";
 import { getAdminPath } from "@admin/lib/links";
+import { fullOrganizationQueryKey } from "@organizations/lib/api";
 import { auth } from "@repo/auth";
 import { Button } from "@repo/ui";
 import { getServerQueryClient } from "@shared/lib/server";
@@ -8,7 +9,6 @@ import { ArrowLeftIcon } from "lucide-react";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { fullOrganizationQueryKey } from "@/modules/organizations/lib/api";
 
 export default async function OrganizationFormPage({
 	params,

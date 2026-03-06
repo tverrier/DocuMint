@@ -1,4 +1,7 @@
 "use client";
+import { useSession } from "@auth/hooks/use-session";
+import { useActiveOrganization } from "@organizations/hooks/use-active-organization";
+import { useOrganizationListQuery } from "@organizations/lib/api";
 import { usePlanData } from "@payments/hooks/plan-data";
 import { usePurchases } from "@payments/hooks/purchases";
 import { config as authConfig } from "@repo/auth/config";
@@ -27,9 +30,6 @@ import { clearCache } from "@shared/lib/cache";
 import { ChevronsUpDownIcon, PlusIcon } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useSession } from "@/modules/auth/hooks/use-session";
-import { useActiveOrganization } from "@/modules/organizations/hooks/use-active-organization";
-import { useOrganizationListQuery } from "@/modules/organizations/lib/api";
 import { OrganizationLogo } from "./OrganizationLogo";
 
 export function OrganzationSelect({

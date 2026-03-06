@@ -1,6 +1,6 @@
+import { DeleteOrganizationForm } from "@organizations/components/DeleteOrganizationForm";
 import { SettingsList } from "@shared/components/SettingsList";
 import { getTranslations } from "next-intl/server";
-import { DeleteOrganizationForm } from "@/modules/organizations/components/DeleteOrganizationForm";
 
 export async function generateMetadata() {
 	const t = await getTranslations("organizations.settings.dangerZone");

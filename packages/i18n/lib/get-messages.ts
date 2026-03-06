@@ -17,8 +17,10 @@ export async function getMessagesForLocale<T = Record<string, unknown>>(
 ): Promise<T> {
 	const localeMessages = await importLocaleMessages<T>(locale, scope);
 
-	const sharedMessages =
-		await importLocaleMessages<Record<string, unknown>>(locale, "shared");
+	const sharedMessages = await importLocaleMessages<Record<string, unknown>>(
+		locale,
+		"shared",
+	);
 
 	let messages = deepmerge(
 		localeMessages as Record<string, unknown>,
@@ -30,11 +32,9 @@ export async function getMessagesForLocale<T = Record<string, unknown>>(
 			config.defaultLocale,
 			scope,
 		);
-		const defaultSharedMessages =
-			await importLocaleMessages<Record<string, unknown>>(
-				config.defaultLocale,
-				"shared",
-			);
+		const defaultSharedMessages = await importLocaleMessages<
+			Record<string, unknown>
+		>(config.defaultLocale, "shared");
 		const defaultMessages = deepmerge(
 			defaultLocaleMessages as Record<string, unknown>,
 			defaultSharedMessages,

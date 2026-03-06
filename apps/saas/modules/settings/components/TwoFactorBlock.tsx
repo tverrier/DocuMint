@@ -1,4 +1,6 @@
 "use client";
+import { useSession } from "@auth/hooks/use-session";
+import { useUserAccountsQuery } from "@auth/lib/api";
 import { authClient } from "@repo/auth/client";
 import { Button } from "@repo/ui/components/button";
 import { Card } from "@repo/ui/components/card";
@@ -25,8 +27,6 @@ import {
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import QRCode from "react-qr-code";
-import { useSession } from "@/modules/auth/hooks/use-session";
-import { useUserAccountsQuery } from "@/modules/auth/lib/api";
 
 export function TwoFactorBlock() {
 	const t = useTranslations("settings.account.security.twoFactor");

@@ -1,5 +1,6 @@
 "use client";
 
+import { useSession } from "@auth/hooks/use-session";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { authClient } from "@repo/auth/client";
 import { Button } from "@repo/ui/components/button";
@@ -12,13 +13,12 @@ import {
 	FormLabel,
 } from "@repo/ui/components/form";
 import { Input } from "@repo/ui/components/input";
+import { UserAvatarUpload } from "@settings/components/UserAvatarUpload";
 import { ArrowRightIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { useSession } from "@/modules/auth/hooks/use-session";
-import { UserAvatarUpload } from "@/modules/settings/components/UserAvatarUpload";
 
 const formSchema = z.object({
 	name: z.string(),

@@ -85,7 +85,7 @@ import { db } from "@repo/database";
 import { Button } from "@repo/ui/components/button";
 import { cn } from "@repo/ui";
 import { orpcClient } from "@shared/lib/orpc-client";
-import { config } from "@/config";
+import { config } from "@config";
 
 // ❌ Bad
 import { auth } from "../../../packages/auth/auth";
@@ -104,7 +104,7 @@ Path aliases are configured per app. Shared package aliases apply across the mon
 
 | Alias | Path |
 |-------|------|
-| `@/*` | `apps/saas/*` |
+| `@config` | `apps/saas/config` |
 | `@auth/*` | `apps/saas/modules/auth/*` |
 | `@organizations/*` | `apps/saas/modules/organizations/*` |
 | `@settings/*` | `apps/saas/modules/settings/*` |
@@ -117,7 +117,7 @@ Path aliases are configured per app. Shared package aliases apply across the mon
 
 | Alias | Path |
 |-------|------|
-| `@/*` | `apps/marketing/*` |
+| `@config` | `apps/marketing/config` |
 | `@home/*` | `apps/marketing/modules/home/*` |
 | `@blog/*` | `apps/marketing/modules/blog/*` |
 | `@changelog/*` | `apps/marketing/modules/changelog/*` |
@@ -588,7 +588,7 @@ Each package and application has its own config file to keep the config scoped.
 If you need to access the config from a package, you can import it directly from the packages config file.
 
 ```typescript
-import { config } from "@/config";
+import { config } from "@config";
 import { config as i18nConfig } from "@repo/i18n/config";
 
 // Access configuration

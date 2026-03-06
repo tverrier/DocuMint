@@ -119,22 +119,3 @@ export function createPurchasesHelper(purchases: PurchaseWithoutTimestamps[]) {
 
 	return { activePlan, hasSubscription, hasPurchase };
 }
-
-export function getLimitsForPlan(planId?: string): Record<string, number> {
-	if (!planId) {
-		return config.defaultLimits;
-	}
-	const plan = config.plans[planId];
-	if (!plan || "isEnterprise" in plan) {
-		return {};
-	}
-	return { ...config.defaultLimits, ...plan.limits };
-}
-
-export function getPlanLimit(
-	planId: string | undefined,
-	key: string,
-): number {
-	const limits = getLimitsForPlan(planId);
-	return limits[key] ?? 0;
-}

@@ -1,6 +1,8 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { OrganizationRoleSelect } from "@organizations/components/OrganizationRoleSelect";
+import { fullOrganizationQueryKey } from "@organizations/lib/api";
 import { authClient } from "@repo/auth/client";
 import { Button } from "@repo/ui/components/button";
 import {
@@ -17,8 +19,6 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { OrganizationRoleSelect } from "@/modules/organizations/components/OrganizationRoleSelect";
-import { fullOrganizationQueryKey } from "@/modules/organizations/lib/api";
 
 const formSchema = z.object({
 	email: z.email(),

@@ -16,7 +16,10 @@ export function ForgotPassword({
 } & BaseMailProps) {
 	const t = createTranslator({
 		locale,
-		messages: { ...translations.forgotPassword, common: translations.common },
+		messages: {
+			...translations.forgotPassword,
+			common: translations.common,
+		},
 	});
 
 	return (
