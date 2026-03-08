@@ -14,6 +14,7 @@ This release restructures the monorepo around separate marketing and SaaS applic
 - **Payments model**: Billing now uses plan-based configuration and provider `priceId` values instead of client-facing `productId`
 - **Purchase schema**: Purchase records were renamed from `productId` to `priceId` across Prisma, Drizzle, and generated Zod schemas
 - **i18n split**: Translations are now split by scope (`marketing`, `saas`, `mail`, `shared`) and loaded through a new `getMessagesForLocale` helper
+- **Translation key updates**: Marketing and SaaS UI copy now uses full-length translation keys consistently across forms, nav, pricing, settings, admin, and auth flows
 - **API removals**: The contact and newsletter API routers were removed from `packages/api`
 - **Mail changes**: Newsletter signup email/template support was removed and mail rendering now resolves scoped translations from `@repo/i18n`
 - **UI moves**: Several SaaS-specific UI primitives were moved out of `@repo/ui` into `apps/saas/modules/shared`
@@ -37,12 +38,14 @@ This release restructures the monorepo around separate marketing and SaaS applic
 - **New locales**: Added Spanish (`es`) and French (`fr`) alongside English and German
 - **Typed config**: Added typed i18n config/interfaces and exported `config`, `Locale`, and scoped message types from `@repo/i18n`
 - **Message loading**: Added `getMessagesForLocale(locale, scope)` with shared-message merging and default-locale fallback behavior
+- **Key normalization**: Updated marketing and SaaS components to use explicit full-length translation keys instead of shorter or ambiguous key paths
 - **App wiring**: Marketing and SaaS now each own their locale request/update helpers and locale-aware providers
 
 **Migration steps:**
 1. Move any custom translation keys into the new scoped translation files
 2. Replace imports of old flat message utilities with `getMessagesForLocale`
-3. Update any code that assumed only `en` and `de` locales exist
+3. Rename any custom UI translation lookups that still rely on older short-form key paths
+4. Update any code that assumed only `en` and `de` locales exist
 
 #### Payments, auth, and data model updates
 
