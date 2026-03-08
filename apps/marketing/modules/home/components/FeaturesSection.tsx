@@ -39,59 +39,71 @@ interface FeatureTab {
 }
 
 export function FeaturesSection() {
-	const t = useTranslations("home.features");
+	const t = useTranslations();
 
 	const featureTabs: FeatureTab[] = [
 		{
 			id: "feature1",
-			title: t("feature1.title"),
+			title: t("home.features.feature1.title"),
 			icon: StarIcon,
-			subtitle: t("feature1.subtitle"),
-			description: t("feature1.description"),
+			subtitle: t("home.features.feature1.subtitle"),
+			description: t("home.features.feature1.description"),
 			stack: [],
 			image: "https://placehold.co/1280x720/EAF2FC/3875C8.png",
 			imageBorder: false,
 			highlights: [
 				{
-					title: t("feature1.benefit1.title"),
-					description: t("feature1.benefit1.description"),
+					title: t("home.features.feature1.benefit1.title"),
+					description: t(
+						"home.features.feature1.benefit1.description",
+					),
 					icon: WandIcon,
 				},
 				{
-					title: t("feature1.benefit2.title"),
-					description: t("feature1.benefit2.description"),
+					title: t("home.features.feature1.benefit2.title"),
+					description: t(
+						"home.features.feature1.benefit2.description",
+					),
 					icon: ComputerIcon,
 				},
 				{
-					title: t("feature1.benefit3.title"),
-					description: t("feature1.benefit3.description"),
+					title: t("home.features.feature1.benefit3.title"),
+					description: t(
+						"home.features.feature1.benefit3.description",
+					),
 					icon: SmartphoneIcon,
 				},
 			],
 		},
 		{
 			id: "feature2",
-			title: t("feature2.title"),
+			title: t("home.features.feature2.title"),
 			icon: CloudIcon,
-			subtitle: t("feature2.subtitle"),
-			description: t("feature2.description"),
+			subtitle: t("home.features.feature2.subtitle"),
+			description: t("home.features.feature2.description"),
 			stack: [],
 			image: "https://placehold.co/1280x720/F0F6FD/2D5FA3.png",
 			imageBorder: false,
 			highlights: [
 				{
-					title: t("feature2.benefit1.title"),
-					description: t("feature2.benefit1.description"),
+					title: t("home.features.feature2.benefit1.title"),
+					description: t(
+						"home.features.feature2.benefit1.description",
+					),
 					icon: WandIcon,
 				},
 				{
-					title: t("feature2.benefit2.title"),
-					description: t("feature2.benefit2.description"),
+					title: t("home.features.feature2.benefit2.title"),
+					description: t(
+						"home.features.feature2.benefit2.description",
+					),
 					icon: ComputerIcon,
 				},
 				{
-					title: t("feature2.benefit3.title"),
-					description: t("feature2.benefit3.description"),
+					title: t("home.features.feature2.benefit3.title"),
+					description: t(
+						"home.features.feature2.benefit3.description",
+					),
 					icon: SmartphoneIcon,
 				},
 			],
@@ -103,13 +115,13 @@ export function FeaturesSection() {
 			<div className="container">
 				<div className="mb-6 lg:mb-0 max-w-3xl mx-auto text-center">
 					<small className="font-medium text-xs uppercase tracking-wider text-primary mb-4 block">
-						{t("badge")}
+						{t("home.features.badge")}
 					</small>
 					<h2 className="text-3xl lg:text-4xl xl:text-5xl font-medium">
-						{t("title")}
+						{t("home.features.title")}
 					</h2>
 					<p className="mt-2 text-base lg:text-lg text-foreground/60 text-balance">
-						{t("description")}
+						{t("home.features.description")}
 					</p>
 				</div>
 			</div>

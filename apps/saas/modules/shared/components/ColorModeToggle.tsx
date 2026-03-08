@@ -17,7 +17,7 @@ export function ColorModeToggle() {
 	const { setTheme, theme } = useTheme();
 	const [value, setValue] = useState<string>(theme ?? "system");
 	const isClient = useIsClient();
-	const t = useTranslations("common.colorMode");
+	const t = useTranslations();
 
 	const colorModeOptions = [
 		{

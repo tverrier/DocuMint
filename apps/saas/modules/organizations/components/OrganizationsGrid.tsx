@@ -11,7 +11,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 export function OrganizationsGrid() {
-	const t = useTranslations("organizations.organizationsGrid");
+	const t = useTranslations();
 	const router = useRouter();
 
 	const { setActiveOrganization } = useActiveOrganization();
@@ -24,7 +24,9 @@ export function OrganizationsGrid() {
 
 	return (
 		<div className="@container">
-			<h2 className="mb-2 font-semibold text-lg">{t("title")}</h2>
+			<h2 className="mb-2 font-semibold text-lg">
+				{t("organizations.organizationsGrid.title")}
+			</h2>
 			<div className="grid @2xl:grid-cols-3 @lg:grid-cols-2 grid-cols-1 gap-4">
 				{allOrganizations?.map((organization) => (
 					<Card
@@ -53,7 +55,9 @@ export function OrganizationsGrid() {
 					>
 						<PlusCircleIcon />
 						<span className="font-medium text-sm">
-							{t("createNewOrganization")}
+							{t(
+								"organizations.organizationsGrid.createNewOrganization",
+							)}
 						</span>
 					</Link>
 				)}

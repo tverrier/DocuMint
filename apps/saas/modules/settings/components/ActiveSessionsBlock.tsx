@@ -12,7 +12,7 @@ import { ComputerIcon, XIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 export function ActiveSessionsBlock() {
-	const t = useTranslations("settings.account.security.activeSessions");
+	const t = useTranslations();
 	const queryClient = useQueryClient();
 	const { session: currentSession } = useSession();
 
@@ -36,7 +36,11 @@ export function ActiveSessionsBlock() {
 			},
 			{
 				onSuccess: async () => {
-					toastSuccess(t("notifications.revokeSession.success"));
+					toastSuccess(
+						t(
+							"settings.account.security.activeSessions.notifications.revokeSession.success",
+						),
+					);
 
 					if (currentSession?.token === token) {
 						await queryClient.refetchQueries({
@@ -58,7 +62,12 @@ export function ActiveSessionsBlock() {
 	};
 
 	return (
-		<SettingsItem title={t("title")} description={t("description")}>
+		<SettingsItem
+			title={t("settings.account.security.activeSessions.title")}
+			description={t(
+				"settings.account.security.activeSessions.description",
+			)}
+		>
 			<div className="grid grid-cols-1 gap-2">
 				{isPending ? (
 					<div className="flex gap-2">
@@ -80,7 +89,9 @@ export function ActiveSessionsBlock() {
 								<div>
 									<strong className="block text-sm">
 										{session.id === currentSession?.id
-											? t("currentSession")
+											? t(
+													"settings.account.security.activeSessions.currentSession",
+												)
 											: session.ipAddress}
 									</strong>
 									<small className="block text-foreground/60 text-xs leading-tight">

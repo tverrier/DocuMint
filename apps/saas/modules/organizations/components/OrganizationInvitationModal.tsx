@@ -21,7 +21,7 @@ export function OrganizationInvitationModal({
 	organizationSlug: string;
 	logoUrl?: string;
 }) {
-	const t = useTranslations("organizations.invitationModal");
+	const t = useTranslations();
 	const router = useRouter();
 	const queryClient = useQueryClient();
 	const [submitting, setSubmitting] = useState<false | "accept" | "reject">(
@@ -67,9 +67,11 @@ export function OrganizationInvitationModal({
 
 	return (
 		<div>
-			<h1 className="font-bold text-xl md:text-2xl">{t("title")}</h1>
+			<h1 className="font-bold text-xl md:text-2xl">
+				{t("organizations.invitationModal.title")}
+			</h1>
 			<p className="mt-1 mb-6 text-foreground/60">
-				{t("description", {
+				{t("organizations.invitationModal.description", {
 					organizationName,
 				})}
 			</p>
@@ -96,7 +98,7 @@ export function OrganizationInvitationModal({
 					loading={submitting === "reject"}
 				>
 					<XIcon className="mr-1.5 size-4" />
-					{t("decline")}
+					{t("organizations.invitationModal.decline")}
 				</Button>
 				<Button
 					className="flex-1"
@@ -105,7 +107,7 @@ export function OrganizationInvitationModal({
 					loading={submitting === "accept"}
 				>
 					<CheckIcon className="mr-1.5 size-4" />
-					{t("accept")}
+					{t("organizations.invitationModal.accept")}
 				</Button>
 			</div>
 		</div>

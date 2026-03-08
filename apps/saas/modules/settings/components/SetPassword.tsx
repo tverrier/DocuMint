@@ -8,7 +8,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 export function SetPasswordForm() {
-	const t = useTranslations("settings.account.security.setPassword");
+	const t = useTranslations();
 	const { user } = useSession();
 	const [submitting, setSubmitting] = useState(false);
 
@@ -26,10 +26,18 @@ export function SetPasswordForm() {
 			},
 			{
 				onSuccess: () => {
-					toastSuccess(t("notifications.success"));
+					toastSuccess(
+						t(
+							"settings.account.security.setPassword.notifications.success",
+						),
+					);
 				},
 				onError: () => {
-					toastError(t("notifications.error"));
+					toastError(
+						t(
+							"settings.account.security.setPassword.notifications.error",
+						),
+					);
 				},
 				onResponse: () => {
 					setSubmitting(false);
@@ -39,9 +47,12 @@ export function SetPasswordForm() {
 	};
 
 	return (
-		<SettingsItem title={t("title")} description={t("description")}>
+		<SettingsItem
+			title={t("settings.account.security.setPassword.title")}
+			description={t("settings.account.security.setPassword.description")}
+		>
 			<Button type="submit" loading={submitting} onClick={onSubmit}>
-				{t("submit")}
+				{t("settings.account.security.setPassword.submit")}
 			</Button>
 		</SettingsItem>
 	);

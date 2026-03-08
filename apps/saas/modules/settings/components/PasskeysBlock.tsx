@@ -14,7 +14,7 @@ import { KeyIcon, PlusIcon, TrashIcon } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 
 export function PasskeysBlock() {
-	const t = useTranslations("settings.account.security.passkeys");
+	const t = useTranslations();
 	const queryClient = useQueryClient();
 	const formatter = useFormatter();
 
@@ -27,10 +27,18 @@ export function PasskeysBlock() {
 					queryClient.invalidateQueries({
 						queryKey: userPasskeyQueryKey,
 					});
-					toastSuccess(t("notifications.addPasskey.success.title"));
+					toastSuccess(
+						t(
+							"settings.account.security.passkeys.notifications.addPasskey.success.title",
+						),
+					);
 				},
 				onError: () => {
-					toastError(t("notifications.addPasskey.error.title"));
+					toastError(
+						t(
+							"settings.account.security.passkeys.notifications.addPasskey.error.title",
+						),
+					);
 				},
 			},
 		});
@@ -51,15 +59,24 @@ export function PasskeysBlock() {
 				});
 			},
 			{
-				loading: t("notifications.deletePasskey.loading.title"),
-				success: t("notifications.deletePasskey.success.title"),
-				error: t("notifications.deletePasskey.error.title"),
+				loading: t(
+					"settings.account.security.passkeys.notifications.deletePasskey.loading.title",
+				),
+				success: t(
+					"settings.account.security.passkeys.notifications.deletePasskey.success.title",
+				),
+				error: t(
+					"settings.account.security.passkeys.notifications.deletePasskey.error.title",
+				),
 			},
 		);
 	};
 
 	return (
-		<SettingsItem title={t("title")} description={t("description")}>
+		<SettingsItem
+			title={t("settings.account.security.passkeys.title")}
+			description={t("settings.account.security.passkeys.description")}
+		>
 			<div className="grid grid-cols-1 gap-2">
 				{isPending ? (
 					<div className="flex gap-2">
@@ -99,7 +116,7 @@ export function PasskeysBlock() {
 				<div className="flex justify-start">
 					<Button variant="secondary" onClick={addPasskey}>
 						<PlusIcon className="mr-1.5 size-4" />
-						{t("addPasskey")}
+						{t("settings.account.security.passkeys.addPasskey")}
 					</Button>
 				</div>
 			</div>

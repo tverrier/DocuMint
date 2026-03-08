@@ -2,11 +2,11 @@ import type { OrganizationMemberRole } from "@repo/auth";
 import { useTranslations } from "next-intl";
 
 export function useOrganizationMemberRoles() {
-	const t = useTranslations("organizations.roles");
+	const t = useTranslations();
 
 	return {
-		member: t("member"),
-		owner: t("owner"),
-		admin: t("admin"),
+		member: t("organizations.roles.member"),
+		owner: t("organizations.roles.owner"),
+		admin: t("organizations.roles.admin"),
 	} satisfies Record<OrganizationMemberRole, string>;
 }

@@ -12,7 +12,7 @@ import { CheckCircle2Icon, LinkIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 export function ConnectedAccountsBlock() {
-	const t = useTranslations("settings.account.security.connectedAccounts");
+	const t = useTranslations();
 
 	const { data, isPending } = useUserAccountsQuery();
 
@@ -30,7 +30,9 @@ export function ConnectedAccountsBlock() {
 	};
 
 	return (
-		<SettingsItem title={t("title")}>
+		<SettingsItem
+			title={t("settings.account.security.connectedAccounts.title")}
+		>
 			<div className="grid grid-cols-1 gap-2">
 				{Object.entries(oAuthProviders).map(
 					([provider, providerData]) => {
@@ -58,7 +60,11 @@ export function ConnectedAccountsBlock() {
 										className="cursor-default"
 									>
 										<CheckCircle2Icon className="mr-1.5 size-4 text-success" />
-										<span>{t("connected")}</span>
+										<span>
+											{t(
+												"settings.account.security.connectedAccounts.connected",
+											)}
+										</span>
 									</Button>
 								) : (
 									<Button
@@ -70,7 +76,11 @@ export function ConnectedAccountsBlock() {
 										}
 									>
 										<LinkIcon className="mr-1.5 size-4" />
-										<span>{t("connect")}</span>
+										<span>
+											{t(
+												"settings.account.security.connectedAccounts.connect",
+											)}
+										</span>
 									</Button>
 								)}
 							</div>

@@ -10,7 +10,7 @@ import { withQuery } from "ufo";
 import { OnboardingAccountStep } from "./OnboardingAccountStep";
 
 export function OnboardingForm() {
-	const t = useTranslations("onboarding");
+	const t = useTranslations();
 	const router = useRouter();
 	const searchParams = useSearchParams();
 
@@ -52,8 +52,12 @@ export function OnboardingForm() {
 
 	return (
 		<div>
-			<h1 className="font-bold text-xl md:text-2xl">{t("title")}</h1>
-			<p className="mt-2 mb-6 text-foreground/60">{t("message")}</p>
+			<h1 className="font-bold text-xl md:text-2xl">
+				{t("onboarding.title")}
+			</h1>
+			<p className="mt-2 mb-6 text-foreground/60">
+				{t("onboarding.message")}
+			</p>
 
 			{steps.length > 1 && (
 				<div className="mb-6 flex items-center gap-3">
@@ -62,7 +66,7 @@ export function OnboardingForm() {
 						className="h-2"
 					/>
 					<span className="shrink-0 text-foreground/60 text-xs">
-						{t("step", {
+						{t("onboarding.step", {
 							step: onboardingStep,
 							total: steps.length,
 						})}

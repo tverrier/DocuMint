@@ -17,8 +17,8 @@ const formSchema = z.object({
 
 export function ChangeNameForm() {
 	const { user, reloadSession } = useSession();
-	const t = useTranslations("settings.account.changeName");
-	const tSettings = useTranslations("settings");
+	const t = useTranslations();
+	const tSettings = useTranslations();
 
 	const form = useForm({
 		resolver: zodResolver(formSchema),
@@ -33,11 +33,11 @@ export function ChangeNameForm() {
 		});
 
 		if (error) {
-			toastError(t("notifications.error"));
+			toastError(t("settings.account.changeName.notifications.error"));
 			return;
 		}
 
-		toastSuccess(t("notifications.success"));
+		toastSuccess(t("settings.account.changeName.notifications.success"));
 
 		reloadSession();
 
@@ -47,7 +47,7 @@ export function ChangeNameForm() {
 	});
 
 	return (
-		<SettingsItem title={t("title")}>
+		<SettingsItem title={t("settings.account.changeName.title")}>
 			<form onSubmit={onSubmit}>
 				<Input type="text" {...form.register("name")} />
 
@@ -62,7 +62,7 @@ export function ChangeNameForm() {
 							)
 						}
 					>
-						{tSettings("save")}
+						{tSettings("settings.save")}
 					</Button>
 				</div>
 			</form>

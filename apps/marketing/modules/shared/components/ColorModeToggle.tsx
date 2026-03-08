@@ -19,7 +19,7 @@ export function ColorModeToggle() {
 		(theme === "system" ? resolvedTheme : theme) ?? "light",
 	);
 	const isClient = useIsClient();
-	const t = useTranslations("common.colorMode");
+	const t = useTranslations();
 
 	const colorModeOptions = [
 		{ value: "light", icon: SunIcon },

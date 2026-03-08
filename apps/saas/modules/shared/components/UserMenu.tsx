@@ -24,7 +24,7 @@ import { useTranslations } from "next-intl";
 import { ColorModeToggle } from "./ColorModeToggle";
 
 export function UserMenu({ showUserName }: { showUserName?: boolean }) {
-	const t = useTranslations("app.userMenu");
+	const t = useTranslations();
 	const { user } = useSession();
 
 	const onLogout = () => {
@@ -87,7 +87,7 @@ export function UserMenu({ showUserName }: { showUserName?: boolean }) {
 					className="flex items-center justify-between gap-4 hover:bg-transparent focus:bg-transparent"
 					onSelect={(e) => e.preventDefault()}
 				>
-					<span>{t("colorMode")}</span>
+					<span>{t("app.userMenu.colorMode")}</span>
 					<ColorModeToggle />
 				</DropdownMenuItem>
 
@@ -96,7 +96,7 @@ export function UserMenu({ showUserName }: { showUserName?: boolean }) {
 				<DropdownMenuItem asChild>
 					<Link href="/settings/general">
 						<SettingsIcon className="mr-2 size-4" />
-						{t("accountSettings")}
+						{t("app.userMenu.accountSettings")}
 					</Link>
 				</DropdownMenuItem>
 
@@ -104,7 +104,7 @@ export function UserMenu({ showUserName }: { showUserName?: boolean }) {
 					<DropdownMenuItem asChild>
 						<a href={config.docsUrl}>
 							<BookIcon className="mr-2 size-4" />
-							{t("documentation")}
+							{t("app.userMenu.documentation")}
 						</a>
 					</DropdownMenuItem>
 				)}
@@ -113,14 +113,14 @@ export function UserMenu({ showUserName }: { showUserName?: boolean }) {
 					<DropdownMenuItem asChild>
 						<Link href={config.marketingUrl}>
 							<HomeIcon className="mr-2 size-4" />
-							{t("home")}
+							{t("app.userMenu.home")}
 						</Link>
 					</DropdownMenuItem>
 				)}
 
 				<DropdownMenuItem onClick={onLogout}>
 					<LogOutIcon className="mr-2 size-4" />
-					{t("logout")}
+					{t("app.userMenu.logout")}
 				</DropdownMenuItem>
 			</DropdownMenuContent>
 		</DropdownMenu>

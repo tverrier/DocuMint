@@ -30,7 +30,7 @@ export function InviteMemberForm({
 }: {
 	organizationId: string;
 }) {
-	const t = useTranslations("organizations.settings.members.inviteMember");
+	const t = useTranslations();
 	const queryClient = useQueryClient();
 
 	const form = useForm({
@@ -58,14 +58,27 @@ export function InviteMemberForm({
 				queryKey: fullOrganizationQueryKey(organizationId),
 			});
 
-			toastSuccess(t("notifications.success.title"));
+			toastSuccess(
+				t(
+					"organizations.settings.members.inviteMember.notifications.success.title",
+				),
+			);
 		} catch {
-			toastError(t("notifications.error.title"));
+			toastError(
+				t(
+					"organizations.settings.members.inviteMember.notifications.error.title",
+				),
+			);
 		}
 	});
 
 	return (
-		<SettingsItem title={t("title")} description={t("description")}>
+		<SettingsItem
+			title={t("organizations.settings.members.inviteMember.title")}
+			description={t(
+				"organizations.settings.members.inviteMember.description",
+			)}
+		>
 			<Form {...form}>
 				<form onSubmit={onSubmit} className="@container">
 					<div className="flex @md:flex-row flex-col gap-2">
@@ -75,7 +88,11 @@ export function InviteMemberForm({
 								name="email"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>{t("email")}</FormLabel>
+										<FormLabel>
+											{t(
+												"organizations.settings.members.inviteMember.email",
+											)}
+										</FormLabel>
 										<FormControl>
 											<Input type="email" {...field} />
 										</FormControl>
@@ -90,7 +107,11 @@ export function InviteMemberForm({
 								name="role"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>{t("role")}</FormLabel>
+										<FormLabel>
+											{t(
+												"organizations.settings.members.inviteMember.role",
+											)}
+										</FormLabel>
 										<FormControl>
 											<OrganizationRoleSelect
 												value={field.value}
@@ -108,7 +129,9 @@ export function InviteMemberForm({
 							type="submit"
 							loading={form.formState.isSubmitting}
 						>
-							{t("submit")}
+							{t(
+								"organizations.settings.members.inviteMember.submit",
+							)}
 						</Button>
 					</div>
 				</form>

@@ -43,7 +43,7 @@ export function OrganizationForm({
 }: {
 	organizationId: string;
 }) {
-	const t = useTranslations("admin.organizations.form");
+	const t = useTranslations();
 	const router = useRouter();
 
 	const { data: organization } = useFullOrganizationQuery(organizationId);
@@ -84,7 +84,7 @@ export function OrganizationForm({
 				queryKey: orpc.admin.organizations.list.key(),
 			});
 
-			toastSuccess(t("notifications.success"));
+			toastSuccess(t("admin.organizations.form.notifications.success"));
 
 			if (!organization) {
 				router.replace(
@@ -92,7 +92,7 @@ export function OrganizationForm({
 				);
 			}
 		} catch {
-			toastError(t("notifications.error"));
+			toastError(t("admin.organizations.form.notifications.error"));
 		}
 	});
 
@@ -101,7 +101,9 @@ export function OrganizationForm({
 			<Card>
 				<CardHeader>
 					<CardTitle>
-						{organization ? t("updateTitle") : t("createTitle")}
+						{organization
+							? t("admin.organizations.form.updateTitle")
+							: t("admin.organizations.form.createTitle")}
 					</CardTitle>
 				</CardHeader>
 				<CardContent>
@@ -115,7 +117,9 @@ export function OrganizationForm({
 								name="name"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>{t("name")}</FormLabel>
+										<FormLabel>
+											{t("admin.organizations.form.name")}
+										</FormLabel>
 										<FormControl>
 											<Input {...field} />
 										</FormControl>
@@ -132,7 +136,7 @@ export function OrganizationForm({
 										createOrganizationMutation.isPending
 									}
 								>
-									{t("save")}
+									{t("admin.organizations.form.save")}
 								</Button>
 							</div>
 						</form>

@@ -17,11 +17,11 @@ const FAQ_ITEM_KEYS = [
 ] as const;
 
 export function FaqSection({ className }: { className?: string }) {
-	const t = useTranslations("faq");
+	const t = useTranslations();
 
 	const items = FAQ_ITEM_KEYS.map((key) => ({
-		question: t(`items.${key}.question`),
-		answer: t(`items.${key}.answer`),
+		question: t(`faq.items.${key}.question`),
+		answer: t(`faq.items.${key}.answer`),
 	}));
 
 	return (
@@ -33,10 +33,10 @@ export function FaqSection({ className }: { className?: string }) {
 				<div className="grid grid-cols-1 gap-6 md:gap-8 lg:gap-12 max-w-2xl mx-auto">
 					<div className="text-center">
 						<h1 className="font-medium text-2xl md:text-3xl lg:text-4xl xl:text-5xl leading-tight text-foreground">
-							{t("title")}
+							{t("faq.title")}
 						</h1>
 						<p className="text-foreground/60 text-sm sm:text-lg mt-2">
-							{t("description")}
+							{t("faq.description")}
 						</p>
 					</div>
 					<Accordion

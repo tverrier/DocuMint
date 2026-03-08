@@ -30,7 +30,7 @@ import { useIsMobile } from "../hooks/use-media-query";
 import { useSidebar } from "../lib/sidebar-context";
 
 export function NavBar() {
-	const t = useTranslations("app.menu");
+	const t = useTranslations();
 	const pathname = usePathname();
 	const { user } = useSession();
 	const { activeOrganization, isOrganizationAdmin } = useActiveOrganization();
@@ -46,13 +46,13 @@ export function NavBar() {
 
 	const menuItems = [
 		{
-			label: t("start"),
+			label: t("app.menu.start"),
 			href: basePath,
 			icon: HomeIcon,
 			isActive: pathname === "/" || pathname === basePath,
 		},
 		{
-			label: t("aiChatbot"),
+			label: t("app.menu.aiChatbot"),
 			href: "/chatbot",
 			icon: BotMessageSquareIcon,
 			isActive: pathname.startsWith("/chatbot"),
@@ -62,7 +62,7 @@ export function NavBar() {
 		isOrganizationAdmin
 			? [
 					{
-						label: t("organizationSettings"),
+						label: t("app.menu.organizationSettings"),
 						href: `${basePath}/settings`,
 						icon: SettingsIcon,
 						isActive: pathname.startsWith(`${basePath}/settings/`),
@@ -70,7 +70,7 @@ export function NavBar() {
 				]
 			: []),
 		{
-			label: t("accountSettings"),
+			label: t("app.menu.accountSettings"),
 			href: "/settings",
 			icon: UserCog2Icon,
 			isActive: pathname.startsWith("/settings/"),
@@ -78,7 +78,7 @@ export function NavBar() {
 		...(user?.role === "admin"
 			? [
 					{
-						label: t("admin"),
+						label: t("app.menu.admin"),
 						href: "/admin",
 						icon: UserCogIcon,
 						isActive: pathname.startsWith("/admin/"),

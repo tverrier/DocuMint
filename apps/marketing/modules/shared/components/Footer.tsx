@@ -4,7 +4,7 @@ import { Logo } from "@repo/ui";
 import { useTranslations } from "next-intl";
 
 export function Footer() {
-	const t = useTranslations("common.footer");
+	const t = useTranslations();
 
 	return (
 		<footer className="border-t py-8 text-foreground/60 text-sm">
@@ -13,31 +13,34 @@ export function Footer() {
 					<Logo className="opacity-70 grayscale" />
 					<p className="mt-3 text-sm opacity-70">
 						© {new Date().getFullYear()} {config.appName}.{" "}
-						<a href="https://supastarter.dev">{t("builtWith")}</a>.
+						<a href="https://supastarter.dev">
+							{t("common.footer.builtWith")}
+						</a>
+						.
 					</p>
 				</div>
 
 				<div className="flex flex-col gap-2">
 					<LocaleLink href="/blog" className="block">
-						{t("blog")}
+						{t("common.footer.blog")}
 					</LocaleLink>
 
 					<a href="#features" className="block">
-						{t("features")}
+						{t("common.footer.features")}
 					</a>
 
 					<a href="/#pricing" className="block">
-						{t("pricing")}
+						{t("common.footer.pricing")}
 					</a>
 				</div>
 
 				<div className="flex flex-col gap-2">
 					<LocaleLink href="/legal/privacy-policy" className="block">
-						{t("privacyPolicy")}
+						{t("common.footer.privacyPolicy")}
 					</LocaleLink>
 
 					<LocaleLink href="/legal/terms" className="block">
-						{t("termsAndConditions")}
+						{t("common.footer.termsAndConditions")}
 					</LocaleLink>
 				</div>
 			</div>

@@ -17,7 +17,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
 export function PricingSection() {
-	const t = useTranslations("pricing");
+	const t = useTranslations();
 	const format = useFormatter();
 	const [interval, setBillingInterval] = useState<"month" | "year">("month");
 
@@ -44,15 +44,15 @@ export function PricingSection() {
 		if (!paymentsConfig.requireActiveSubscription) {
 			result.push({
 				id: "free",
-				title: t("products.free.title") ?? "",
-				description: t("products.free.description") ?? "",
+				title: t("pricing.products.free.title") ?? "",
+				description: t("pricing.products.free.description") ?? "",
 				features: Object.values(
-					(t.raw("products.free.features") as Record<
+					(t.raw("pricing.products.free.features") as Record<
 						string,
 						string
 					>) ?? {},
 				),
-				cta: t("getStarted") ?? "",
+				cta: t("pricing.getStarted") ?? "",
 				to: signupUrl ?? "#",
 			});
 		}
@@ -64,17 +64,17 @@ export function PricingSection() {
 
 			result.push({
 				id: planId,
-				title: t(`products.${planId}.title`) ?? "",
-				description: t(`products.${planId}.description`) ?? "",
+				title: t(`pricing.products.${planId}.title`) ?? "",
+				description: t(`pricing.products.${planId}.description`) ?? "",
 				features: Object.values(
-					(t.raw(`products.${planId}.features`) as Record<
+					(t.raw(`pricing.products.${planId}.features`) as Record<
 						string,
 						string
 					>) ?? {},
 				),
 				cta: isEnterprise
-					? (t("contactSales") ?? "")
-					: (t("getStarted") ?? ""),
+					? (t("pricing.contactSales") ?? "")
+					: (t("pricing.getStarted") ?? ""),
 				recommended: plan.recommended,
 				isEnterprise,
 				prices,
@@ -94,10 +94,10 @@ export function PricingSection() {
 			<div className="container">
 				<div className="mb-6 max-w-3xl mx-auto text-center">
 					<h1 className="font-medium text-2xl md:text-3xl lg:text-4xl xl:text-5xl leading-tight text-foreground">
-						{t("title")}
+						{t("pricing.title")}
 					</h1>
 					<p className="mt-2 text-foreground/60 text-sm sm:text-lg">
-						{t("description")}
+						{t("pricing.description")}
 					</p>
 				</div>
 
@@ -115,10 +115,10 @@ export function PricingSection() {
 							>
 								<TabsList className="border-foreground/10">
 									<TabsTrigger value="month">
-										{t("monthly")}
+										{t("pricing.monthly")}
 									</TabsTrigger>
 									<TabsTrigger value="year">
-										{t("yearly")}
+										{t("pricing.yearly")}
 									</TabsTrigger>
 								</TabsList>
 							</Tabs>
@@ -162,7 +162,7 @@ export function PricingSection() {
 									{plan.recommended && (
 										<div className="flex items-center justify-center absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-2 py-1 text-center font-semibold text-primary-foreground text-xs">
 											<StarIcon className="mr-1.5 inline-block size-3" />
-											{t("recommended")}
+											{t("pricing.recommended")}
 										</div>
 									)}
 									<div className="flex h-full flex-col justify-between gap-4">
@@ -198,9 +198,12 @@ export function PricingSection() {
 												trialPeriodDays > 0 && (
 													<div className="mt-4 flex items-center justify-start font-medium text-primary text-sm opacity-80">
 														<BadgePercentIcon className="mr-2 size-4" />
-														{t("trialPeriod", {
-															days: trialPeriodDays,
-														})}
+														{t(
+															"pricing.trialPeriod",
+															{
+																days: trialPeriodDays,
+															},
+														)}
 													</div>
 												)}
 										</div>
@@ -237,12 +240,18 @@ export function PricingSection() {
 															/
 															{price.interval ===
 															"year"
-																? t("year", {
-																		count: 1,
-																	})
-																: t("month", {
-																		count: 1,
-																	})}
+																? t(
+																		"pricing.year",
+																		{
+																			count: 1,
+																		},
+																	)
+																: t(
+																		"pricing.month",
+																		{
+																			count: 1,
+																		},
+																	)}
 														</span>
 													)}
 												</strong>

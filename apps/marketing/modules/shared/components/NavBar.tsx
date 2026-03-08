@@ -19,8 +19,8 @@ import { Suspense, useEffect, useState } from "react";
 import { useDebounceCallback } from "usehooks-ts";
 
 export function NavBar() {
-	const t = useTranslations("common.menu");
-	const tAria = useTranslations("common.aria");
+	const t = useTranslations();
+	const tAria = useTranslations();
 	const localePathname = useLocalePathname();
 
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -57,29 +57,29 @@ export function NavBar() {
 		href: string;
 	}[] = [
 		{
-			label: t("pricing"),
+			label: t("common.menu.pricing"),
 			href: "/#pricing",
 		},
 		{
-			label: t("faq"),
+			label: t("common.menu.faq"),
 			href: "/#faq",
 		},
 		{
-			label: t("blog"),
+			label: t("common.menu.blog"),
 			href: "/blog",
 		},
 		{
-			label: t("changelog"),
+			label: t("common.menu.changelog"),
 			href: "/changelog",
 		},
 		{
-			label: t("contact"),
+			label: t("common.menu.contact"),
 			href: "/contact",
 		},
 		...(config.docsUrl
 			? [
 					{
-						label: t("docs"),
+						label: t("common.menu.docs"),
 						href: config.docsUrl,
 					},
 				]
@@ -145,7 +145,7 @@ export function NavBar() {
 									className="lg:hidden"
 									size="icon"
 									variant="secondary"
-									aria-label={tAria("menu")}
+									aria-label={tAria("common.aria.menu")}
 								>
 									<MenuIcon className="size-4" />
 								</Button>
@@ -177,7 +177,7 @@ export function NavBar() {
 											onClick={handleMobileMenuClose}
 											prefetch
 										>
-											{t("login")}
+											{t("common.menu.login")}
 										</NextLink>
 									)}
 								</div>
@@ -191,7 +191,7 @@ export function NavBar() {
 								variant="secondary"
 							>
 								<NextLink href={config.saasUrl} prefetch>
-									{t("login")}
+									{t("common.menu.login")}
 								</NextLink>
 							</Button>
 						)}

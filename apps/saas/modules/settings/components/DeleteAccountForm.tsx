@@ -10,7 +10,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 
 export function DeleteAccountForm() {
-	const t = useTranslations("settings.account.deleteAccount");
+	const t = useTranslations();
 	const { reloadSession } = useSession();
 	const { confirm } = useConfirmationAlert();
 
@@ -23,18 +23,20 @@ export function DeleteAccountForm() {
 			}
 		},
 		onSuccess: () => {
-			toastSuccess(t("notifications.success"));
+			toastSuccess(
+				t("settings.account.deleteAccount.notifications.success"),
+			);
 			reloadSession();
 		},
 		onError: () => {
-			toastError(t("notifications.error"));
+			toastError(t("settings.account.deleteAccount.notifications.error"));
 		},
 	});
 
 	const confirmDelete = () => {
 		confirm({
-			title: t("title"),
-			message: t("confirmation"),
+			title: t("settings.account.deleteAccount.title"),
+			message: t("settings.account.deleteAccount.confirmation"),
 			onConfirm: async () => {
 				await deleteUserMutation.mutateAsync();
 			},
@@ -42,10 +44,14 @@ export function DeleteAccountForm() {
 	};
 
 	return (
-		<SettingsItem danger title={t("title")} description={t("description")}>
+		<SettingsItem
+			danger
+			title={t("settings.account.deleteAccount.title")}
+			description={t("settings.account.deleteAccount.description")}
+		>
 			<div className="mt-4 flex justify-end">
 				<Button variant="destructive" onClick={() => confirmDelete()}>
-					{t("submit")}
+					{t("settings.account.deleteAccount.submit")}
 				</Button>
 			</div>
 		</SettingsItem>

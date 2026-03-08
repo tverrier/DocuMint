@@ -7,12 +7,14 @@ export function OrganizationInvitationAlert({
 }: {
 	className?: string;
 }) {
-	const t = useTranslations("organizations.invitationAlert");
+	const t = useTranslations();
 	return (
 		<Alert variant="primary" className={className}>
 			<MailCheckIcon />
-			<AlertTitle>{t("title")}</AlertTitle>
-			<AlertDescription>{t("description")}</AlertDescription>
+			<AlertTitle>{t("organizations.invitationAlert.title")}</AlertTitle>
+			<AlertDescription>
+				{t("organizations.invitationAlert.description")}
+			</AlertDescription>
 		</Alert>
 	);
 }

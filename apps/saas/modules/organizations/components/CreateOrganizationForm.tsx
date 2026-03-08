@@ -32,7 +32,7 @@ export function CreateOrganizationForm({
 }: {
 	defaultName?: string;
 }) {
-	const t = useTranslations("organizations.createForm");
+	const t = useTranslations();
 	const router = useRouter();
 	const queryClient = useQueryClient();
 	const { setActiveOrganization } = useActiveOrganization();
@@ -63,14 +63,18 @@ export function CreateOrganizationForm({
 
 			router.replace(`/${newOrganization.slug}`);
 		} catch {
-			toastError(t("notifications.error"));
+			toastError(t("organizations.createForm.notifications.error"));
 		}
 	});
 
 	return (
 		<div className="mx-auto w-full max-w-md">
-			<h1 className="font-bold text-xl md:text-2xl">{t("title")}</h1>
-			<p className="mt-2 mb-6 text-foreground/60">{t("subtitle")}</p>
+			<h1 className="font-bold text-xl md:text-2xl">
+				{t("organizations.createForm.title")}
+			</h1>
+			<p className="mt-2 mb-6 text-foreground/60">
+				{t("organizations.createForm.subtitle")}
+			</p>
 
 			<Form {...form}>
 				<form onSubmit={onSubmit}>
@@ -79,7 +83,9 @@ export function CreateOrganizationForm({
 						name="name"
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel>{t("name")}</FormLabel>
+								<FormLabel>
+									{t("organizations.createForm.name")}
+								</FormLabel>
 								<FormControl>
 									<Input {...field} autoComplete="email" />
 								</FormControl>
@@ -94,7 +100,7 @@ export function CreateOrganizationForm({
 						variant="primary"
 						loading={form.formState.isSubmitting}
 					>
-						{t("submit")}
+						{t("organizations.createForm.submit")}
 					</Button>
 				</form>
 			</Form>

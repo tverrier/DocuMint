@@ -47,7 +47,7 @@ import { EmailVerified } from "../EmailVerified";
 const ITEMS_PER_PAGE = 10;
 
 export function UserList() {
-	const t = useTranslations("admin.users");
+	const t = useTranslations();
 	const queryClient = useQueryClient();
 	const { confirm } = useConfirmationAlert();
 	const [currentPage, setCurrentPage] = useQueryState(
@@ -92,7 +92,7 @@ export function UserList() {
 		{ name }: { name: string },
 	) => {
 		const toastId = toastLoading(
-			t("impersonation.impersonating", {
+			t("admin.users.impersonation.impersonating", {
 				name,
 			}),
 		);
@@ -117,11 +117,11 @@ export function UserList() {
 				}
 			},
 			{
-				loading: t("deleteUser.deleting"),
+				loading: t("admin.users.deleteUser.deleting"),
 				success: () => {
-					return t("deleteUser.deleted");
+					return t("admin.users.deleteUser.deleted");
 				},
-				error: t("deleteUser.notDeleted"),
+				error: t("admin.users.deleteUser.notDeleted"),
 			},
 		);
 	};
@@ -138,11 +138,11 @@ export function UserList() {
 				}
 			},
 			{
-				loading: t("resendVerificationMail.submitting"),
+				loading: t("admin.users.resendVerificationMail.submitting"),
 				success: () => {
-					return t("resendVerificationMail.success");
+					return t("admin.users.resendVerificationMail.success");
 				},
-				error: t("resendVerificationMail.error"),
+				error: t("admin.users.resendVerificationMail.error"),
 			},
 		);
 	};
@@ -227,7 +227,7 @@ export function UserList() {
 										}
 									>
 										<SquareUserRoundIcon className="mr-2 size-4" />
-										{t("impersonate")}
+										{t("admin.users.impersonate")}
 									</DropdownMenuItem>
 
 									{!row.original.emailVerified && (
@@ -239,7 +239,9 @@ export function UserList() {
 											}
 										>
 											<Repeat1Icon className="mr-2 size-4" />
-											{t("resendVerificationMail.title")}
+											{t(
+												"admin.users.resendVerificationMail.title",
+											)}
 										</DropdownMenuItem>
 									)}
 
@@ -250,7 +252,7 @@ export function UserList() {
 											}
 										>
 											<ShieldCheckIcon className="mr-2 size-4" />
-											{t("assignAdminRole")}
+											{t("admin.users.assignAdminRole")}
 										</DropdownMenuItem>
 									) : (
 										<DropdownMenuItem
@@ -259,19 +261,21 @@ export function UserList() {
 											}
 										>
 											<ShieldXIcon className="mr-2 size-4" />
-											{t("removeAdminRole")}
+											{t("admin.users.removeAdminRole")}
 										</DropdownMenuItem>
 									)}
 
 									<DropdownMenuItem
 										onClick={() =>
 											confirm({
-												title: t("confirmDelete.title"),
+												title: t(
+													"admin.users.confirmDelete.title",
+												),
 												message: t(
-													"confirmDelete.message",
+													"admin.users.confirmDelete.message",
 												),
 												confirmLabel: t(
-													"confirmDelete.confirm",
+													"admin.users.confirmDelete.confirm",
 												),
 												destructive: true,
 												onConfirm: () =>
@@ -281,7 +285,7 @@ export function UserList() {
 									>
 										<span className="flex items-center text-destructive hover:text-destructive">
 											<TrashIcon className="mr-2 size-4" />
-											{t("delete")}
+											{t("admin.users.delete")}
 										</span>
 									</DropdownMenuItem>
 								</DropdownMenuContent>
@@ -306,10 +310,12 @@ export function UserList() {
 
 	return (
 		<Card className="p-6">
-			<h2 className="mb-4 font-semibold text-2xl">{t("title")}</h2>
+			<h2 className="mb-4 font-semibold text-2xl">
+				{t("admin.users.title")}
+			</h2>
 			<Input
 				type="search"
-				placeholder={t("search")}
+				placeholder={t("admin.users.search")}
 				value={searchTerm}
 				onChange={(e) => setSearchTerm(e.target.value)}
 				className="mb-4"
@@ -349,7 +355,7 @@ export function UserList() {
 									{isLoading ? (
 										<div className="flex h-full items-center justify-center">
 											<Spinner className="mr-2 size-4 text-primary" />
-											{t("loading")}
+											{t("admin.users.loading")}
 										</div>
 									) : (
 										<p>No results.</p>

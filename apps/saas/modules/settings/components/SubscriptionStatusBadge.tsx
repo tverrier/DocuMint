@@ -10,17 +10,17 @@ export function SubscriptionStatusBadge({
 	status: string;
 	className?: string;
 }) {
-	const t = useTranslations("settings.billing.activePlan.status");
+	const t = useTranslations();
 
 	const badgeLabels: Record<string, string> = {
-		active: t("active"),
-		canceled: t("canceled"),
-		expired: t("expired"),
-		incomplete: t("incomplete"),
-		past_due: t("past_due"),
-		paused: t("paused"),
-		trialing: t("trialing"),
-		unpaid: t("unpaid"),
+		active: t("settings.billing.activePlan.status.active"),
+		canceled: t("settings.billing.activePlan.status.canceled"),
+		expired: t("settings.billing.activePlan.status.expired"),
+		incomplete: t("settings.billing.activePlan.status.incomplete"),
+		past_due: t("settings.billing.activePlan.status.past_due"),
+		paused: t("settings.billing.activePlan.status.paused"),
+		trialing: t("settings.billing.activePlan.status.trialing"),
+		unpaid: t("settings.billing.activePlan.status.unpaid"),
 	};
 
 	const badgeColors: Record<string, BadgeProps["status"]> = {

@@ -42,7 +42,7 @@ import { useDebounceValue } from "usehooks-ts";
 const ITEMS_PER_PAGE = 10;
 
 export function OrganizationList() {
-	const t = useTranslations("admin.organizations");
+	const t = useTranslations();
 	const { confirm } = useConfirmationAlert();
 	const queryClient = useQueryClient();
 	const [currentPage, setCurrentPage] = useQueryState(
@@ -111,14 +111,14 @@ export function OrganizationList() {
 				}
 			},
 			{
-				loading: t("deleteOrganization.deleting"),
+				loading: t("admin.organizations.deleteOrganization.deleting"),
 				success: () => {
 					queryClient.invalidateQueries({
 						queryKey: orpc.admin.organizations.list.key(),
 					});
-					return t("deleteOrganization.deleted");
+					return t("admin.organizations.deleteOrganization.deleted");
 				},
-				error: t("deleteOrganization.notDeleted"),
+				error: t("admin.organizations.deleteOrganization.notDeleted"),
 			},
 		);
 	};
@@ -146,7 +146,7 @@ export function OrganizationList() {
 								{name}
 							</Link>
 							<small>
-								{t("membersCount", {
+								{t("admin.organizations.membersCount", {
 									count: membersCount,
 								})}
 							</small>
@@ -177,18 +177,20 @@ export function OrganizationList() {
 											className="flex items-center"
 										>
 											<EditIcon className="mr-2 size-4" />
-											{t("edit")}
+											{t("admin.organizations.edit")}
 										</Link>
 									</DropdownMenuItem>
 									<DropdownMenuItem
 										onClick={() =>
 											confirm({
-												title: t("confirmDelete.title"),
+												title: t(
+													"admin.organizations.confirmDelete.title",
+												),
 												message: t(
-													"confirmDelete.message",
+													"admin.organizations.confirmDelete.message",
 												),
 												confirmLabel: t(
-													"confirmDelete.confirm",
+													"admin.organizations.confirmDelete.confirm",
 												),
 												destructive: true,
 												onConfirm: () =>
@@ -198,7 +200,7 @@ export function OrganizationList() {
 									>
 										<span className="flex items-center text-destructive hover:text-destructive">
 											<TrashIcon className="mr-2 size-4" />
-											{t("delete")}
+											{t("admin.organizations.delete")}
 										</span>
 									</DropdownMenuItem>
 								</DropdownMenuContent>
@@ -227,18 +229,20 @@ export function OrganizationList() {
 	return (
 		<Card className="p-6">
 			<div className="mb-4 flex items-center justify-between gap-6">
-				<h2 className="font-semibold text-2xl">{t("title")}</h2>
+				<h2 className="font-semibold text-2xl">
+					{t("admin.organizations.title")}
+				</h2>
 
 				<Button asChild>
 					<Link href={getAdminPath("/organizations/new")}>
 						<PlusIcon className="mr-1.5 size-4" />
-						{t("create")}
+						{t("admin.organizations.create")}
 					</Link>
 				</Button>
 			</div>
 			<Input
 				type="search"
-				placeholder={t("search")}
+				placeholder={t("admin.organizations.search")}
 				value={searchTerm}
 				onChange={(e) => setSearchTerm(e.target.value)}
 				className="mb-4"

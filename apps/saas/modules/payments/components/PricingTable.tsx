@@ -38,7 +38,7 @@ export function PricingTable({
 	organizationId?: string;
 	activePlanId?: string;
 }) {
-	const t = useTranslations("pricing");
+	const t = useTranslations();
 	const format = useFormatter();
 	const router = useRouter();
 	const localeCurrency = useLocaleCurrency();
@@ -106,10 +106,10 @@ export function PricingTable({
 					>
 						<TabsList className="border-foreground/10">
 							<TabsTrigger value="month">
-								{t("monthly")}
+								{t("pricing.monthly")}
 							</TabsTrigger>
 							<TabsTrigger value="year">
-								{t("yearly")}
+								{t("pricing.yearly")}
 							</TabsTrigger>
 						</TabsList>
 					</Tabs>
@@ -167,7 +167,7 @@ export function PricingTable({
 										<div className="-mt-9 flex justify-center">
 											<div className="mb-2 flex h-6 w-auto items-center gap-1.5 rounded-full bg-primary px-2 py-1 font-semibold text-primary-foreground text-xs">
 												<StarIcon className="size-3" />
-												{t("recommended")}
+												{t("pricing.recommended")}
 											</div>
 										</div>
 									)}
@@ -207,7 +207,7 @@ export function PricingTable({
 										price.trialPeriodDays && (
 											<div className="mt-4 flex items-center justify-start font-medium text-primary text-sm opacity-80">
 												<BadgePercentIcon className="mr-2 size-4" />
-												{t("trialPeriod", {
+												{t("pricing.trialPeriod", {
 													days: price.trialPeriodDays,
 												})}
 											</div>
@@ -228,10 +228,10 @@ export function PricingTable({
 												<span className="font-normal text-xs opacity-60">
 													{" / "}
 													{interval === "month"
-														? t("month", {
+														? t("pricing.month", {
 																count: 1,
 															})
-														: t("year", {
+														: t("pricing.year", {
 																count: 1,
 															})}
 												</span>
@@ -241,7 +241,7 @@ export function PricingTable({
 												price.seatBased && (
 													<span className="font-normal text-xs opacity-60">
 														{" / "}
-														{t("perSeat")}
+														{t("pricing.perSeat")}
 													</span>
 												)}
 										</strong>
@@ -276,8 +276,8 @@ export function PricingTable({
 										loading={loading === planId}
 									>
 										{userId || organizationId
-											? t("choosePlan")
-											: t("getStarted")}
+											? t("pricing.choosePlan")
+											: t("pricing.getStarted")}
 										<ArrowRightIcon className="ml-2 size-4" />
 									</Button>
 								</div>

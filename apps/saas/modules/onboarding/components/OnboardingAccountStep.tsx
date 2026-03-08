@@ -29,7 +29,7 @@ export function OnboardingAccountStep({
 }: {
 	onCompleted: () => void;
 }) {
-	const t = useTranslations("onboarding");
+	const t = useTranslations();
 	const { user } = useSession();
 	const form = useForm({
 		resolver: zodResolver(formSchema),
@@ -56,7 +56,7 @@ export function OnboardingAccountStep({
 		} catch {
 			form.setError("root", {
 				type: "server",
-				message: t("notifications.accountSetupFailed"),
+				message: t("onboarding.notifications.accountSetupFailed"),
 			});
 		}
 	});
@@ -73,7 +73,9 @@ export function OnboardingAccountStep({
 						name="name"
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel>{t("account.name")}</FormLabel>
+								<FormLabel>
+									{t("onboarding.account.name")}
+								</FormLabel>
 								<FormControl>
 									<Input {...field} />
 								</FormControl>
@@ -83,10 +85,12 @@ export function OnboardingAccountStep({
 
 					<FormItem className="flex items-center justify-between gap-4">
 						<div>
-							<FormLabel>{t("account.avatar")}</FormLabel>
+							<FormLabel>
+								{t("onboarding.account.avatar")}
+							</FormLabel>
 
 							<FormDescription>
-								{t("account.avatarDescription")}
+								{t("onboarding.account.avatarDescription")}
 							</FormDescription>
 						</div>
 						<FormControl>
@@ -102,7 +106,7 @@ export function OnboardingAccountStep({
 					</FormItem>
 
 					<Button type="submit" loading={form.formState.isSubmitting}>
-						{t("continue")}
+						{t("onboarding.continue")}
 						<ArrowRightIcon className="ml-2 size-4" />
 					</Button>
 				</form>

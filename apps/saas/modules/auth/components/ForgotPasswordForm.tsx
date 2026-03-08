@@ -25,7 +25,7 @@ const formSchema = z.object({
 });
 
 export function ForgotPasswordForm() {
-	const t = useTranslations("auth.forgotPassword");
+	const t = useTranslations();
 	const { getAuthErrorMessage } = useAuthErrorMessages();
 
 	const form = useForm({
@@ -63,15 +63,21 @@ export function ForgotPasswordForm() {
 
 	return (
 		<>
-			<h1 className="font-bold text-xl md:text-2xl">{t("title")}</h1>
-			<p className="mt-1 mb-6 text-foreground/60">{t("message")} </p>
+			<h1 className="font-bold text-xl md:text-2xl">
+				{t("auth.forgotPassword.title")}
+			</h1>
+			<p className="mt-1 mb-6 text-foreground/60">
+				{t("auth.forgotPassword.message")}{" "}
+			</p>
 
 			{form.formState.isSubmitSuccessful ? (
 				<Alert variant="success">
 					<MailboxIcon />
-					<AlertTitle>{t("hints.linkSent.title")}</AlertTitle>
+					<AlertTitle>
+						{t("auth.forgotPassword.hints.linkSent.title")}
+					</AlertTitle>
 					<AlertDescription>
-						{t("hints.linkSent.message")}
+						{t("auth.forgotPassword.hints.linkSent.message")}
 					</AlertDescription>
 				</Alert>
 			) : (
@@ -94,7 +100,9 @@ export function ForgotPasswordForm() {
 							name="email"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>{t("email")}</FormLabel>
+									<FormLabel>
+										{t("auth.forgotPassword.email")}
+									</FormLabel>
 									<FormControl>
 										<Input
 											{...field}
@@ -107,7 +115,7 @@ export function ForgotPasswordForm() {
 						/>
 
 						<Button loading={form.formState.isSubmitting}>
-							{t("submit")}
+							{t("auth.forgotPassword.submit")}
 						</Button>
 					</form>
 				</Form>
@@ -116,7 +124,7 @@ export function ForgotPasswordForm() {
 			<div className="mt-6 text-center text-sm">
 				<Link href="/login">
 					<ArrowLeftIcon className="mr-1 inline size-4 align-middle" />
-					{t("backToSignin")}
+					{t("auth.forgotPassword.backToSignin")}
 				</Link>
 			</div>
 		</>

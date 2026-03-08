@@ -33,7 +33,7 @@ const formSchema = z.object({
 });
 
 export function OtpForm() {
-	const t = useTranslations("auth.verify");
+	const t = useTranslations();
 	const router = useRouter();
 	const { getAuthErrorMessage } = useAuthErrorMessages();
 	const searchParams = useSearchParams();
@@ -76,8 +76,12 @@ export function OtpForm() {
 
 	return (
 		<>
-			<h1 className="font-bold text-xl md:text-2xl">{t("title")}</h1>
-			<p className="mt-1 mb-4 text-foreground/60">{t("message")}</p>
+			<h1 className="font-bold text-xl md:text-2xl">
+				{t("auth.verify.title")}
+			</h1>
+			<p className="mt-1 mb-4 text-foreground/60">
+				{t("auth.verify.message")}
+			</p>
 
 			<Form {...form}>
 				<form
@@ -98,7 +102,7 @@ export function OtpForm() {
 						name="code"
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel>{t("code")}</FormLabel>
+								<FormLabel>{t("auth.verify.code")}</FormLabel>
 								<FormControl>
 									<InputOTP
 										maxLength={6}
@@ -146,7 +150,7 @@ export function OtpForm() {
 					/>
 
 					<Button loading={form.formState.isSubmitting}>
-						{t("submit")}
+						{t("auth.verify.submit")}
 					</Button>
 				</form>
 			</Form>
@@ -154,7 +158,7 @@ export function OtpForm() {
 			<div className="mt-6 text-center text-sm">
 				<Link href="/login">
 					<ArrowLeftIcon className="mr-1 inline size-4 align-middle" />
-					{t("backToSignin")}
+					{t("auth.verify.backToSignin")}
 				</Link>
 			</div>
 		</>

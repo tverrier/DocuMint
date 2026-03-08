@@ -15,7 +15,7 @@ const formSchema = z.object({
 });
 
 export function NewsletterSection() {
-	const t = useTranslations("newsletter");
+	const t = useTranslations();
 
 	const form = useForm({
 		resolver: zodResolver(formSchema),
@@ -28,7 +28,7 @@ export function NewsletterSection() {
 			await new Promise((resolve) => setTimeout(resolve, 1000));
 		} catch {
 			form.setError("email", {
-				message: t("hints.error.message"),
+				message: t("newsletter.hints.error.message"),
 			});
 		}
 	});
@@ -39,10 +39,10 @@ export function NewsletterSection() {
 				<div className="mb-8 text-center">
 					<KeyIcon className="mx-auto mb-3 size-10 text-primary" />
 					<h1 className="font-medium text-lg md:text-xl lg:text-2xl xl:text-3xl leading-tighter text-foreground">
-						{t("title")}
+						{t("newsletter.title")}
 					</h1>
 					<p className="mt-2 text-foreground/60 text-sm sm:text-base">
-						{t("subtitle")}
+						{t("newsletter.subtitle")}
 					</p>
 				</div>
 
@@ -50,9 +50,11 @@ export function NewsletterSection() {
 					{form.formState.isSubmitSuccessful ? (
 						<Alert variant="success">
 							<CheckCircleIcon />
-							<AlertTitle>{t("hints.success.title")}</AlertTitle>
+							<AlertTitle>
+								{t("newsletter.hints.success.title")}
+							</AlertTitle>
 							<AlertDescription>
-								{t("hints.success.message")}
+								{t("newsletter.hints.success.message")}
 							</AlertDescription>
 						</Alert>
 					) : (
@@ -64,7 +66,7 @@ export function NewsletterSection() {
 								<Input
 									type="email"
 									required
-									placeholder={t("email")}
+									placeholder={t("newsletter.email")}
 									className="rounded-full"
 									{...form.register("email")}
 								/>
@@ -74,7 +76,7 @@ export function NewsletterSection() {
 									variant="primary"
 									loading={form.formState.isSubmitting}
 								>
-									{t("submit")}
+									{t("newsletter.submit")}
 								</Button>
 							</div>
 							{form.formState.errors.email && (

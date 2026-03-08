@@ -16,7 +16,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 
 export function LocaleSwitch() {
-	const t = useTranslations("common.aria");
+	const t = useTranslations();
 	const localeRouter = useLocaleRouter();
 	const localePathname = useLocalePathname();
 	const searchParams = useSearchParams();
@@ -30,7 +30,11 @@ export function LocaleSwitch() {
 	return (
 		<DropdownMenu modal={false}>
 			<DropdownMenuTrigger asChild>
-				<Button variant="ghost" size="icon" aria-label={t("language")}>
+				<Button
+					variant="ghost"
+					size="icon"
+					aria-label={t("common.aria.language")}
+				>
 					<LanguagesIcon className="size-4" />
 				</Button>
 			</DropdownMenuTrigger>

@@ -83,7 +83,7 @@ export function PasswordInput({
 	showGenerateButton?: boolean;
 	showPasswordCriteria?: boolean;
 }) {
-	const t = useTranslations("common.passwordCriteria");
+	const t = useTranslations();
 	const [showPassword, setShowPassword] = React.useState(false);
 
 	const generateRandomPassword = () => {

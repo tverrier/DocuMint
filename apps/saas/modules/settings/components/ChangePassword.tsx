@@ -24,8 +24,8 @@ const formSchema = z.object({
 });
 
 export function ChangePasswordForm() {
-	const t = useTranslations("settings.account.security.changePassword");
-	const tSettings = useTranslations("settings");
+	const t = useTranslations();
+	const tSettings = useTranslations();
 	const router = useRouter();
 
 	const form = useForm({
@@ -43,17 +43,25 @@ export function ChangePasswordForm() {
 		});
 
 		if (error) {
-			toastError(t("notifications.error"));
+			toastError(
+				t(
+					"settings.account.security.changePassword.notifications.error",
+				),
+			);
 			return;
 		}
 
-		toastSuccess(t("notifications.success"));
+		toastSuccess(
+			t("settings.account.security.changePassword.notifications.success"),
+		);
 		form.reset({});
 		router.refresh();
 	});
 
 	return (
-		<SettingsItem title={t("title")}>
+		<SettingsItem
+			title={t("settings.account.security.changePassword.title")}
+		>
 			<Form {...form}>
 				<form onSubmit={onSubmit}>
 					<div className="grid grid-cols-1 gap-4">
@@ -63,7 +71,9 @@ export function ChangePasswordForm() {
 							render={({ field }) => (
 								<FormItem>
 									<FormLabel>
-										{t("currentPassword")}
+										{t(
+											"settings.account.security.changePassword.currentPassword",
+										)}
 									</FormLabel>
 
 									<FormControl>
@@ -82,7 +92,11 @@ export function ChangePasswordForm() {
 							name="newPassword"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>{t("newPassword")}</FormLabel>
+									<FormLabel>
+										{t(
+											"settings.account.security.changePassword.newPassword",
+										)}
+									</FormLabel>
 									<FormControl>
 										<PasswordInput
 											autoComplete="new-password"
@@ -105,7 +119,7 @@ export function ChangePasswordForm() {
 									)
 								}
 							>
-								{tSettings("save")}
+								{tSettings("settings.save")}
 							</Button>
 						</div>
 					</div>

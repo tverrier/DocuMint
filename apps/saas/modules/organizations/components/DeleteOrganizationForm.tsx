@@ -11,8 +11,8 @@ import { useRouter } from "@shared/hooks/router";
 import { useTranslations } from "next-intl";
 
 export function DeleteOrganizationForm() {
-	const t = useTranslations("organizations.settings.deleteOrganization");
-	const tSettings = useTranslations("organizations.settings");
+	const t = useTranslations();
+	const tSettings = useTranslations();
 	const router = useRouter();
 	const { confirm } = useConfirmationAlert();
 	const { refetch: reloadOrganizations } = useOrganizationListQuery();
@@ -25,8 +25,10 @@ export function DeleteOrganizationForm() {
 
 	const handleDelete = async () => {
 		confirm({
-			title: t("title"),
-			message: t("confirmation"),
+			title: t("organizations.settings.deleteOrganization.title"),
+			message: t(
+				"organizations.settings.deleteOrganization.confirmation",
+			),
 			destructive: true,
 			onConfirm: async () => {
 				const { error } = await authClient.organization.delete({
@@ -35,12 +37,18 @@ export function DeleteOrganizationForm() {
 
 				if (error) {
 					toastError(
-						tSettings("notifications.organizationNotDeleted"),
+						tSettings(
+							"organizations.settings.notifications.organizationNotDeleted",
+						),
 					);
 					return;
 				}
 
-				toastSuccess(tSettings("notifications.organizationDeleted"));
+				toastSuccess(
+					tSettings(
+						"organizations.settings.notifications.organizationDeleted",
+					),
+				);
 				await setActiveOrganization(null);
 				await reloadOrganizations();
 				router.replace("/");
@@ -49,10 +57,16 @@ export function DeleteOrganizationForm() {
 	};
 
 	return (
-		<SettingsItem danger title={t("title")} description={t("description")}>
+		<SettingsItem
+			danger
+			title={t("organizations.settings.deleteOrganization.title")}
+			description={t(
+				"organizations.settings.deleteOrganization.description",
+			)}
+		>
 			<div className="mt-4 flex justify-end">
 				<Button variant="destructive" onClick={handleDelete}>
-					{t("submit")}
+					{t("organizations.settings.deleteOrganization.submit")}
 				</Button>
 			</div>
 		</SettingsItem>

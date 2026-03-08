@@ -15,12 +15,14 @@ export function EmailVerified({
 	verified: boolean;
 	className?: string;
 }) {
-	const t = useTranslations("admin.users.emailVerified");
+	const t = useTranslations();
 	return (
 		<TooltipProvider delayDuration={0}>
 			<Tooltip>
 				<TooltipContent>
-					{verified ? t("verified") : t("waiting")}
+					{verified
+						? t("admin.users.emailVerified.verified")
+						: t("admin.users.emailVerified.waiting")}
 				</TooltipContent>
 				<TooltipTrigger className={cn(className)}>
 					{verified ? (

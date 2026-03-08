@@ -9,26 +9,32 @@ type PlanDataEntry = {
 };
 
 export function usePlanData() {
-	const t = useTranslations("pricing.products");
+	const t = useTranslations();
 
 	const planData: Record<string, PlanDataEntry> = {};
 
 	for (const planId of Object.keys(config.plans)) {
 		planData[planId] = {
-			title: t(`${planId}.title`),
-			description: t(`${planId}.description`),
+			title: t(`pricing.products.${planId}.title`),
+			description: t(`pricing.products.${planId}.description`),
 			features: Object.values(
-				(t.raw(`${planId}.features`) as Record<string, string>) ?? {},
+				(t.raw(`pricing.products.${planId}.features`) as Record<
+					string,
+					string
+				>) ?? {},
 			),
 		};
 	}
 
 	if (!config.requireActiveSubscription) {
 		planData.free = {
-			title: t("free.title"),
-			description: t("free.description"),
+			title: t("pricing.products.free.title"),
+			description: t("pricing.products.free.description"),
 			features: Object.values(
-				(t.raw("free.features") as Record<string, string>) ?? {},
+				(t.raw("pricing.products.free.features") as Record<
+					string,
+					string
+				>) ?? {},
 			),
 		};
 	}

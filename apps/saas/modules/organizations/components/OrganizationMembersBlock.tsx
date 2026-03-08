@@ -16,18 +16,21 @@ export function OrganizationMembersBlock({
 }: {
 	organizationId: string;
 }) {
-	const t = useTranslations("organizations.settings.members");
+	const t = useTranslations();
 	const [activeTab, setActiveTab] = useState("members");
 
 	return (
-		<SettingsItem title={t("title")} description={t("description")}>
+		<SettingsItem
+			title={t("organizations.settings.members.title")}
+			description={t("organizations.settings.members.description")}
+		>
 			<Tabs value={activeTab} onValueChange={(tab) => setActiveTab(tab)}>
 				<TabsList className="mb-4">
 					<TabsTrigger value="members">
-						{t("activeMembers")}
+						{t("organizations.settings.members.activeMembers")}
 					</TabsTrigger>
 					<TabsTrigger value="invitations">
-						{t("pendingInvitations")}
+						{t("organizations.settings.members.pendingInvitations")}
 					</TabsTrigger>
 				</TabsList>
 				<TabsContent value="members">
