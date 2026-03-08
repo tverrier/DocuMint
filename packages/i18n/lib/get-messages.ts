@@ -1,4 +1,4 @@
-import deepmerge from "deepmerge";
+import { toMerged } from "es-toolkit";
 import { config, type Locale } from "../config";
 
 export type TranslationScope = "marketing" | "saas" | "mail";
@@ -22,7 +22,7 @@ export async function getMessagesForLocale<T = Record<string, unknown>>(
 		"shared",
 	);
 
-	let messages = deepmerge(
+	let messages = toMerged(
 		localeMessages as Record<string, unknown>,
 		sharedMessages,
 	) as T;
@@ -35,11 +35,11 @@ export async function getMessagesForLocale<T = Record<string, unknown>>(
 		const defaultSharedMessages = await importLocaleMessages<
 			Record<string, unknown>
 		>(config.defaultLocale, "shared");
-		const defaultMessages = deepmerge(
+		const defaultMessages = toMerged(
 			defaultLocaleMessages as Record<string, unknown>,
 			defaultSharedMessages,
 		);
-		messages = deepmerge(
+		messages = toMerged(
 			defaultMessages,
 			messages as Record<string, unknown>,
 		) as T;

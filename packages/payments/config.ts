@@ -8,7 +8,7 @@ export const config: PaymentsConfig = {
 			recommended: true,
 			prices: [
 				{
-					type: "recurring",
+					type: "subscription",
 					priceId: process.env.PRICE_ID_PRO_MONTHLY as string,
 					interval: "month",
 					amount: 29,
@@ -17,7 +17,7 @@ export const config: PaymentsConfig = {
 					trialPeriodDays: 7,
 				},
 				{
-					type: "recurring",
+					type: "subscription",
 					priceId: process.env.PRICE_ID_PRO_YEARLY as string,
 					interval: "year",
 					amount: 290,
@@ -31,7 +31,7 @@ export const config: PaymentsConfig = {
 			prices: [
 				{
 					type: "one-time",
-					productId: process.env.PRICE_ID_LIFETIME as string,
+					priceId: process.env.PRICE_ID_LIFETIME as string,
 					amount: 799,
 					currency: "USD",
 				},

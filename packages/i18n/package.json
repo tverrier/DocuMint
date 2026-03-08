@@ -1,6 +1,6 @@
 {
 	"dependencies": {
-		"deepmerge": "catalog:"
+		"es-toolkit": "catalog:"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "catalog:",

@@ -86,7 +86,7 @@ export function PricingSection() {
 	}, [t, signupUrl]);
 
 	const hasSubscriptions = plans.some((p) =>
-		p.prices?.some((price) => price.type === "recurring"),
+		p.prices?.some((price) => price.type === "subscription"),
 	);
 
 	return (
@@ -232,7 +232,7 @@ export function PricingSection() {
 														},
 													)}
 													{price.type ===
-														"recurring" && (
+														"subscription" && (
 														<span className="font-normal text-xs opacity-60">
 															/
 															{price.interval ===

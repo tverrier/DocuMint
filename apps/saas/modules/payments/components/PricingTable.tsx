@@ -22,6 +22,11 @@ import { useState } from "react";
 
 const plans = paymentsConfig.plans;
 
+interface PlanSelection {
+	type: "one-time" | "subscription";
+	interval?: "month" | "year";
+}
+
 export function PricingTable({
 	className,
 	userId,
@@ -46,21 +51,13 @@ export function PricingTable({
 		orpc.payments.createCheckoutLink.mutationOptions(),
 	);
 
-	const onSelectPlan = async (planId: PlanId, productId?: string) => {
+	const onSelectPlan = async (planId: PlanId, selection?: PlanSelection) => {
 		if (!(userId || organizationId)) {
 			router.push("/signup");
 			return;
 		}
 
-		const plan = plans[planId as keyof typeof plans];
-		const price =
-			"prices" in plan
-				? (plan as PaidPlan).prices.find(
-						(price) => price.productId === productId,
-					)
-				: undefined;
-
-		if (!price) {
+		if (!selection) {
 			return;
 		}
 
@@ -69,9 +66,9 @@ export function PricingTable({
 		try {
 			const { checkoutLink } =
 				await createCheckoutLinkMutation.mutateAsync({
-					type:
-						price.type === "one-time" ? "one-time" : "subscription",
-					productId: price.productId,
+					planId,
+					type: selection.type,
+					interval: selection.interval,
 					organizationId,
 					redirectUrl: window.location.href,
 				});
@@ -91,7 +88,7 @@ export function PricingTable({
 	const hasSubscriptions = filteredPlans.some(([_, plan]) =>
 		"prices" in plan
 			? (plan as PaidPlan).prices.some(
-					(price) => price.type === "recurring",
+					(price) => price.type === "subscription",
 				)
 			: false,
 	);
@@ -260,7 +257,20 @@ export function PricingTable({
 										onClick={() =>
 											onSelectPlan(
 												planId as PlanId,
-												price?.productId,
+												price
+													? {
+															type:
+																price.type ===
+																"one-time"
+																	? "one-time"
+																	: "subscription",
+															interval:
+																price.type ===
+																"subscription"
+																	? price.interval
+																	: undefined,
+														}
+													: undefined,
 											)
 										}
 										loading={loading === planId}

@@ -1,4 +1,16 @@
-import type { config } from "./config";
+export interface StorageBucketNamesConfig {
+	/**
+	 * Bucket used for user and organization avatar uploads.
+	 */
+	avatars: string;
+}
+
+export interface StorageConfig {
+	/**
+	 * Logical storage bucket names used throughout the application.
+	 */
+	bucketNames: StorageBucketNamesConfig;
+}
 
 export type CreateBucketHandler = (
 	name: string,
@@ -10,14 +22,14 @@ export type CreateBucketHandler = (
 export type GetSignedUploadUrlHandler = (
 	path: string,
 	options: {
-		bucket: keyof typeof config.bucketNames;
+		bucket: keyof StorageBucketNamesConfig;
 	},
 ) => Promise<string>;
 
 export type GetSignedUrlHander = (
 	path: string,
 	options: {
-		bucket: keyof typeof config.bucketNames;
+		bucket: keyof StorageBucketNamesConfig;
 		expiresIn?: number;
 	},
 ) => Promise<string>;

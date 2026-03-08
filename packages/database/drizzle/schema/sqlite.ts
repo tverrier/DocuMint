@@ -204,7 +204,7 @@ export const purchase = sqliteTable("purchase", {
 	type: text({ enum: ["SUBSCRIPTION", "ONE_TIME"] }).notNull(),
 	customerId: text("customerId").notNull(),
 	subscriptionId: text("subscriptionId").unique(),
-	productId: text("productId").notNull(),
+	priceId: text("priceId").notNull(),
 	status: text("status"),
 	createdAt: integer("createdAt", { mode: "timestamp" })
 		.notNull()

@@ -14,6 +14,7 @@ import {
 	updatePurchase,
 } from "@repo/database";
 import { setCustomerIdToEntity } from "../../lib/customer";
+import { getPlanIdByProviderPriceId } from "../../lib/provider-price-ids";
 import type {
 	CancelSubscription,
 	CreateCheckoutLink,
@@ -31,22 +32,22 @@ function initLemonsqueezyApi() {
 export const createCheckoutLink: CreateCheckoutLink = async (options) => {
 	initLemonsqueezyApi();
 
-	const { seats, productId, redirectUrl, email, name } = options;
+	const { seats, priceId, redirectUrl, email, name } = options;
 
 	const response = await createCheckout(
 		String(process.env.LEMONSQUEEZY_STORE_ID),
-		productId,
+		priceId,
 		{
 			productOptions: {
 				redirectUrl,
-				enabledVariants: [Number.parseInt(productId, 10)],
+				enabledVariants: [Number.parseInt(priceId, 10)],
 			},
 			checkoutData: {
 				email,
 				name,
 				variantQuantities: [
 					{
-						variantId: Number.parseInt(productId, 10),
+						variantId: Number.parseInt(priceId, 10),
 						quantity: seats ?? 1,
 					},
 				],
@@ -162,12 +163,22 @@ export const webhookHandler: WebhookHandler = async (req: Request) => {
 
 		switch (eventName) {
 			case "subscription_created": {
+				const planId = getPlanIdByProviderPriceId(
+					String(data.attributes.variant_id),
+				);
+
+				if (!planId) {
+					return new Response("Missing plan ID.", {
+						status: 400,
+					});
+				}
+
 				await createPurchase({
 					organizationId: customData.organization_id,
 					userId: customData.user_id,
 					subscriptionId: id,
 					customerId: String(data.attributes.customer_id),
-					productId: String(data.attributes.variant_id),
+					priceId: String(data.attributes.variant_id),
 					status: data.attributes.status,
 					type: "SUBSCRIPTION",
 				});
@@ -208,11 +219,21 @@ export const webhookHandler: WebhookHandler = async (req: Request) => {
 				break;
 			}
 			case "order_created": {
+				const planId = getPlanIdByProviderPriceId(
+					String(data.attributes.product_id),
+				);
+
+				if (!planId) {
+					return new Response("Missing plan ID.", {
+						status: 400,
+					});
+				}
+
 				await createPurchase({
 					organizationId: customData.organization_id,
 					userId: customData.user_id,
 					customerId: String(data.attributes.customer_id),
-					productId: String(data.attributes.product_id),
+					priceId: String(data.attributes.product_id),
 					type: "ONE_TIME",
 				});
 

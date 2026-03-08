@@ -3,10 +3,11 @@ import { getOrganizationById } from "@repo/database";
 import { logger } from "@repo/logs";
 import {
 	createCheckoutLink as createCheckoutLinkFn,
+	findPriceByPlanId,
 	getCustomerIdFromEntity,
+	getProviderPriceIdByPlanId,
+	type PlanId,
 } from "@repo/payments";
-import { config } from "@repo/payments/config";
-import type { PaidPlan } from "@repo/payments/types";
 import { z } from "zod";
 import { localeMiddleware } from "../../../orpc/middleware/locale-middleware";
 import { protectedProcedure } from "../../../orpc/procedures";
@@ -23,15 +24,16 @@ export const createCheckoutLink = protectedProcedure
 	})
 	.input(
 		z.object({
+			planId: z.string(),
 			type: z.enum(["one-time", "subscription"]),
-			productId: z.string(),
+			interval: z.enum(["month", "year"]).optional(),
 			redirectUrl: z.string().optional(),
 			organizationId: z.string().optional(),
 		}),
 	)
 	.handler(
 		async ({
-			input: { productId, redirectUrl, type, organizationId },
+			input: { planId, redirectUrl, type, interval, organizationId },
 			context: { user },
 		}) => {
 			const customerId = await getCustomerIdFromEntity(
@@ -44,26 +46,20 @@ export const createCheckoutLink = protectedProcedure
 						},
 			);
 
-			const plan = Object.entries(config.plans).find(
-				([_, plan]) =>
-					"prices" in plan &&
-					(plan as PaidPlan).prices.some(
-						(price) => price.productId === productId,
-					),
-			);
+			const normalizedType =
+				type === "subscription" ? "subscription" : "one-time";
+			const price = findPriceByPlanId(planId as PlanId, {
+				type: normalizedType,
+				interval,
+			});
+			const priceId = getProviderPriceIdByPlanId(planId as PlanId, {
+				type: normalizedType,
+				interval,
+			});
 
-			if (!plan) {
+			if (!price || !priceId) {
 				throw new ORPCError("NOT_FOUND");
 			}
-
-			const [_, planDetails] = plan;
-
-			const price =
-				"prices" in planDetails
-					? (planDetails as PaidPlan).prices.find(
-							(price) => price.productId === productId,
-						)
-					: undefined;
 
 			const trialPeriodDays =
 				price && "trialPeriodDays" in price
@@ -86,7 +82,7 @@ export const createCheckoutLink = protectedProcedure
 			try {
 				const checkoutLink = await createCheckoutLinkFn({
 					type,
-					productId,
+					priceId,
 					email: user.email,
 					name: user.name ?? "",
 					redirectUrl,

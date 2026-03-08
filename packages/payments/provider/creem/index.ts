@@ -7,6 +7,7 @@ import {
 } from "@repo/database";
 import { logger } from "@repo/logs";
 import { joinURL } from "ufo";
+import { getPlanIdByProviderPriceId } from "../../lib/provider-price-ids";
 import type {
 	CancelSubscription,
 	CreateCheckoutLink,
@@ -39,13 +40,13 @@ export function creemFetch(path: string, init: Parameters<typeof fetch>[1]) {
 }
 
 export const createCheckoutLink: CreateCheckoutLink = async (options) => {
-	const { productId, redirectUrl, organizationId, userId, seats, email } =
+	const { priceId, redirectUrl, organizationId, userId, seats, email } =
 		options;
 
 	const response = await creemFetch("/checkouts", {
 		method: "POST",
 		body: JSON.stringify({
-			product_id: productId,
+			product_id: priceId,
 			units: seats ?? 1,
 			success_url: redirectUrl ?? undefined,
 			metadata: {
@@ -167,12 +168,20 @@ export const webhookHandler: WebhookHandler = async (req) => {
 					break;
 				}
 
+				const planId = getPlanIdByProviderPriceId(product.id);
+
+				if (!planId) {
+					return new Response("Missing plan ID.", {
+						status: 400,
+					});
+				}
+
 				await createPurchase({
 					organizationId: metadata?.organization_id || null,
 					userId: metadata?.user_id || null,
 					customerId: customer as string,
 					type: "ONE_TIME",
-					productId: product.id,
+					priceId: product.id,
 				});
 
 				break;
@@ -180,21 +189,28 @@ export const webhookHandler: WebhookHandler = async (req) => {
 			case "subscription.active": {
 				const { id, customer, product, metadata } = payload.object;
 				const existingPurchase = await getPurchaseBySubscriptionId(id);
+				const planId = getPlanIdByProviderPriceId(product.id);
 
 				if (existingPurchase) {
 					await updatePurchase({
 						id: existingPurchase.id,
 						status: product.status,
-						productId: product.id,
+						priceId: product.id,
 					});
 					break;
+				}
+
+				if (!planId) {
+					return new Response("Missing plan ID.", {
+						status: 400,
+					});
 				}
 
 				await createPurchase({
 					subscriptionId: id,
 					customerId: customer.id,
 					type: "SUBSCRIPTION",
-					productId: product.id,
+					priceId: product.id,
 					organizationId: metadata?.organization_id || null,
 					userId: metadata?.user_id || null,
 				});

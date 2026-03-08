@@ -1,25 +1,16 @@
 import type { PurchaseSchema } from "@repo/database";
 import type { z } from "zod";
 import { config } from "../config";
-import type { PaidPlan } from "../types";
+import type { PlanId } from "./plans";
+import {
+	getPlanIdByProviderPriceId,
+	getPlanPriceByProviderPriceId,
+} from "./provider-price-ids";
 
-type PlanId = keyof typeof config.plans;
 type PurchaseWithoutTimestamps = Omit<
 	z.infer<typeof PurchaseSchema>,
 	"createdAt" | "updatedAt"
 >;
-
-const planEntries = Object.entries(config.plans);
-
-function findPlanByProductId(productId: string) {
-	return planEntries.find(
-		([_, plan]) =>
-			"prices" in plan &&
-			(plan as PaidPlan).prices.some(
-				(price) => price.productId === productId,
-			),
-	);
-}
 
 function getActivePlanFromPurchases(purchases?: PurchaseWithoutTimestamps[]) {
 	const subscriptionPurchase = purchases?.find(
@@ -27,24 +18,17 @@ function getActivePlanFromPurchases(purchases?: PurchaseWithoutTimestamps[]) {
 	);
 
 	if (subscriptionPurchase) {
-		const plan = findPlanByProductId(subscriptionPurchase.productId);
+		const resolvedPrice = getPlanPriceByProviderPriceId(
+			subscriptionPurchase.priceId,
+		);
 
-		if (!plan) {
+		if (!resolvedPrice || !(resolvedPrice.planId in config.plans)) {
 			return null;
 		}
 
-		const [planId, planDetails] = plan;
-
 		return {
-			id: planId as PlanId,
-			price:
-				"prices" in planDetails
-					? (planDetails as PaidPlan).prices.find(
-							(price) =>
-								price.productId ===
-								subscriptionPurchase.productId,
-						)
-					: undefined,
+			id: resolvedPrice.planId,
+			price: resolvedPrice.price,
 			status: subscriptionPurchase.status || "active",
 			purchaseId: subscriptionPurchase.id,
 		};
@@ -55,23 +39,17 @@ function getActivePlanFromPurchases(purchases?: PurchaseWithoutTimestamps[]) {
 	);
 
 	if (oneTimePurchase) {
-		const plan = findPlanByProductId(oneTimePurchase.productId);
+		const resolvedPrice = getPlanPriceByProviderPriceId(
+			oneTimePurchase.priceId,
+		);
 
-		if (!plan) {
+		if (!resolvedPrice || !(resolvedPrice.planId in config.plans)) {
 			return null;
 		}
 
-		const [planId, planDetails] = plan;
-
 		return {
-			id: planId as PlanId,
-			price:
-				"prices" in planDetails
-					? (planDetails as PaidPlan).prices.find(
-							(price) =>
-								price.productId === oneTimePurchase.productId,
-						)
-					: undefined,
+			id: resolvedPrice.planId,
+			price: resolvedPrice.price,
 			status: "active",
 			purchaseId: oneTimePurchase.id,
 		};
@@ -101,20 +79,10 @@ export function createPurchasesHelper(purchases: PurchaseWithoutTimestamps[]) {
 	};
 
 	const hasPurchase = (planId: PlanId) => {
-		return !!purchases?.some((purchase) => {
-			const plan = planEntries.find(([id]) => id === planId);
-			if (!plan) {
-				return false;
-			}
-
-			const [_, planDetails] = plan;
-
-			return "prices" in planDetails
-				? (planDetails as PaidPlan).prices.some(
-						(price) => price.productId === purchase.productId,
-					)
-				: false;
-		});
+		return !!purchases?.some(
+			(purchase) =>
+				getPlanIdByProviderPriceId(purchase.priceId) === planId,
+		);
 	};
 
 	return { activePlan, hasSubscription, hasPurchase };

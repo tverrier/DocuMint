@@ -225,7 +225,7 @@ export const purchase = pgTable("purchase", {
 	type: purchaseTypeEnum("type").notNull(),
 	customerId: text("customerId").notNull(),
 	subscriptionId: text("subscriptionId").unique(),
-	productId: text("productId").notNull(),
+	priceId: text("priceId").notNull(),
 	status: text("status"),
 	createdAt: timestamp("createdAt").defaultNow().notNull(),
 	updatedAt: timestamp("updatedAt"),
