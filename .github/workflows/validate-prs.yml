@@ -6,7 +6,7 @@ on:
 
 env:
   DATABASE_URL: ${{ secrets.DATABASE_URL }}
-  BETTER_AUTH_SECRET: "better-auth-secret-12345678901234567890"
+  BETTER_AUTH_SECRET: "better-auth-e2e-secret-1234567890"
 
 jobs:
   lint:
