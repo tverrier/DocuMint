@@ -9,9 +9,8 @@ const nextConfig: NextConfig = {
 	images: {
 		remotePatterns: [
 			{
-				// placeholder images
 				protocol: "https",
-				hostname: "picsum.photos",
+				hostname: "placehold.co",
 			},
 		],
 	},

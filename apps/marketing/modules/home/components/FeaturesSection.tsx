@@ -8,39 +8,40 @@ import {
 	StarIcon,
 	WandIcon,
 } from "lucide-react";
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { JSXElementConstructor, ReactNode } from "react";
-import heroImage from "../../../public/images/feature.svg";
+
+interface FeatureTab {
+	id: string;
+	title: string;
+	icon: JSXElementConstructor<{
+		className?: string;
+		width?: string;
+		height?: string;
+	}>;
+	subtitle?: string;
+	description?: ReactNode;
+	image?: string;
+	imageBorder?: boolean;
+	stack?: {
+		title: string;
+		href: string;
+		icon: JSXElementConstructor<any>;
+	}[];
+	highlights?: {
+		title: string;
+		description: string;
+		icon: JSXElementConstructor<any>;
+		demoLink?: string;
+		docsUrl?: string;
+	}[];
+}
 
 export function FeaturesSection() {
 	const t = useTranslations("home.features");
 
-	const featureTabs: Array<{
-		id: string;
-		title: string;
-		icon: JSXElementConstructor<{
-			className?: string;
-			width?: string;
-			height?: string;
-		}>;
-		subtitle?: string;
-		description?: ReactNode;
-		image?: StaticImageData;
-		imageBorder?: boolean;
-		stack?: {
-			title: string;
-			href: string;
-			icon: JSXElementConstructor<any>;
-		}[];
-		highlights?: {
-			title: string;
-			description: string;
-			icon: JSXElementConstructor<any>;
-			demoLink?: string;
-			docsUrl?: string;
-		}[];
-	}> = [
+	const featureTabs: FeatureTab[] = [
 		{
 			id: "feature1",
 			title: t("feature1.title"),
@@ -48,7 +49,7 @@ export function FeaturesSection() {
 			subtitle: t("feature1.subtitle"),
 			description: t("feature1.description"),
 			stack: [],
-			image: heroImage,
+			image: "https://placehold.co/1280x720/EAF2FC/3875C8.png",
 			imageBorder: false,
 			highlights: [
 				{
@@ -75,7 +76,7 @@ export function FeaturesSection() {
 			subtitle: t("feature2.subtitle"),
 			description: t("feature2.description"),
 			stack: [],
-			image: heroImage,
+			image: "https://placehold.co/1280x720/F0F6FD/2D5FA3.png",
 			imageBorder: false,
 			highlights: [
 				{
@@ -115,32 +116,45 @@ export function FeaturesSection() {
 
 			<div>
 				<div className="container mt-8 lg:mt-12 grid grid-cols-1 gap-8">
-					{featureTabs.map((tab) => {
+					{featureTabs.map((tab, index) => {
 						const filteredStack = tab.stack || [];
 						const filteredHighlights = tab.highlights || [];
+						const isReversed = index % 2 === 1;
 						return (
 							<div
 								key={tab.id}
 								className="bg-card border rounded-4xl p-6 md:p-8 lg:p-12"
 							>
 								<div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
-									<div className="flex justify-center">
+									<div
+										className={cn("flex justify-center", {
+											"md:order-2": isReversed,
+										})}
+									>
 										{tab.image && (
-											<Image
-												src={tab.image}
-												alt={tab.title}
-												className={cn(
-													" h-auto w-full max-w-xl",
-													{
-														"rounded-2xl border-4":
-															tab.imageBorder,
-													},
-												)}
-											/>
+											<div className="w-full max-w-xl">
+												<Image
+													src={tab.image}
+													alt={tab.title}
+													width={1280}
+													height={720}
+													className={cn(
+														"aspect-video h-auto w-full rounded-xl object-cover",
+														{
+															"border-4":
+																tab.imageBorder,
+														},
+													)}
+												/>
+											</div>
 										)}
 									</div>
 
-									<div>
+									<div
+										className={cn({
+											"md:order-1": isReversed,
+										})}
+									>
 										<h3 className="font-normal text-lg text-foreground leading-tight md:text-xl lg:text-2xl">
 											<span className="font-medium">
 												{tab.title}.{" "}
