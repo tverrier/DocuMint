@@ -1,6 +1,7 @@
 import type { PurchaseSchema } from "@repo/database";
 import type { z } from "zod";
 import { config } from "../config";
+import type { PlanPrice } from "../types";
 import type { PlanId } from "./plans";
 import {
 	getPlanIdByProviderPriceId,
@@ -12,15 +13,43 @@ type PurchaseWithoutTimestamps = Omit<
 	"createdAt" | "updatedAt"
 >;
 
-function getActivePlanFromPurchases(purchases?: PurchaseWithoutTimestamps[]) {
+export interface ResolvedPurchase extends PurchaseWithoutTimestamps {
+	planId?: PlanId | null;
+	planPrice?: PlanPrice | null;
+}
+
+function resolvePurchasePlan(purchase: ResolvedPurchase) {
+	if (purchase.planId && purchase.planPrice) {
+		return {
+			planId: purchase.planId,
+			price: purchase.planPrice,
+		};
+	}
+
+	const resolvedPrice = getPlanPriceByProviderPriceId(purchase.priceId);
+
+	if (!resolvedPrice) {
+		return null;
+	}
+
+	return resolvedPrice;
+}
+
+function resolvePurchasePlanId(purchase: ResolvedPurchase) {
+	if (purchase.planId) {
+		return purchase.planId;
+	}
+
+	return getPlanIdByProviderPriceId(purchase.priceId);
+}
+
+function getActivePlanFromPurchases(purchases?: ResolvedPurchase[]) {
 	const subscriptionPurchase = purchases?.find(
 		(purchase) => purchase.type === "SUBSCRIPTION",
 	);
 
 	if (subscriptionPurchase) {
-		const resolvedPrice = getPlanPriceByProviderPriceId(
-			subscriptionPurchase.priceId,
-		);
+		const resolvedPrice = resolvePurchasePlan(subscriptionPurchase);
 
 		if (!resolvedPrice || !(resolvedPrice.planId in config.plans)) {
 			return null;
@@ -39,9 +68,7 @@ function getActivePlanFromPurchases(purchases?: PurchaseWithoutTimestamps[]) {
 	);
 
 	if (oneTimePurchase) {
-		const resolvedPrice = getPlanPriceByProviderPriceId(
-			oneTimePurchase.priceId,
-		);
+		const resolvedPrice = resolvePurchasePlan(oneTimePurchase);
 
 		if (!resolvedPrice || !(resolvedPrice.planId in config.plans)) {
 			return null;
@@ -66,7 +93,7 @@ function getActivePlanFromPurchases(purchases?: PurchaseWithoutTimestamps[]) {
 	return null;
 }
 
-export function createPurchasesHelper(purchases: PurchaseWithoutTimestamps[]) {
+export function createPurchasesHelper(purchases: ResolvedPurchase[]) {
 	const activePlan = getActivePlanFromPurchases(purchases);
 
 	const hasSubscription = (planIds?: PlanId[] | PlanId) => {
@@ -80,8 +107,7 @@ export function createPurchasesHelper(purchases: PurchaseWithoutTimestamps[]) {
 
 	const hasPurchase = (planId: PlanId) => {
 		return !!purchases?.some(
-			(purchase) =>
-				getPlanIdByProviderPriceId(purchase.priceId) === planId,
+			(purchase) => resolvePurchasePlanId(purchase) === planId,
 		);
 	};
 

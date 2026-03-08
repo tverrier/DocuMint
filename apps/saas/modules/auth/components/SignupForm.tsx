@@ -42,7 +42,6 @@ const formSchema = z.object({
 
 export function SignupForm({ prefillEmail }: { prefillEmail?: string }) {
 	const t = useTranslations();
-	const tLogin = useTranslations();
 	const router = useRouter();
 	const { user, loaded: sessionLoaded } = useSession();
 	const { getAuthErrorMessage } = useAuthErrorMessages();
@@ -226,7 +225,7 @@ export function SignupForm({ prefillEmail }: { prefillEmail?: string }) {
 								<div className="relative my-6 h-4">
 									<hr className="relative top-2" />
 									<p className="-translate-x-1/2 absolute top-0 left-1/2 mx-auto inline-block h-4 bg-card px-2 text-center font-medium text-foreground/60 text-sm leading-tight">
-										{tLogin("auth.login.continueWith")}
+										{t("auth.login.continueWith")}
 									</p>
 								</div>
 

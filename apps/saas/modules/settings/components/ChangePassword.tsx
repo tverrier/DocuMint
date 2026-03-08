@@ -25,7 +25,6 @@ const formSchema = z.object({
 
 export function ChangePasswordForm() {
 	const t = useTranslations();
-	const tSettings = useTranslations();
 	const router = useRouter();
 
 	const form = useForm({
@@ -119,7 +118,7 @@ export function ChangePasswordForm() {
 									)
 								}
 							>
-								{tSettings("settings.save")}
+								{t("settings.save")}
 							</Button>
 						</div>
 					</div>

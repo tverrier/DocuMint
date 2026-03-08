@@ -56,7 +56,6 @@ const formSchema = z.union([
 
 export function LoginForm() {
 	const t = useTranslations();
-	const tSignup = useTranslations();
 	const { getAuthErrorMessage } = useAuthErrorMessages();
 	const router = useRouter();
 	const queryClient = useQueryClient();
@@ -209,7 +208,7 @@ export function LoginForm() {
 								render={({ field }) => (
 									<FormItem>
 										<FormLabel>
-											{tSignup("auth.signup.email")}
+											{t("auth.signup.email")}
 										</FormLabel>
 										<FormControl>
 											<Input
@@ -230,7 +229,7 @@ export function LoginForm() {
 											<FormItem>
 												<div className="flex justify-between gap-4">
 													<FormLabel>
-														{tSignup(
+														{t(
 															"auth.signup.password",
 														)}
 													</FormLabel>

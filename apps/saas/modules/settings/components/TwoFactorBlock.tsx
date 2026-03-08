@@ -30,7 +30,6 @@ import QRCode from "react-qr-code";
 
 export function TwoFactorBlock() {
 	const t = useTranslations();
-	const tActions = useTranslations();
 	const { user, reloadSession } = useSession();
 
 	const [dialogOpen, setDialogOpen] = useState(false);
@@ -230,7 +229,7 @@ export function TwoFactorBlock() {
 										disableTwoFactorMutation.isPending
 									}
 								>
-									{tActions("common.actions.continue")}
+									{t("common.actions.continue")}
 									<ArrowRightIcon className="ml-1.5 size-4" />
 								</Button>
 							</div>
@@ -279,7 +278,7 @@ export function TwoFactorBlock() {
 									loading={verifyTwoFactorMutation.isPending}
 								>
 									<CheckIcon className="mr-1.5 size-4" />
-									{tActions("common.actions.verify")}
+									{t("common.actions.verify")}
 								</Button>
 							</div>
 						</form>

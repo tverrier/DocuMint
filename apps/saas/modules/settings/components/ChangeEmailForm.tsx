@@ -18,7 +18,6 @@ const formSchema = z.object({
 export function ChangeEmailForm() {
 	const { user, reloadSession } = useSession();
 	const t = useTranslations();
-	const tSettings = useTranslations();
 
 	const form = useForm({
 		resolver: zodResolver(formSchema),
@@ -66,7 +65,7 @@ export function ChangeEmailForm() {
 							)
 						}
 					>
-						{tSettings("settings.save")}
+						{t("settings.save")}
 					</Button>
 				</div>
 			</form>

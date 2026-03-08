@@ -19,8 +19,6 @@ const formSchema = z.object({
 
 export function ChangeOrganizationNameForm() {
 	const t = useTranslations();
-	const tSettings = useTranslations();
-	const tOrgSettings = useTranslations();
 	const router = useRouter();
 	const queryClient = useQueryClient();
 	const { activeOrganization } = useActiveOrganization();
@@ -50,9 +48,7 @@ export function ChangeOrganizationNameForm() {
 			}
 
 			toastSuccess(
-				tOrgSettings(
-					"organizations.settings.notifications.organizationNameUpdated",
-				),
+				t("organizations.settings.changeName.notifications.success"),
 			);
 
 			queryClient.invalidateQueries({
@@ -61,9 +57,7 @@ export function ChangeOrganizationNameForm() {
 			router.refresh();
 		} catch {
 			toastError(
-				tOrgSettings(
-					"organizations.settings.notifications.organizationNameNotUpdated",
-				),
+				t("organizations.settings.changeName.notifications.error"),
 			);
 		}
 	});
@@ -84,7 +78,7 @@ export function ChangeOrganizationNameForm() {
 						}
 						loading={form.formState.isSubmitting}
 					>
-						{tSettings("settings.save")}
+						{t("settings.save")}
 					</Button>
 				</div>
 			</form>

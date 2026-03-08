@@ -65,7 +65,7 @@ export function ColorModeToggle() {
 				{colorModeOptions.map((option) => {
 					const Icon = option.icon;
 					const isActive = option.value === value;
-					const label = t(option.value);
+					const label = t(`common.colorMode.${option.value}`);
 
 					return (
 						<Tooltip key={option.value}>

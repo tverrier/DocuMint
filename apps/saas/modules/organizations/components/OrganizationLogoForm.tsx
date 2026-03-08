@@ -16,7 +16,6 @@ import { OrganizationLogo } from "./OrganizationLogo";
 
 export function OrganizationLogoForm() {
 	const t = useTranslations();
-	const tAvatar = useTranslations();
 	const [uploading, setUploading] = useState(false);
 	const [cropDialogOpen, setCropDialogOpen] = useState(false);
 	const [image, setImage] = useState<File | null>(null);
@@ -78,16 +77,14 @@ export function OrganizationLogoForm() {
 				throw error;
 			}
 
-			toastSuccess(
-				tAvatar("settings.account.avatar.notifications.success"),
-			);
+			toastSuccess(t("settings.account.avatar.notifications.success"));
 
 			refetchActiveOrganization();
 			queryClient.invalidateQueries({
 				queryKey: organizationListQueryKey,
 			});
 		} catch {
-			toastError(tAvatar("settings.account.avatar.notifications.error"));
+			toastError(t("settings.account.avatar.notifications.error"));
 		} finally {
 			setUploading(false);
 		}

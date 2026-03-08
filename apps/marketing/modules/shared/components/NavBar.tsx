@@ -20,7 +20,6 @@ import { useDebounceCallback } from "usehooks-ts";
 
 export function NavBar() {
 	const t = useTranslations();
-	const tAria = useTranslations();
 	const localePathname = useLocalePathname();
 
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -145,7 +144,7 @@ export function NavBar() {
 									className="lg:hidden"
 									size="icon"
 									variant="secondary"
-									aria-label={tAria("common.aria.menu")}
+									aria-label={t("common.aria.menu")}
 								>
 									<MenuIcon className="size-4" />
 								</Button>

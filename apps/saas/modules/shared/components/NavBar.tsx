@@ -162,9 +162,9 @@ export function NavBar() {
 				<TooltipProvider delayDuration={0}>
 					<ul
 						className={cn(
-							"no-scrollbar mt-4 flex list-none items-center justify-start gap-2 text-sm -mx-6 md:mx-0 px-6 md:px-0",
+							"no-scrollbar mt-4 flex flex-nowrap list-none items-center justify-start gap-2 overflow-x-auto text-sm -mx-6 md:mx-0 px-6 md:px-0 md:overflow-visible md:flex-wrap",
 							{
-								"md:mx-0 md:my-6 md:flex md:flex-col md:items-stretch md:gap-1 md:px-0":
+								"md:mx-0 md:my-6 md:flex md:flex-col md:flex-nowrap md:items-stretch md:gap-1 md:px-0":
 									useSidebarLayout,
 								"md:items-center":
 									useSidebarLayout && isCollapsedEffective,

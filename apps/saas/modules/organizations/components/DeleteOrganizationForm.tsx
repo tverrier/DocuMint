@@ -12,7 +12,6 @@ import { useTranslations } from "next-intl";
 
 export function DeleteOrganizationForm() {
 	const t = useTranslations();
-	const tSettings = useTranslations();
 	const router = useRouter();
 	const { confirm } = useConfirmationAlert();
 	const { refetch: reloadOrganizations } = useOrganizationListQuery();
@@ -37,7 +36,7 @@ export function DeleteOrganizationForm() {
 
 				if (error) {
 					toastError(
-						tSettings(
+						t(
 							"organizations.settings.notifications.organizationNotDeleted",
 						),
 					);
@@ -45,7 +44,7 @@ export function DeleteOrganizationForm() {
 				}
 
 				toastSuccess(
-					tSettings(
+					t(
 						"organizations.settings.notifications.organizationDeleted",
 					),
 				);

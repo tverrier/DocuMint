@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-03-08 v3.0.1
+
+### Fixes and improvements
+
+#### i18n and translation usage
+- **Single `useTranslations()` per component**: Removed redundant `useTranslations()` hooks (e.g. `tSignup`, `tLogin`, `tSettings`, `tPricing`, `tActions`, `tAria`, `tAvatar`, `tOrgSettings`) across marketing and SaaS components. Components now use a single `t` for all translation keys.
+- **Color mode labels**: Marketing and SaaS `ColorModeToggle` now use the full key path `common.colorMode.${option.value}` for option labels.
+- **Organization and settings keys**: `ChangeOrganizationNameForm` now uses `organizations.settings.changeName.notifications.success` / `error` and `settings.save` via the shared `t`; other organization and settings forms (delete org, logo, change email/name/password, two-factor) use the single `t` for their copy.
+
+#### Payments and purchases
+- **List purchases enrichment**: `listPurchases` (packages/api) now returns each purchase with resolved `planId` and `planPrice` from the payments helper, so clients receive plan data without extra lookups.
+- **Purchase helper**: `createPurchasesHelper` and `getActivePlanFromPurchases` in `packages/payments` now accept a `ResolvedPurchase` type (with optional `planId` and `planPrice`) and use `resolvePurchasePlan` / `resolvePurchasePlanId` to avoid duplicate provider price resolution when purchases are already enriched.
+
+#### UI
+- **SaaS NavBar**: Nav link list uses `flex-nowrap`, `overflow-x-auto`, and responsive `md:overflow-visible md:flex-wrap` so links scroll horizontally on small screens and wrap on larger ones; sidebar layout keeps `md:flex-nowrap` for the vertical nav.
+
+---
+
 ## 2026-03-08 v3.0.0
 
 ### Major architectural changes and breaking updates
