@@ -32,18 +32,32 @@ You are an expert in:
 
 ```
 /
-├── apps/web/                    # Next.js application
-│   ├── app/                     # App Router routes
-│   │   ├── (marketing)/         # Public marketing pages
-│   │   ├── (saas)/              # Protected SaaS application
-│   │   ├── auth/                # Authentication pages
-│   │   └── api/                 # API route handlers
-│   ├── modules/                 # Shared UI & feature modules
-│   │   ├── marketing/           # Marketing feature components
-│   │   ├── saas/                # SaaS feature components
-│   │   ├── shared/              # Cross-cutting components
-│   ├── content/                 # MDX content (docs, legal, blog)
-│   └── tests/                   # Playwright E2E tests
+├── apps/
+│   ├── marketing/               # Marketing site (public pages, blog, changelog)
+│   │   ├── app/[locale]/        # App Router routes
+│   │   ├── modules/             # Feature modules
+│   │   │   ├── home/            # Home page components
+│   │   │   ├── blog/            # Blog components
+│   │   │   ├── changelog/       # Changelog components
+│   │   │   ├── shared/          # Cross-cutting components
+│   │   │   └── analytics/       # Analytics providers
+│   │   ├── content/             # MDX content (legal, blog posts)
+│   │   └── tests/               # Playwright E2E tests
+│   ├── saas/                    # SaaS application (protected app)
+│   │   ├── app/                 # App Router routes
+│   │   │   ├── (unauthenticated)/  # Login, signup, forgot-password
+│   │   │   ├── (authenticated)/    # Protected routes, account, organizations
+│   │   │   └── api/             # API route handlers
+│   │   └── modules/             # Feature modules
+│   │       ├── auth/            # Authentication components
+│   │       ├── organizations/   # Organization management
+│   │       ├── settings/        # User & account settings
+│   │       ├── payments/        # Billing & subscriptions
+│   │       ├── admin/           # Admin panel
+│   │       ├── shared/          # Cross-cutting components
+│   │       └── ...
+│   ├── docs/                    # Documentation site
+│   └── mail-preview/            # Email template preview
 ├── packages/                    # Shared backend packages
 │   ├── api/                     # oRPC procedures and HTTP handlers
 │   ├── auth/                    # Better Auth configuration
@@ -56,7 +70,6 @@ You are an expert in:
 │   ├── storage/                 # File storage (S3, etc.)
 │   ├── ui/                      # Shadcn UI components
 │   └── utils/                   # Shared utility functions
-├── config/                      # Application configuration
 └── tooling/                     # Build tooling and shared configs
 ```
 
@@ -71,7 +84,7 @@ import { db } from "@repo/database";
 import { Button } from "@repo/ui/components/button";
 import { cn } from "@repo/ui";
 import { orpcClient } from "@shared/lib/orpc-client";
-import { config } from "@/config";
+import { config } from "@config";
 
 // ❌ Bad
 import { auth } from "../../../packages/auth/auth";
@@ -79,15 +92,41 @@ import { auth } from "../../../packages/auth/auth";
 
 ### Path Aliases
 
-The following path aliases are configured:
+Path aliases are configured per app. Shared package aliases apply across the monorepo:
 
 | Alias | Path |
 |-------|------|
 | `@repo/*` | `packages/*` |
-| `@shared/*` | `apps/web/modules/shared/*` |
-| `@saas/*` | `apps/web/modules/saas/*` |
-| `@marketing/*` | `apps/web/modules/marketing/*` |
 | `@repo/ui/*` | `packages/ui/*` |
+
+**apps/saas** – SaaS application:
+
+| Alias | Path |
+|-------|------|
+| `@config` | `apps/saas/config` |
+| `@auth/*` | `apps/saas/modules/auth/*` |
+| `@organizations/*` | `apps/saas/modules/organizations/*` |
+| `@settings/*` | `apps/saas/modules/settings/*` |
+| `@payments/*` | `apps/saas/modules/payments/*` |
+| `@admin/*` | `apps/saas/modules/admin/*` |
+| `@ai/*` | `apps/saas/modules/ai/*` |
+| `@onboarding/*` | `apps/saas/modules/onboarding/*` |
+| `@shared/*` | `apps/saas/modules/shared/*` |
+| `@i18n/*` | `apps/saas/modules/i18n/*` |
+
+**apps/marketing** – Marketing site:
+
+| Alias | Path |
+|-------|------|
+| `@config` | `apps/marketing/config` |
+| `@analytics` | `apps/marketing/modules/analytics` |
+| `@home/*` | `apps/marketing/modules/home/*` |
+| `@blog/*` | `apps/marketing/modules/blog/*` |
+| `@changelog/*` | `apps/marketing/modules/changelog/*` |
+| `@legal/*` | `apps/marketing/modules/legal/*` |
+| `@shared/*` | `apps/marketing/modules/shared/*` |
+| `@i18n/*` | `apps/marketing/modules/i18n/*` |
+| `content-collections` | `apps/marketing/.content-collections/generated` |
 
 ---
 
@@ -188,7 +227,7 @@ export function InteractiveCounter() {
 
 - Use Next.js data-fetching primitives (Route Handlers, Server Actions, `fetch` with caching tags)
 - Colocate route-specific helpers under the route directory
-- Share cross-route logic via `apps/web/modules`
+- Share cross-route logic via `apps/[app]/modules` (e.g. `apps/saas/modules`, `apps/marketing/modules`)
 - Honor caching and revalidation patterns already in the repo
 
 ```typescript
@@ -197,7 +236,7 @@ export default async function Layout({ children }: PropsWithChildren) {
   const session = await getSession();
   
   if (!session) {
-    redirect("/auth/login");
+    redirect("/login");
   }
   
   return children;
@@ -312,12 +351,12 @@ export function ItemsList() {
 ### Session Handling
 
 - Use helpers from `@repo/auth` for session handling
-- Server-side: `getSession()` from `@saas/auth/lib/server`
-- Client-side: `useSession()` hook from `@saas/auth/hooks/use-session`
+- Server-side: `getSession()` from `@auth/lib/server`
+- Client-side: `useSession()` hook from `@auth/hooks/use-session`
 
 ```typescript
 // Server Component
-import { getSession } from "@saas/auth/lib/server";
+import { getSession } from "@auth/lib/server";
 
 export default async function ProtectedPage() {
   const session = await getSession();
@@ -326,7 +365,7 @@ export default async function ProtectedPage() {
 
 // Client Component
 "use client";
-import { useSession } from "@saas/auth/hooks/use-session";
+import { useSession } from "@auth/hooks/use-session";
 
 export function UserInfo() {
   const { user, loaded } = useSession();
@@ -337,12 +376,12 @@ export function UserInfo() {
 ### Organization Scoping
 
 - Respect organization scoping for multi-tenant features
-- Access control helpers live in `apps/web/modules/saas/*/lib`
+- Access control helpers live in `apps/saas/modules/*/lib`
 - Use `useActiveOrganization()` hook for organization context
 
 ```typescript
 "use client";
-import { useActiveOrganization } from "@saas/organizations/hooks/use-active-organization";
+import { useActiveOrganization } from "@organizations/hooks/use-active-organization";
 
 export function OrgSettings() {
   const { activeOrganization, isOrganizationAdmin } = useActiveOrganization();
@@ -493,7 +532,7 @@ import { z } from "zod";
 
 export const contactFormSchema = z.object({
   name: z.string().min(1),
-  email: z.string().email(),
+  email: z.email(),
   message: z.string().min(10),
 });
 
@@ -507,8 +546,9 @@ export type ContactFormValues = z.infer<typeof contactFormSchema>;
 ### Translation Strings
 
 - Source strings via i18n utilities in `packages/i18n`
+- Keep translations scoped by surface: `marketing`, `saas`, `mail`, and `shared`
 - Use `useTranslations()` hook in components
-- Content collections live in `apps/web/content`
+- Content collections live in `apps/marketing/content`
 
 ```typescript
 import { useTranslations } from "next-intl";
@@ -524,8 +564,9 @@ export function WelcomeMessage() {
 
 ### Locale Handling
 
-- Honor locale detection from `config.i18n`
+- Honor locale detection from `packages/i18n/config.ts`
 - Use correct cookie naming conventions (`NEXT_LOCALE`)
+- Load server-side message bundles through `getMessagesForLocale(locale, scope)`
 - Server components: use `setRequestLocale(locale)`
 
 ```typescript
@@ -553,8 +594,8 @@ Each package and application has its own config file to keep the config scoped.
 If you need to access the config from a package, you can import it directly from the packages config file.
 
 ```typescript
-import { config } from "@/config";
-import { config as i18nConfig } from "@repo/i18n/config";
+import { config } from "@config";
+import { config as i18nConfig } from "@repo/i18n";
 
 // Access configuration
 config.appName;           // Application name
@@ -565,6 +606,8 @@ i18nConfig.defaultLocale; // Default locale
 
 - Server-only variables: No prefix
 - Client-accessible variables: `NEXT_PUBLIC_` prefix
+- With the split apps, prefer SaaS-specific public URLs such as `NEXT_PUBLIC_SAAS_URL` for auth and app redirects
+- Payment provider identifiers should stay server-only where possible; avoid exposing provider `priceId` values to the client unless the existing implementation already does
 - Never commit secrets; use `.env.local`
 
 ---
@@ -591,12 +634,13 @@ pnpm format   # Format code
 
 ### Testing
 
-- E2E tests use **Playwright** in `apps/web/tests`
-- Run tests with `pnpm test`
+- E2E tests use **Playwright** in `apps/marketing/tests` and `apps/saas/tests`
+- Run tests with `pnpm test` from the app directory or workspace root
 
 ### Adding Dependencies
 
 - Add dependencies at the correct workspace package
+- Prefer the workspace `catalog:` versions in `pnpm-workspace.yaml` when the dependency is already managed there
 - Wire up exports through the relevant `index.ts`
 - Use the latest stable versions
 
@@ -641,7 +685,8 @@ Avoid `"use client"` for:
 
 ### Documentation Updates
 
-- Update relevant MDX docs under `apps/web/content` when altering user-facing behavior
+- Update relevant MDX docs under `apps/marketing/content` when altering user-facing behavior
+- Update `agents.md` when architectural conventions, app boundaries, aliases, or shared workflows change
 - Keep README files current with setup instructions
 
 ### Changelog

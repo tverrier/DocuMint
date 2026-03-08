@@ -1,8 +1,8 @@
 {
 	"devDependencies": {
-		"@biomejs/biome": "2.3.13",
+		"@biomejs/biome": "catalog:",
 		"@repo/tsconfig": "workspace:*",
-		"@types/node": "^24.10.1"
+		"@types/node": "catalog:"
 	},
 	"main": "./index.ts",
 	"name": "@repo/utils",
@@ -11,5 +11,8 @@
 		"type-check": "tsc --noEmit"
 	},
 	"types": "./**/.tsx",
-	"version": "0.0.0"
+	"version": "0.0.0",
+	"dependencies": {
+		"zod": "catalog:"
+	}
 }

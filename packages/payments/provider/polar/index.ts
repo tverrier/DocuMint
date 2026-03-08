@@ -10,6 +10,7 @@ import {
 	updatePurchase,
 } from "@repo/database";
 import { setCustomerIdToEntity } from "../../lib/customer";
+import { getPlanIdByProviderPriceId } from "../../lib/provider-price-ids";
 import type {
 	CancelSubscription,
 	CreateCheckoutLink,
@@ -43,7 +44,7 @@ function getPolarClient() {
 export const createCheckoutLink: CreateCheckoutLink = async (options) => {
 	const polarClient = getPolarClient();
 
-	const { productId, redirectUrl, customerId, organizationId, userId } =
+	const { priceId, redirectUrl, customerId, organizationId, userId } =
 		options;
 
 	const metadata: Record<string, string> = {};
@@ -57,7 +58,7 @@ export const createCheckoutLink: CreateCheckoutLink = async (options) => {
 	}
 
 	const response = await polarClient.checkouts.create({
-		products: [productId],
+		products: [priceId],
 		successUrl: redirectUrl ?? "",
 		metadata,
 		customerId: customerId || undefined,
@@ -127,13 +128,21 @@ export const webhookHandler: WebhookHandler = async (req) => {
 					});
 				}
 
+				const planId = getPlanIdByProviderPriceId(productId);
+
+				if (!planId) {
+					return new Response("Missing plan ID.", {
+						status: 400,
+					});
+				}
+
 				await createPurchase({
 					organizationId:
 						(metadata?.organization_id as string) || null,
 					userId: (metadata?.user_id as string) || null,
 					customerId,
 					type: "ONE_TIME",
-					productId,
+					priceId: productId,
 				});
 
 				await setCustomerIdToEntity(customerId, {
@@ -146,6 +155,13 @@ export const webhookHandler: WebhookHandler = async (req) => {
 			case "subscription.created": {
 				const { metadata, customerId, productId, id, status } =
 					event.data;
+				const planId = getPlanIdByProviderPriceId(productId);
+
+				if (!planId) {
+					return new Response("Missing plan ID.", {
+						status: 400,
+					});
+				}
 
 				await createPurchase({
 					subscriptionId: id,
@@ -153,7 +169,7 @@ export const webhookHandler: WebhookHandler = async (req) => {
 					userId: metadata?.user_id as string,
 					customerId,
 					type: "SUBSCRIPTION",
-					productId,
+					priceId: productId,
 					status,
 				});
 
@@ -173,7 +189,7 @@ export const webhookHandler: WebhookHandler = async (req) => {
 					await updatePurchase({
 						id: existingPurchase.id,
 						status,
-						productId,
+						priceId: productId,
 					});
 				}
 

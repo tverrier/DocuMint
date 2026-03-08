@@ -1,1 +1,3 @@
-export const config = {} as const;
+import type { DocsConfig } from "./types";
+
+export const config = {} satisfies DocsConfig;

@@ -7,6 +7,7 @@ import {
 import { logger } from "@repo/logs";
 import DodoPayments from "dodopayments";
 import { setCustomerIdToEntity } from "../../lib/customer";
+import { getPlanIdByProviderPriceId } from "../../lib/provider-price-ids";
 import type {
 	CancelSubscription,
 	CreateCheckoutLink,
@@ -43,7 +44,7 @@ export function getDodoPaymentsClient() {
 export const createCheckoutLink: CreateCheckoutLink = async (options) => {
 	const client = getDodoPaymentsClient();
 	const {
-		productId,
+		priceId,
 		redirectUrl,
 		customerId,
 		organizationId,
@@ -67,7 +68,7 @@ export const createCheckoutLink: CreateCheckoutLink = async (options) => {
 	const response = await client.checkoutSessions.create({
 		product_cart: [
 			{
-				product_id: productId,
+				product_id: priceId,
 				quantity: seats ?? 1,
 			},
 		],
@@ -170,10 +171,13 @@ export const webhookHandler: WebhookHandler = async (req) => {
 						product_cart,
 					} = event.data;
 
-					const productId = product_cart?.[0].product_id;
+					const priceId = product_cart?.[0].product_id;
+					const planId = priceId
+						? getPlanIdByProviderPriceId(priceId)
+						: null;
 
-					if (!productId) {
-						return new Response("Missing product ID.", {
+					if (!planId || !priceId) {
+						return new Response("Missing plan or price ID.", {
 							status: 400,
 						});
 					}
@@ -186,7 +190,7 @@ export const webhookHandler: WebhookHandler = async (req) => {
 							customerId:
 								customer?.customer_id || customer?.email,
 							type: "SUBSCRIPTION",
-							productId,
+							priceId,
 							status: "active",
 						});
 
@@ -204,7 +208,7 @@ export const webhookHandler: WebhookHandler = async (req) => {
 							customerId:
 								customer?.customer_id || customer?.email,
 							type: "ONE_TIME",
-							productId: productId,
+							priceId,
 						});
 
 						await setCustomerIdToEntity(
@@ -226,6 +230,13 @@ export const webhookHandler: WebhookHandler = async (req) => {
 						product_id,
 						status,
 					} = event.data;
+					const planId = getPlanIdByProviderPriceId(product_id);
+
+					if (!planId) {
+						return new Response("Missing plan ID.", {
+							status: 400,
+						});
+					}
 
 					await createPurchase({
 						subscriptionId: subscription_id,
@@ -233,7 +244,7 @@ export const webhookHandler: WebhookHandler = async (req) => {
 						userId: metadata?.user_id || null,
 						customerId: customer?.customer_id || customer?.email,
 						type: "SUBSCRIPTION",
-						productId: product_id,
+						priceId: product_id,
 						status: status || "active",
 					});
 
@@ -258,7 +269,7 @@ export const webhookHandler: WebhookHandler = async (req) => {
 						await updatePurchase({
 							id: existingPurchase.id,
 							status: status,
-							productId: product_id,
+							priceId: product_id,
 						});
 					}
 					break;

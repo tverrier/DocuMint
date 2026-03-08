@@ -66,7 +66,7 @@ export type InvitationScalarFieldEnum = z.infer<typeof InvitationScalarFieldEnum
 
 // File: PurchaseScalarFieldEnum.schema.ts
 
-export const PurchaseScalarFieldEnumSchema = z.enum(['id', 'organizationId', 'userId', 'type', 'customerId', 'subscriptionId', 'productId', 'status', 'createdAt', 'updatedAt'])
+export const PurchaseScalarFieldEnumSchema = z.enum(['id', 'organizationId', 'userId', 'type', 'customerId', 'subscriptionId', 'priceId', 'status', 'createdAt', 'updatedAt'])
 
 export type PurchaseScalarFieldEnum = z.infer<typeof PurchaseScalarFieldEnumSchema>;
 
@@ -257,7 +257,7 @@ export const PurchaseSchema = z.object({
   type: PurchaseTypeSchema,
   customerId: z.string(),
   subscriptionId: z.string().nullish(),
-  productId: z.string(),
+  priceId: z.string(),
   status: z.string().nullish(),
   createdAt: z.date(),
   updatedAt: z.date(),

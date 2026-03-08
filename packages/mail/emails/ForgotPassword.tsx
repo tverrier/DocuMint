@@ -3,8 +3,8 @@ import React from "react";
 import { createTranslator } from "use-intl/core";
 import PrimaryButton from "../components/PrimaryButton";
 import Wrapper from "../components/Wrapper";
+import { defaultLocale, defaultTranslations } from "../lib/translations";
 import type { BaseMailProps } from "../types";
-import { defaultLocale, defaultTranslations } from "../util/translations";
 
 export function ForgotPassword({
 	url,
@@ -16,19 +16,22 @@ export function ForgotPassword({
 } & BaseMailProps) {
 	const t = createTranslator({
 		locale,
-		messages: translations,
+		messages: {
+			...translations.forgotPassword,
+			common: translations.common,
+		},
 	});
 
 	return (
 		<Wrapper>
-			<Text>{t("mail.forgotPassword.body")}</Text>
+			<Text>{t("body")}</Text>
 
 			<PrimaryButton href={url}>
-				{t("mail.forgotPassword.resetPassword")} &rarr;
+				{t("resetPassword")} &rarr;
 			</PrimaryButton>
 
 			<Text className="text-muted-foreground text-sm">
-				{t("mail.common.openLinkInBrowser")}
+				{t("common.openLinkInBrowser")}
 				<Link href={url}>{url}</Link>
 			</Text>
 		</Wrapper>

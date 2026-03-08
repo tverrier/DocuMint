@@ -3,12 +3,11 @@ import React from "react";
 import { createTranslator } from "use-intl/core";
 import PrimaryButton from "../components/PrimaryButton";
 import Wrapper from "../components/Wrapper";
+import { defaultLocale, defaultTranslations } from "../lib/translations";
 import type { BaseMailProps } from "../types";
-import { defaultLocale, defaultTranslations } from "../util/translations";
 
 export function NewUser({
 	url,
-	name,
 	otp,
 	locale,
 	translations,
@@ -19,27 +18,25 @@ export function NewUser({
 } & BaseMailProps) {
 	const t = createTranslator({
 		locale,
-		messages: translations,
+		messages: { ...translations.newUser, common: translations.common },
 	});
 
 	return (
 		<Wrapper>
-			<Text>{t("mail.newUser.body", { name })}</Text>
+			<Text>{t("body")}</Text>
 
 			<Text>
-				{t("mail.common.otp")}
+				{t("common.otp")}
 				<br />
 				<strong className="font-bold text-2xl">{otp}</strong>
 			</Text>
 
-			<Text>{t("mail.common.useLink")}</Text>
+			<Text>{t("common.useLink")}</Text>
 
-			<PrimaryButton href={url}>
-				{t("mail.newUser.confirmEmail")} &rarr;
-			</PrimaryButton>
+			<PrimaryButton href={url}>{t("confirmEmail")} &rarr;</PrimaryButton>
 
 			<Text className="text-muted-foreground text-sm">
-				{t("mail.common.openLinkInBrowser")}
+				{t("common.openLinkInBrowser")}
 				<Link href={url}>{url}</Link>
 			</Text>
 		</Wrapper>

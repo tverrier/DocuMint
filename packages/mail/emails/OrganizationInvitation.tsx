@@ -3,8 +3,8 @@ import React from "react";
 import { createTranslator } from "use-intl/core";
 import PrimaryButton from "../components/PrimaryButton";
 import Wrapper from "../components/Wrapper";
+import { defaultLocale, defaultTranslations } from "../lib/translations";
 import type { BaseMailProps } from "../types";
-import { defaultLocale, defaultTranslations } from "../util/translations";
 
 export function OrganizationInvitation({
 	url,
@@ -17,27 +17,26 @@ export function OrganizationInvitation({
 } & BaseMailProps) {
 	const t = createTranslator({
 		locale,
-		messages: translations,
+		messages: {
+			...translations.organizationInvitation,
+			common: translations.common,
+		},
 	});
 
 	return (
 		<Wrapper>
 			<Heading className="text-xl">
-				{t.markup("mail.organizationInvitation.headline", {
+				{t.markup("headline", {
 					organizationName,
 					strong: (chunks) => `<strong>${chunks}</strong>`,
 				})}
 			</Heading>
-			<Text>
-				{t("mail.organizationInvitation.body", { organizationName })}
-			</Text>
+			<Text>{t("body", { organizationName })}</Text>
 
-			<PrimaryButton href={url}>
-				{t("mail.organizationInvitation.join")}
-			</PrimaryButton>
+			<PrimaryButton href={url}>{t("join")}</PrimaryButton>
 
 			<Text className="mt-4 text-muted-foreground text-sm">
-				{t("mail.common.openLinkInBrowser")}
+				{t("common.openLinkInBrowser")}
 				<Link href={url}>{url}</Link>
 			</Text>
 		</Wrapper>

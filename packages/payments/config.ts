@@ -1,17 +1,15 @@
-export const config = {
-	billingAttachedTo: "user" as "user" | "organization", // 'users' or 'organizations'
+import type { PaymentsConfig } from "./types";
+
+export const config: PaymentsConfig = {
+	billingAttachedTo: "user",
+	requireActiveSubscription: false,
 	plans: {
-		// The free plan is treated differently. It will automatically be assigned if the user has no other plan.
-		free: {
-			isFree: true,
-		},
 		pro: {
 			recommended: true,
 			prices: [
 				{
-					type: "recurring",
-					productId: process.env
-						.NEXT_PUBLIC_PRICE_ID_PRO_MONTHLY as string,
+					type: "subscription",
+					priceId: process.env.PRICE_ID_PRO_MONTHLY as string,
 					interval: "month",
 					amount: 29,
 					currency: "USD",
@@ -19,9 +17,8 @@ export const config = {
 					trialPeriodDays: 7,
 				},
 				{
-					type: "recurring",
-					productId: process.env
-						.NEXT_PUBLIC_PRICE_ID_PRO_YEARLY as string,
+					type: "subscription",
+					priceId: process.env.PRICE_ID_PRO_YEARLY as string,
 					interval: "year",
 					amount: 290,
 					currency: "USD",
@@ -34,8 +31,7 @@ export const config = {
 			prices: [
 				{
 					type: "one-time",
-					productId: process.env
-						.NEXT_PUBLIC_PRICE_ID_LIFETIME as string,
+					priceId: process.env.PRICE_ID_LIFETIME as string,
 					amount: 799,
 					currency: "USD",
 				},
@@ -45,4 +41,4 @@ export const config = {
 			isEnterprise: true,
 		},
 	},
-} as const;
+};

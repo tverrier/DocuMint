@@ -1,3 +1,3 @@
-export const config = {
-	contactFormTo: process.env.CONTACT_FORM_TO_MAIL as string,
-} as const;
+import type { ApiConfig } from "./types";
+
+export const config = {} satisfies ApiConfig;

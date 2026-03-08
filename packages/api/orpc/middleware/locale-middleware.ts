@@ -1,7 +1,6 @@
 import { os } from "@orpc/server";
 import { getCookie } from "@orpc/server/helpers";
-import type { Locale } from "@repo/i18n";
-import { config } from "@repo/i18n/config";
+import { config, type Locale } from "@repo/i18n";
 
 export const localeMiddleware = os
 	.$context<{

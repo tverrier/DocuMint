@@ -29,7 +29,7 @@ const CardTitle = ({
 	...props
 }: React.HTMLAttributes<HTMLHeadingElement>) => (
 	<h3
-		className={cn("font-semibold text-xl leading-none", className)}
+		className={cn("font-medium text-lg leading-none", className)}
 		{...props}
 	/>
 );

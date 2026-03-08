@@ -6,8 +6,7 @@ import {
 	getPurchasesByUserId,
 	getUserByEmail,
 } from "@repo/database";
-import type { Locale } from "@repo/i18n";
-import { config as i18nConfig } from "@repo/i18n/config";
+import { config as i18nConfig, type Locale } from "@repo/i18n";
 import { logger } from "@repo/logs";
 import { sendEmail } from "@repo/mail";
 import { cancelSubscription } from "@repo/payments";
@@ -36,7 +35,7 @@ const getLocaleFromRequest = (request?: Request) => {
 	);
 };
 
-const appUrl = getBaseUrl();
+const appUrl = getBaseUrl(process.env.NEXT_PUBLIC_SAAS_URL, 3000);
 
 export const auth = betterAuth({
 	baseURL: appUrl,
@@ -169,6 +168,7 @@ export const auth = betterAuth({
 				locale,
 			});
 		},
+		minPasswordLength: 8,
 	},
 	emailVerification: {
 		sendOnSignUp: config.enableSignup,
@@ -230,8 +230,8 @@ export const auth = betterAuth({
 				const existingUser = await getUserByEmail(email);
 
 				const url = new URL(
-					existingUser ? "/auth/login" : "/auth/signup",
-					getBaseUrl(),
+					existingUser ? "/login" : "/signup",
+					getBaseUrl(process.env.NEXT_PUBLIC_SAAS_URL, 3000),
 				);
 
 				url.searchParams.set("invitationId", id);

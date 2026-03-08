@@ -1,23 +1,23 @@
 {
 	"dependencies": {
-		"radix-ui": "^1.4.3",
-		"class-variance-authority": "^0.7.1",
-		"clsx": "^2.1.1",
-		"input-otp": "^1.4.2",
-		"lucide-react": "^0.553.0",
-		"react": "19.2.4",
-		"react-dom": "19.2.4",
-		"react-hook-form": "^7.71.1",
-		"recharts": "^2.15.4",
-		"sonner": "^2.0.7",
-		"tailwind-merge": "^3.4.0"
+		"radix-ui": "catalog:",
+		"class-variance-authority": "catalog:",
+		"clsx": "catalog:",
+		"input-otp": "catalog:",
+		"lucide-react": "catalog:",
+		"react": "catalog:",
+		"react-dom": "catalog:",
+		"react-hook-form": "catalog:",
+		"recharts": "catalog:",
+		"sonner": "catalog:",
+		"tailwind-merge": "catalog:"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.3.13",
+		"@biomejs/biome": "catalog:",
 		"@repo/tsconfig": "workspace:*",
-		"@types/react": "19.2.3",
-		"@types/react-dom": "19.2.3",
-		"typescript": "5.9.3"
+		"@types/react": "catalog:",
+		"@types/react-dom": "catalog:",
+		"typescript": "catalog:"
 	},
 	"main": "./index.ts",
 	"name": "@repo/ui",
