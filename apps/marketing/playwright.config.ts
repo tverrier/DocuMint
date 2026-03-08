@@ -33,7 +33,7 @@ export default defineConfig({
 	],
 	webServer: {
 		command:
-			"pnpm --filter marketing run build && pnpm --filter marketing run start",
+			"pnpm --filter marketing run build && PORT=3001 pnpm --filter marketing run start",
 		url: "http://localhost:3001",
 		reuseExistingServer: !process.env.CI,
 		stdout: "pipe",
