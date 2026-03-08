@@ -22,7 +22,7 @@ export function SetPasswordForm() {
 		await authClient.requestPasswordReset(
 			{
 				email: user.email,
-				redirectTo: `${window.location.origin}/auth/reset-password`,
+				redirectTo: `${window.location.origin}/reset-password`,
 			},
 			{
 				onSuccess: () => {
