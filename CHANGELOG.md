@@ -1,5 +1,73 @@
 # Changelog
 
+## 2026-03-08 v3.0.0
+
+### Major architectural changes and breaking updates
+
+This release restructures the monorepo around separate marketing and SaaS applications, expands localization, and reworks billing configuration. The major version bump reflects multiple breaking changes to app paths, imports, route structure, configuration, and payment data.
+
+#### Summary of breaking changes
+
+- **App split**: The former `apps/web` application has been split into dedicated `apps/marketing` and `apps/saas` Next.js apps
+- **Route changes**: Marketing routes and SaaS auth/app routes moved into new App Router layouts and path groups
+- **Config scoping**: Marketing and SaaS now use app-local `config.ts`, `types.ts`, and i18n request/config helpers instead of sharing `apps/web` config
+- **Payments model**: Billing now uses plan-based configuration and provider `priceId` values instead of client-facing `productId`
+- **Purchase schema**: Purchase records were renamed from `productId` to `priceId` across Prisma, Drizzle, and generated Zod schemas
+- **i18n split**: Translations are now split by scope (`marketing`, `saas`, `mail`, `shared`) and loaded through a new `getMessagesForLocale` helper
+- **API removals**: The contact and newsletter API routers were removed from `packages/api`
+- **Mail changes**: Newsletter signup email/template support was removed and mail rendering now resolves scoped translations from `@repo/i18n`
+- **UI moves**: Several SaaS-specific UI primitives were moved out of `@repo/ui` into `apps/saas/modules/shared`
+- **Workspace tooling**: The workspace now relies on a pnpm catalog for shared dependency versions
+
+#### Dedicated marketing and SaaS applications
+
+- **New apps**: Added standalone `apps/marketing` and `apps/saas` applications with their own `package.json`, `next.config.ts`, `tsconfig.json`, global styles, robots, layouts, config, and Playwright setup
+- **Marketing app**: Public pages now live in `apps/marketing`, including home, blog index and post routes, changelog, contact, legal pages, sitemap generation, locale switching, and refreshed home-page sections
+- **SaaS app**: Protected application routes now live in `apps/saas`, with separate authenticated and unauthenticated layouts, account dashboards, organization settings, onboarding, auth pages, and API routes
+- **Removed**: Deleted the old combined `apps/web` app and its shared layouts, proxy, sitemap, and duplicated feature modules
+
+**Migration steps:**
+1. Update any scripts, deploy targets, env vars, or local workflows that referenced `apps/web`
+2. Point public-site work to `apps/marketing` and protected-product work to `apps/saas`
+3. Update route assumptions for auth pages (`/login`, `/signup`, etc.) and SaaS app layouts if you maintain custom links or middleware
+
+#### Localization and content restructuring
+
+- **Scoped translations**: Split locale files into `packages/i18n/translations/{locale}/marketing.json`, `saas.json`, `mail.json`, and `shared.json`
+- **New locales**: Added Spanish (`es`) and French (`fr`) alongside English and German
+- **Typed config**: Added typed i18n config/interfaces and exported `config`, `Locale`, and scoped message types from `@repo/i18n`
+- **Message loading**: Added `getMessagesForLocale(locale, scope)` with shared-message merging and default-locale fallback behavior
+- **App wiring**: Marketing and SaaS now each own their locale request/update helpers and locale-aware providers
+
+**Migration steps:**
+1. Move any custom translation keys into the new scoped translation files
+2. Replace imports of old flat message utilities with `getMessagesForLocale`
+3. Update any code that assumed only `en` and `de` locales exist
+
+#### Payments, auth, and data model updates
+
+- **Plan-based checkout**: `createCheckoutLink` now accepts `planId`, `type`, and optional `interval`, then resolves provider price IDs server-side
+- **Payments config**: Replaced `productId` pricing config with typed plan definitions, `priceId` fields, `requireActiveSubscription`, and reusable plan lookup helpers
+- **Purchase queries**: `listPurchases` now accepts an optional input object by default, simplifying direct server/client calls
+- **Database schema**: Renamed purchase `productId` to `priceId` in Prisma and generated validation output
+- **Auth updates**: Better Auth now uses the SaaS base URL, raises the minimum password length to 8, reserves `chatbot` as an organization slug, and updates invitation redirects to `/login` and `/signup`
+
+**Migration steps:**
+1. Rename any custom purchase schema usage from `productId` to `priceId`
+2. Update payment integrations to pass `planId` and `interval` rather than provider product IDs
+3. Regenerate and apply database migrations if your environment still uses the old purchase column name
+4. Verify `NEXT_PUBLIC_SAAS_URL` and payment provider price env vars are set for the new split-app setup
+
+#### Mail, API, and shared component cleanup
+
+- **Removed API endpoints**: Deleted the contact and newsletter oRPC modules from `packages/api`
+- **Mail package refactor**: Moved mail helpers into `packages/mail/lib`, added scoped mail translation loading, and removed the newsletter signup template/export
+- **Marketing forms**: Marketing contact/newsletter flows were refactored along with the new app split rather than continuing to rely on the removed shared API modules
+- **SaaS UI ownership**: Moved password input, settings list/item, page header, and related shared components into the SaaS app to avoid over-generalizing them in `@repo/ui`
+- **Workspace cleanup**: Added pnpm catalog version management and refreshed package wiring across apps and packages
+
+---
+
 ## 2026-03-05 v2.0.6
 
 ### Refactoring

@@ -70,7 +70,6 @@ You are an expert in:
 │   ├── storage/                 # File storage (S3, etc.)
 │   ├── ui/                      # Shadcn UI components
 │   └── utils/                   # Shared utility functions
-├── config/                      # Application configuration
 └── tooling/                     # Build tooling and shared configs
 ```
 
@@ -110,6 +109,8 @@ Path aliases are configured per app. Shared package aliases apply across the mon
 | `@settings/*` | `apps/saas/modules/settings/*` |
 | `@payments/*` | `apps/saas/modules/payments/*` |
 | `@admin/*` | `apps/saas/modules/admin/*` |
+| `@ai/*` | `apps/saas/modules/ai/*` |
+| `@onboarding/*` | `apps/saas/modules/onboarding/*` |
 | `@shared/*` | `apps/saas/modules/shared/*` |
 | `@i18n/*` | `apps/saas/modules/i18n/*` |
 
@@ -118,11 +119,14 @@ Path aliases are configured per app. Shared package aliases apply across the mon
 | Alias | Path |
 |-------|------|
 | `@config` | `apps/marketing/config` |
+| `@analytics` | `apps/marketing/modules/analytics` |
 | `@home/*` | `apps/marketing/modules/home/*` |
 | `@blog/*` | `apps/marketing/modules/blog/*` |
 | `@changelog/*` | `apps/marketing/modules/changelog/*` |
+| `@legal/*` | `apps/marketing/modules/legal/*` |
 | `@shared/*` | `apps/marketing/modules/shared/*` |
 | `@i18n/*` | `apps/marketing/modules/i18n/*` |
+| `content-collections` | `apps/marketing/.content-collections/generated` |
 
 ---
 
@@ -542,6 +546,7 @@ export type ContactFormValues = z.infer<typeof contactFormSchema>;
 ### Translation Strings
 
 - Source strings via i18n utilities in `packages/i18n`
+- Keep translations scoped by surface: `marketing`, `saas`, `mail`, and `shared`
 - Use `useTranslations()` hook in components
 - Content collections live in `apps/marketing/content`
 
@@ -559,8 +564,9 @@ export function WelcomeMessage() {
 
 ### Locale Handling
 
-- Honor locale detection from `config.i18n`
+- Honor locale detection from `packages/i18n/config.ts`
 - Use correct cookie naming conventions (`NEXT_LOCALE`)
+- Load server-side message bundles through `getMessagesForLocale(locale, scope)`
 - Server components: use `setRequestLocale(locale)`
 
 ```typescript
@@ -589,7 +595,7 @@ If you need to access the config from a package, you can import it directly from
 
 ```typescript
 import { config } from "@config";
-import { config as i18nConfig } from "@repo/i18n/config";
+import { config as i18nConfig } from "@repo/i18n";
 
 // Access configuration
 config.appName;           // Application name
@@ -600,6 +606,8 @@ i18nConfig.defaultLocale; // Default locale
 
 - Server-only variables: No prefix
 - Client-accessible variables: `NEXT_PUBLIC_` prefix
+- With the split apps, prefer SaaS-specific public URLs such as `NEXT_PUBLIC_SAAS_URL` for auth and app redirects
+- Payment provider identifiers should stay server-only where possible; avoid exposing provider `priceId` values to the client unless the existing implementation already does
 - Never commit secrets; use `.env.local`
 
 ---
@@ -632,6 +640,7 @@ pnpm format   # Format code
 ### Adding Dependencies
 
 - Add dependencies at the correct workspace package
+- Prefer the workspace `catalog:` versions in `pnpm-workspace.yaml` when the dependency is already managed there
 - Wire up exports through the relevant `index.ts`
 - Use the latest stable versions
 
@@ -677,6 +686,7 @@ Avoid `"use client"` for:
 ### Documentation Updates
 
 - Update relevant MDX docs under `apps/marketing/content` when altering user-facing behavior
+- Update `agents.md` when architectural conventions, app boundaries, aliases, or shared workflows change
 - Keep README files current with setup instructions
 
 ### Changelog
