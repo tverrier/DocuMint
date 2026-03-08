@@ -33,9 +33,9 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "catalog:",
-		"@content-collections/core": "^0.12.0",
+		"@content-collections/core": "^0.14.2",
 		"@content-collections/mdx": "^0.2.2",
-		"@content-collections/next": "^0.2.9",
+		"@content-collections/next": "^0.2.11",
 		"@mdx-js/mdx": "catalog:",
 		"@playwright/test": "catalog:",
 		"@repo/auth": "workspace:*",
