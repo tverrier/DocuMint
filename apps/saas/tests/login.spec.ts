@@ -18,9 +18,7 @@ test.describe("login page", () => {
 		await expect(
 			page.getByRole("tab", { name: "Magic link" }),
 		).toBeVisible();
-		await expect(
-			page.getByRole("tab", { name: "Password" }),
-		).toBeVisible();
+		await expect(page.getByRole("tab", { name: "Password" })).toBeVisible();
 
 		// Email field
 		await expect(
@@ -45,9 +43,7 @@ test.describe("login page", () => {
 		).toBeVisible();
 
 		// "Or continue with" divider
-		await expect(
-			page.getByText("Or continue with"),
-		).toBeVisible();
+		await expect(page.getByText("Or continue with")).toBeVisible();
 
 		// Passkey button
 		await expect(
