@@ -16,7 +16,7 @@ catalog:
   '@next/third-parties': 16.0.3
   '@orpc/client': 1.13.6
   '@orpc/json-schema': 1.13.6
-  '@orpc/openapi': 1.13.6
+  '@orpc/openapi': 1.13.9
   '@orpc/server': 1.13.6
   '@orpc/tanstack-query': 1.13.2
   '@orpc/zod': 1.13.6
