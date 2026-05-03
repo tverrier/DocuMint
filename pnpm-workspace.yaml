@@ -90,5 +90,5 @@ catalog:
   ufo: ^1.6.1
   use-intl: ^4.8.1
   usehooks-ts: ^3.1.1
-  uuid: ^13.0.0
+  uuid: ^14.0.0
   zod: ^4.3.6
