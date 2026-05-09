@@ -50,7 +50,7 @@ catalog:
   drizzle-orm: ^0.44.7
   drizzle-zod: 0.8.3
   es-toolkit: ^1.41.0
-  hono: ^4.12.3
+  hono: ^4.12.18
   input-otp: ^1.4.2
   js-cookie: ^3.0.5
   lucide-react: ^0.553.0
