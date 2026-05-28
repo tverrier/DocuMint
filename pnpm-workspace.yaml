@@ -65,7 +65,7 @@ catalog:
   openai: ^6.9.0
   oslo: ^1.2.1
   pg: ^8.16.3
-  postcss: 8.5.6
+  postcss: 8.5.10
   prettier: 3.6.2
   prisma: 7.1.0
   prisma-zod-generator: 2.1.2
