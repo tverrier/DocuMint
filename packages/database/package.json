@@ -1,6 +1,6 @@
 {
 	"dependencies": {
-		"@paralleldrive/cuid2": "^3.1.0",
+		"@paralleldrive/cuid2": "^3.3.0",
 		"@prisma/adapter-pg": "catalog:",
 		"@prisma/client": "catalog:",
 		"drizzle-orm": "catalog:",
